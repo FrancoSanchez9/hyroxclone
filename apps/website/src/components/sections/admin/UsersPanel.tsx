@@ -118,7 +118,8 @@ export function UsersPanel() {
             {filtered.map((u) => (
               <tr key={u.id} className="transition-colors duration-150 hover:bg-white/[0.03]">
                 <td className="px-4 py-3.5 font-semibold text-white">{u.name}</td>
-                <td className="px-4 py-3.5 text-white/60">{u.email}</td>
+                {/* Sin correo cuando la cuenta se creó con puro teléfono. */}
+                <td className="px-4 py-3.5 text-white/60">{u.email || "—"}</td>
                 <td className="px-4 py-3.5">
                   <span
                     className={cn(

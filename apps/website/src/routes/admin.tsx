@@ -13,6 +13,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { getSession, logout, useSession } from "@/lib/auth";
+import { maskPhone } from "@/lib/phone";
 import type { RunluvEvent } from "@/data/events";
 import { listEventsForAdmin } from "@/lib/events";
 import { adminStats, type AdminStats } from "@/lib/admin";
@@ -138,7 +139,11 @@ function AdminPage() {
             >
               Panel <span style={{ color: ACCENT_INK }}>runluv®</span>
             </h1>
-            <p className="mt-2 text-xs text-white/50">{session?.email}</p>
+            {/* Un admin puede haber entrado por teléfono: sin respaldo, aquí no se
+                veía con qué identidad se está administrando el sitio. */}
+            <p className="mt-2 text-xs text-white/50">
+              {session?.email ?? maskPhone(session?.phone)}
+            </p>
           </div>
           <button
             type="button"

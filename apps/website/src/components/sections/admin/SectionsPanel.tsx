@@ -7,6 +7,13 @@
  * activos sugeriría un efecto que no existe y haría dudar al admin de si el panel
  * guardó.
  *
+ * La jerarquía visual y los rótulos ("PÁGINA · sale del menú" contra "BLOQUES ·
+ * el menú no se toca") no son adorno: hay un bloque del home con id 'eventos' y
+ * etiqueta «Próximas carreras» y además una página 'eventos', y el admin apagó el
+ * bloque esperando que el enlace del menú desapareciera. Por eso cada bloque
+ * muestra también su id: dos cosas distintas que se leen parecido tienen que verse
+ * distintas.
+ *
  * El toggle es optimista — se pinta antes de que la base confirme — porque de
  * otro modo el interruptor se sentiría roto durante el viaje de red. Si la
  * escritura falla, se revierte y se avisa: el estado visible siempre termina
@@ -88,7 +95,30 @@ export function SectionsPanel() {
 
     try {
       await setSectionVisible(section.id, next);
-      toast.success(next ? `«${section.label}» visible` : `«${section.label}» oculta`);
+
+      // Apagar el último bloque encendido oculta la página entera (ver
+      // applyBlankPages en lib/site-pages). Es el único caso en que tocar un
+      // bloque cambia el menú, así que se dice en voz alta en vez de dejar que el
+      // admin lo descubra visitando el sitio.
+      const others = sections.filter((s) => s.pageId === section.pageId && s.id !== section.id);
+      const page = pages.find((p) => p.id === section.pageId);
+      const leavesPageBlank = !next && !others.some((s) => s.visible);
+
+      if (leavesPageBlank && page?.canHide) {
+        toast.warning(
+          `«${section.label}» oculta. Era el último bloque: «${page.label}» ya no aparece en el sitio.`,
+        );
+      } else if (leavesPageBlank) {
+        toast.warning(
+          `«${section.label}» oculta. Era el último bloque: «${page?.label ?? section.pageId}» queda en blanco.`,
+        );
+      } else {
+        toast.success(
+          next
+            ? `Bloque «${section.label}» visible`
+            : `Bloque «${section.label}» oculto (el menú no cambia)`,
+        );
+      }
     } catch (e) {
       setSections((list) =>
         list.map((s) => (s.id === section.id ? { ...s, visible: section.visible } : s)),
@@ -127,18 +157,50 @@ export function SectionsPanel() {
     );
   }
 
-  const hiddenPages = pages.filter((p) => !p.visible).length;
+  // Cuenta lo que el visitante NO puede alcanzar, que incluye las páginas que
+  // quedaron sin bloques aunque su interruptor siga encendido.
+  const hiddenPages = pages.filter((p) => {
+    if (!p.canHide) return false;
+    if (!p.visible) return true;
+    const blocks = sections.filter((s) => s.pageId === p.id);
+    return blocks.length > 0 && !blocks.some((s) => s.visible);
+  }).length;
 
   return (
-    <div className="flex max-w-2xl flex-col gap-8">
-      <p className="text-sm text-white/50">
-        Controla qué páginas se publican y qué bloques se muestran dentro de cada una. El cambio se
-        aplica de inmediato para todos los visitantes. Al ocultar una página su dirección deja de
-        existir: responde «página no encontrada» y desaparece del menú y del pie.
-      </p>
+    <div className="flex max-w-2xl flex-col gap-10">
+      <div className="flex flex-col gap-4 border border-white/15 bg-white/[0.04] p-5">
+        <p className="text-sm text-white/60">
+          Aquí hay dos niveles distintos y conviene no confundirlos. El cambio se aplica de
+          inmediato para todos los visitantes.
+        </p>
+        <ul className="flex flex-col gap-3 text-sm">
+          <li className="flex flex-col gap-0.5">
+            <span className="text-xs font-bold uppercase tracking-widest text-white">
+              Interruptor de página
+            </span>
+            <span className="text-white/50">
+              Saca la página del menú y del pie, y su dirección responde «página no encontrada».
+            </span>
+          </li>
+          <li className="flex flex-col gap-0.5">
+            <span className="text-xs font-bold uppercase tracking-widest text-white/70">
+              Interruptores de bloque
+            </span>
+            <span className="text-white/50">
+              Sólo quitan ese trozo de contenido dentro de la página. El menú no cambia — salvo que
+              apagues todos los bloques de una página: sin nada que mostrar, la página se oculta
+              también.
+            </span>
+          </li>
+        </ul>
+      </div>
 
       {pages.map((page) => {
         const blocks = sections.filter((s) => s.pageId === page.id);
+        // Página encendida pero sin un solo bloque: en el sitio no aparece. Se
+        // avisa aquí porque el interruptor de arriba sigue en «sí» y sin este
+        // texto la contradicción parece un bug del panel.
+        const blank = page.visible && blocks.length > 0 && !blocks.some((s) => s.visible);
 
         return (
           <section key={page.id} className="flex flex-col gap-2">
@@ -153,7 +215,10 @@ export function SectionsPanel() {
                 onClick={() => void togglePage(page)}
                 className="flex items-center justify-between border border-white/15 bg-white/[0.06] px-5 py-4 text-left transition-colors duration-150 hover:border-white/30 active:scale-[0.99] disabled:opacity-60"
               >
-                <span className="flex flex-col gap-0.5">
+                <span className="flex flex-col gap-1">
+                  <span className="text-[0.625rem] font-bold uppercase tracking-[0.2em] text-white/35">
+                    Página · sale del menú
+                  </span>
                   <span
                     className={cn(
                       "text-sm font-bold uppercase tracking-widest",
@@ -168,7 +233,10 @@ export function SectionsPanel() {
               </button>
             ) : (
               <div className="flex items-center justify-between border border-white/15 bg-white/[0.06] px-5 py-4">
-                <span className="flex flex-col gap-0.5">
+                <span className="flex flex-col gap-1">
+                  <span className="text-[0.625rem] font-bold uppercase tracking-[0.2em] text-white/35">
+                    Página
+                  </span>
                   <span className="text-sm font-bold uppercase tracking-widest text-white">
                     {page.label}
                   </span>
@@ -178,8 +246,22 @@ export function SectionsPanel() {
               </div>
             )}
 
+            {blank && (
+              <p className="flex items-start gap-2 border border-amber-400/30 bg-amber-400/5 px-5 py-3 text-xs text-amber-200/90">
+                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                {page.canHide
+                  ? "Todos sus bloques están apagados, así que no queda nada que mostrar: la página está fuera del menú y su dirección responde «página no encontrada». Enciende un bloque para devolverla."
+                  : "Todos sus bloques están apagados. El inicio no se puede ocultar, así que la portada se ve vacía. Enciende al menos un bloque."}
+              </p>
+            )}
+
             {blocks.length > 0 && (
               <div className={cn("flex flex-col gap-2 pl-5", !page.visible && "opacity-40")}>
+                {/* Rótulo explícito: sin él, un bloque llamado «Próximas carreras»
+                    con id 'eventos' se confunde con la página «Eventos». */}
+                <p className="pt-1 text-[0.625rem] font-bold uppercase tracking-[0.2em] text-white/35">
+                  Bloques dentro de {page.path} · el menú no cambia
+                </p>
                 {blocks.map((s) => (
                   <button
                     key={s.id}
@@ -192,13 +274,16 @@ export function SectionsPanel() {
                     onClick={() => void toggleSection(s)}
                     className="flex items-center justify-between border border-white/10 bg-white/[0.03] px-5 py-3 text-left transition-colors duration-150 hover:border-white/25 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    <span
-                      className={cn(
-                        "text-sm font-semibold",
-                        s.visible ? "text-white" : "text-white/50",
-                      )}
-                    >
-                      {s.label}
+                    <span className="flex flex-col gap-0.5">
+                      <span
+                        className={cn(
+                          "text-sm font-semibold",
+                          s.visible ? "text-white" : "text-white/50",
+                        )}
+                      >
+                        {s.label}
+                      </span>
+                      <span className="font-mono text-[0.65rem] text-white/30">{s.id}</span>
                     </span>
                     <Switch on={s.visible} />
                   </button>

@@ -1,7 +1,9 @@
 export type Step = "identify" | "details" | "payment" | "done";
 
 export const STEP_LABELS: Record<Step, string> = {
-  identify: "Identifícate",
+  // "Identifícate" leía como requisito de cuenta en un paso donde comprar de invitado
+  // es la ruta principal; el nombre del paso ya no promete algo que no se exige.
+  identify: "Inicio",
   details: "Datos",
   payment: "Pago",
   done: "Listo",

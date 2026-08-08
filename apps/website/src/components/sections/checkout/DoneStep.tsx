@@ -6,6 +6,7 @@ import { ACCENT } from "@/lib/theme";
 
 export function DoneStep({
   email,
+  phoneLabel,
   eventName,
   division,
   category,
@@ -17,6 +18,8 @@ export function DoneStep({
   onBackHome,
 }: {
   email: string;
+  /** Teléfono ya normalizado y legible ("+52 55 1234 5678"); vacío si no dejó ninguno. */
+  phoneLabel: string;
   eventName: string;
   division: string;
   category: string;
@@ -45,9 +48,17 @@ export function DoneStep({
         >
           Tu lugar está confirmado
         </h2>
+        {/* Sin correo la frase quedaba cortada en "a ." — quien compró con puro
+            teléfono recibe la confirmación por ahí. */}
         <p className="mt-2 text-sm text-white/55">
-          Enviamos la confirmación y tu boleto a{" "}
-          <span className="font-semibold text-white">{email}</span>.
+          {email || phoneLabel ? (
+            <>
+              Enviamos la confirmación y tu boleto a{" "}
+              <span className="font-semibold text-white">{email || phoneLabel}</span>.
+            </>
+          ) : (
+            "Enviamos la confirmación y tu boleto al contacto que registraste."
+          )}
         </p>
       </div>
       <OrderSummary

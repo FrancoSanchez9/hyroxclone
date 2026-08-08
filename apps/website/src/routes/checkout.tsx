@@ -7,6 +7,7 @@ import { getEvent } from "@/lib/events";
 import { useSession } from "@/lib/auth";
 import { EASE } from "@/lib/animation";
 import { trackEvent } from "@/lib/analytics";
+import { formatMx, toE164Mx } from "@/lib/phone";
 
 import { IdentifyStep } from "@/components/sections/checkout/IdentifyStep";
 import { DetailsStep } from "@/components/sections/checkout/DetailsStep";
@@ -41,10 +42,19 @@ function CheckoutPage() {
   useEffect(() => {
     if (authLoading || !session) return;
     // Updates funcionales: si el usuario ya escribió algo, no lo pisamos.
-    setEmail((prev) => prev || session.email);
+    // session.email es null en las cuentas que entraron con puro teléfono: sin el
+    // respaldo se precargaba `undefined` y el usuario quedaba en "details" con el
+    // botón deshabilitado y sin entender por qué.
+    setEmail((prev) => prev || (session.email ?? ""));
+    setPhone((prev) => prev || (session.phone ?? ""));
     setName((prev) => prev || session.name);
     setStep((prev) => (prev === "identify" ? "details" : prev));
   }, [authLoading, session]);
+
+  // El campo guarda lo que el corredor teclea; la orden y la confirmación por WhatsApp
+  // de la fase 8 necesitan la forma canónica "+52" + 10 dígitos, así que se deriva aquí
+  // una sola vez en vez de normalizar en cada punto de consumo.
+  const phoneE164 = useMemo(() => toE164Mx(phone), [phone]);
 
   const tier = event?.prices?.find((p) => p.available) ?? event?.prices?.[0];
   const total = tier ? tier.price * qty : 0;
@@ -88,7 +98,9 @@ function CheckoutPage() {
       setProcessing(false);
       setStep("done");
       // Simulated "order emailed" confirmation. No real inbox is touched.
-      toast.success(`Orden ${orderId} enviada a ${email}`);
+      // Sin correo el mensaje decía "enviada a " y quedaba colgando: quien compra
+      // con puro teléfono recibe la confirmación por ahí.
+      toast.success(`Orden ${orderId} enviada a ${email || formatMx(phoneE164) || "ti"}`);
       trackEvent("checkout_completed", {
         orderId,
         eventId: event?.id,
@@ -97,6 +109,10 @@ function CheckoutPage() {
         qty,
         division,
         category,
+        // Sin PII en analítica: solo si el corredor dejó cada canal de contacto, que es
+        // lo que sirve para medir cuántos compran con puro teléfono.
+        hasEmail: Boolean(email),
+        hasPhone: Boolean(phoneE164),
       });
     }, 900);
   };
@@ -188,9 +204,15 @@ function CheckoutPage() {
             >
               {step === "identify" && (
                 <IdentifyStep
-                  email={email}
-                  onEmailChange={setEmail}
-                  onLogin={() => navigate({ to: "/auth/login" })}
+                  // El carrito (evento, división, categoría, cantidad) vive solo en
+                  // la query string: sin devolver el ?redirect= el usuario que toca
+                  // "iniciar sesión" pierde la compra y nunca regresa aquí.
+                  onLogin={() =>
+                    navigate({
+                      to: "/auth/login",
+                      search: { redirect: window.location.pathname + window.location.search },
+                    })
+                  }
                   onContinueAsGuest={() => setStep("details")}
                 />
               )}
@@ -226,6 +248,7 @@ function CheckoutPage() {
               {step === "done" && (
                 <DoneStep
                   email={email}
+                  phoneLabel={formatMx(phoneE164)}
                   eventName={event.name}
                   division={division}
                   category={category}

@@ -27,8 +27,11 @@ export interface AdminStats {
 
 interface AdminUserRow {
   id: string;
-  email: string;
-  name: string;
+  // Nullable en la respuesta: desde que hay cuentas de solo-teléfono, un usuario
+  // puede no tener correo. Se normaliza abajo para que el panel nunca haga
+  // `.toLowerCase()` sobre undefined.
+  email: string | null;
+  name: string | null;
   role: string;
   created_at: string;
   races: number;
@@ -41,8 +44,8 @@ export async function adminUsers(): Promise<AdminUser[]> {
 
   return (data as AdminUserRow[]).map((r) => ({
     id: r.id,
-    email: r.email,
-    name: r.name,
+    email: r.email ?? "",
+    name: r.name?.trim() || "Corredor",
     role: r.role,
     createdAt: r.created_at,
     races: Number(r.races),

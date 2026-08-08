@@ -12,6 +12,18 @@
  * hubiera recuperado.
  */
 
+/**
+ * TTL corto a propósito: la caché es por proceso, así que este número es cuánto
+ * tarda en verse en producción un cambio hecho en el panel. Subirlo ahorraría
+ * consultas que ya son baratas a cambio de que el admin crea que el panel no
+ * guardó.
+ *
+ * Vive aquí y no en `site-pages.ts` porque lo comparten páginas y bloques, y
+ * ahora `site-pages` lee a `site-sections` para decidir si una página quedó en
+ * blanco: dejarlo allá haría circular ese import.
+ */
+export const VISIBILITY_TTL_MS = 30_000;
+
 interface Entry<T> {
   value: T;
   expiresAt: number;
