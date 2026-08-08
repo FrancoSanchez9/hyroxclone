@@ -12,8 +12,7 @@ import {
   Sunrise,
 } from "lucide-react";
 import { type RunluvEvent } from "@/data/events";
-import { SEASON_NAME } from "@/data/season";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
 
 // Franjas verdes diagonales reutilizables.
 const STRIPES = `repeating-linear-gradient(45deg, ${ACCENT} 0, ${ACCENT} 3px, transparent 3px, transparent 12px)`;
@@ -40,7 +39,13 @@ const cardItem = {
   show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE } },
 };
 
-export function EventWelcomeSection({ event }: { event: RunluvEvent }) {
+export function EventWelcomeSection({
+  event,
+  seasonName,
+}: {
+  event: RunluvEvent;
+  seasonName: string;
+}) {
   const paragraphs = event.description ?? (event.about ? [event.about] : []);
 
   return (
@@ -58,7 +63,7 @@ export function EventWelcomeSection({ event }: { event: RunluvEvent }) {
           {/* franja verde superior */}
           <span
             className="pointer-events-none absolute inset-x-0 top-0 h-1"
-            style={{ background: ACCENT }}
+            style={{ background: ACCENT_INK }}
             aria-hidden="true"
           />
           {/* franjas diagonales esquina */}
@@ -88,21 +93,24 @@ export function EventWelcomeSection({ event }: { event: RunluvEvent }) {
           <div className="relative">
             <span
               className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.3em]"
-              style={{ color: ACCENT }}
+              style={{ color: ACCENT_INK }}
             >
-              <span className="h-2 w-2 animate-pulse rounded-full" style={{ background: ACCENT }} />
-              Primera parada · {SEASON_NAME}
+              <span
+                className="h-2 w-2 animate-pulse rounded-full"
+                style={{ background: ACCENT_INK }}
+              />
+              Primera parada · {seasonName}
             </span>
             <h2
               id="welcome-heading"
               className="mt-4 text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[0.9] tracking-wide uppercase text-balance"
-              style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT }}
+              style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT_INK }}
             >
               {event.tagline}
             </h2>
             <div
               className="mt-6 flex max-w-2xl flex-col gap-4 border-l-2 pl-6"
-              style={{ borderColor: ACCENT }}
+              style={{ borderColor: ACCENT_INK }}
             >
               {paragraphs.map((p, i) => (
                 <m.p
@@ -125,7 +133,7 @@ export function EventWelcomeSection({ event }: { event: RunluvEvent }) {
       <section aria-labelledby="info-heading">
         <p
           className="mb-2 text-[10px] font-bold uppercase tracking-[0.25em]"
-          style={{ color: ACCENT }}
+          style={{ color: ACCENT_INK }}
         >
           Anuncio
         </p>
@@ -155,19 +163,19 @@ export function EventWelcomeSection({ event }: { event: RunluvEvent }) {
               variants={cardItem}
               whileHover={{ y: -3 }}
               transition={{ type: "spring", stiffness: 400, damping: 24 }}
-              className="group relative flex items-center gap-4 overflow-hidden border border-white/10 bg-white/2 p-5 transition-colors duration-200 hover:border-rl-accent/40"
+              className="group relative flex items-center gap-4 overflow-hidden border border-white/10 bg-white/2 p-5 transition-colors duration-200 hover:border-rl-accent-ink/40"
             >
               {/* franja lateral que crece en hover */}
               <span
                 className="pointer-events-none absolute inset-y-0 left-0 w-0.5 transition-[width] duration-200 group-hover:w-1.5"
-                style={{ background: ACCENT }}
+                style={{ background: ACCENT_INK }}
                 aria-hidden="true"
               />
               <span
-                className="flex h-11 w-11 shrink-0 items-center justify-center border border-rl-accent/30"
+                className="flex h-11 w-11 shrink-0 items-center justify-center border border-rl-accent-ink/30"
                 style={{ background: "rgba(212,255,0,0.08)" }}
               >
-                <Icon size={18} style={{ color: ACCENT }} aria-hidden="true" />
+                <Icon size={18} style={{ color: ACCENT_INK }} aria-hidden="true" />
               </span>
               <span className="flex-1 text-sm font-semibold uppercase tracking-wide text-white/80">
                 {label}
@@ -186,10 +194,10 @@ export function EventWelcomeSection({ event }: { event: RunluvEvent }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.45, ease: EASE }}
-            className="relative flex flex-col gap-4 overflow-hidden border border-white/10 border-t-2 border-t-rl-accent bg-white/2 p-6"
+            className="relative flex flex-col gap-4 overflow-hidden border border-white/10 border-t-2 border-t-rl-accent-ink bg-white/2 p-6"
           >
             <div className="flex items-center gap-3">
-              <CalendarClock size={22} style={{ color: ACCENT }} aria-hidden="true" />
+              <CalendarClock size={22} style={{ color: ACCENT_INK }} aria-hidden="true" />
               <h3
                 className="text-2xl leading-none tracking-wide text-white uppercase"
                 style={{ fontFamily: "'Bebas Neue', sans-serif" }}
@@ -211,7 +219,7 @@ export function EventWelcomeSection({ event }: { event: RunluvEvent }) {
                   <Icon
                     size={15}
                     className="mt-0.5 shrink-0"
-                    style={{ color: ACCENT }}
+                    style={{ color: ACCENT_INK }}
                     aria-hidden="true"
                   />
                   <span className="text-xs leading-relaxed text-white/60">{text}</span>
@@ -225,10 +233,10 @@ export function EventWelcomeSection({ event }: { event: RunluvEvent }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.45, delay: 0.1, ease: EASE }}
-            className="relative flex flex-col gap-4 overflow-hidden border border-white/10 border-t-2 border-t-rl-accent bg-white/2 p-6"
+            className="relative flex flex-col gap-4 overflow-hidden border border-white/10 border-t-2 border-t-rl-accent-ink bg-white/2 p-6"
           >
             <div className="flex items-center gap-3">
-              <Sunrise size={22} style={{ color: ACCENT }} aria-hidden="true" />
+              <Sunrise size={22} style={{ color: ACCENT_INK }} aria-hidden="true" />
               <h3
                 className="text-2xl leading-none tracking-wide text-white uppercase"
                 style={{ fontFamily: "'Bebas Neue', sans-serif" }}
@@ -241,7 +249,7 @@ export function EventWelcomeSection({ event }: { event: RunluvEvent }) {
                 <Clock
                   size={15}
                   className="mt-0.5 shrink-0"
-                  style={{ color: ACCENT }}
+                  style={{ color: ACCENT_INK }}
                   aria-hidden="true"
                 />
                 <span className="text-xs leading-relaxed text-white/60">
@@ -252,7 +260,7 @@ export function EventWelcomeSection({ event }: { event: RunluvEvent }) {
                 <Clock
                   size={15}
                   className="mt-0.5 shrink-0"
-                  style={{ color: ACCENT }}
+                  style={{ color: ACCENT_INK }}
                   aria-hidden="true"
                 />
                 <span className="text-xs leading-relaxed text-white/60">
@@ -262,7 +270,7 @@ export function EventWelcomeSection({ event }: { event: RunluvEvent }) {
             </div>
             <p
               className="mt-auto flex items-center gap-2 border-t border-white/10 pt-4 text-xs font-bold uppercase tracking-widest"
-              style={{ color: ACCENT }}
+              style={{ color: ACCENT_INK }}
             >
               <span
                 className="h-2.5 w-6 shrink-0"

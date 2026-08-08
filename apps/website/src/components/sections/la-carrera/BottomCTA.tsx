@@ -1,7 +1,7 @@
 import { m } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
 
 export function BottomCTA() {
   return (
@@ -28,7 +28,7 @@ export function BottomCTA() {
           className="text-balance text-5xl uppercase leading-none tracking-wide text-white sm:text-6xl md:text-7xl"
           style={{ fontFamily: "'Bebas Neue', sans-serif" }}
         >
-          Encuentra tu <span style={{ color: ACCENT }}>carrera</span>
+          Encuentra tu <span style={{ color: ACCENT_INK }}>carrera</span>
         </h2>
         <p className="max-w-prose text-base leading-relaxed text-white/55">
           Cinco autódromos. Una temporada. Elige tu ciudad, elige tu desafío e inscríbete.

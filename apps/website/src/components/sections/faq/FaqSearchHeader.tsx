@@ -19,11 +19,11 @@ export function FaqSearchHeader({
 }) {
   return (
     <header className="mb-9 sm:mb-12">
-      <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-rl-accent sm:text-sm">
+      <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-rl-accent-ink sm:text-sm">
         runluv® México
       </p>
       <h1 className="max-w-4xl text-balance text-[clamp(3.25rem,9vw,7rem)] leading-[0.9] tracking-tight text-white uppercase">
-        Resuelve tus <span className="text-rl-accent">dudas</span>
+        Resuelve tus <span className="text-rl-accent-ink">dudas</span>
       </h1>
       <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-rl-text-secondary">
         Todo lo que necesitas saber antes de tu desafío runluv®.{" "}
@@ -50,7 +50,7 @@ export function FaqSearchHeader({
             value={query}
             onChange={(event) => onQueryChange(event.target.value)}
             placeholder={`Buscar en ${totalQuestions} preguntas…`}
-            className="min-h-13 w-full appearance-none border border-rl-border-strong bg-white/[0.045] py-3 pl-12 pr-14 text-base text-white placeholder:text-rl-text-muted transition-[border-color,background-color,box-shadow] duration-160 hover:border-white/40 focus:border-rl-accent focus:bg-black/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-rl-accent/30"
+            className="min-h-13 w-full appearance-none border border-rl-border-strong bg-white/[0.045] py-3 pl-12 pr-14 text-base text-white placeholder:text-rl-text-muted transition-[border-color,background-color,box-shadow] duration-160 hover:border-white/40 focus:border-rl-accent-ink focus:bg-black/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-rl-accent-ink/30"
           />
           {query && (
             <button

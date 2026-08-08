@@ -1,9 +1,9 @@
 import { m } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { Trophy, ArrowRight } from "lucide-react";
-import { upcomingEvents } from "@/data/events";
+import { type RunluvEvent } from "@/data/events";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
 
 const MONTHS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
 function shortDate(dateStr: string) {
@@ -11,9 +11,10 @@ function shortDate(dateStr: string) {
   return `${d.getDate()} ${MONTHS[d.getMonth()].toUpperCase()} ${d.getFullYear()}`;
 }
 
-export function QualifySection() {
-  const qualifiers = upcomingEvents.slice(0, 4);
-  const final = upcomingEvents[upcomingEvents.length - 1];
+export function QualifySection({ events }: { events: RunluvEvent[] }) {
+  // La última parada del calendario es la Gran Final; las anteriores, clasificatorias.
+  const qualifiers = events.slice(0, -1);
+  const final = events[events.length - 1];
 
   return (
     <section className="relative w-full overflow-hidden bg-rl-dark py-20 md:py-28">
@@ -29,7 +30,7 @@ export function QualifySection() {
         <div className="mb-14 max-w-2xl">
           <p
             className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT }}
+            style={{ color: ACCENT_INK }}
           >
             Clasificación
           </p>
@@ -70,7 +71,7 @@ export function QualifySection() {
                 style={{
                   fontFamily: "'Bebas Neue', sans-serif",
                   borderColor: "rgba(212,255,0,0.4)",
-                  color: ACCENT,
+                  color: ACCENT_INK,
                   background: "var(--color-rl-surface-subtle)",
                 }}
                 aria-hidden="true"
@@ -80,18 +81,18 @@ export function QualifySection() {
 
               <Link
                 to={event.registrationUrl}
-                className="group flex flex-col gap-1 border border-white/10 border-l-2 border-l-transparent bg-white/[0.03] p-5 transition-colors duration-200 hover:border-l-rl-accent"
+                className="group flex flex-col gap-1 border border-white/10 border-l-2 border-l-transparent bg-white/[0.03] p-5 transition-colors duration-200 hover:border-l-rl-accent-ink"
               >
                 <div className="flex items-center justify-between gap-3">
                   <h3
-                    className="text-2xl uppercase leading-none tracking-wide text-white transition-colors duration-200 group-hover:text-rl-accent"
+                    className="text-2xl uppercase leading-none tracking-wide text-white transition-colors duration-200 group-hover:text-rl-accent-ink"
                     style={{ fontFamily: "'Bebas Neue', sans-serif" }}
                   >
                     {event.name}
                   </h3>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-white/50 transition-[color,transform] duration-200 group-hover:translate-x-1 group-hover:text-rl-accent" />
+                  <ArrowRight className="h-4 w-4 shrink-0 text-white/50 transition-[color,transform] duration-200 group-hover:translate-x-1 group-hover:text-rl-accent-ink" />
                 </div>
-                <p className="text-xs uppercase tracking-widest" style={{ color: ACCENT }}>
+                <p className="text-xs uppercase tracking-widest" style={{ color: ACCENT_INK }}>
                   {shortDate(event.date)}
                 </p>
                 <p className="text-sm text-white/50">

@@ -1,6 +1,6 @@
 import { m } from "framer-motion";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT_INK, EASE } from "@/lib/theme";
 
 const phases = [
   {
@@ -48,7 +48,7 @@ export function TimelineSection() {
         <div className="mb-14 max-w-2xl">
           <p
             className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT }}
+            style={{ color: ACCENT_INK }}
           >
             Plan de entrenamiento
           </p>
@@ -83,13 +83,13 @@ export function TimelineSection() {
             >
               <div
                 className="absolute -left-[1.35rem] top-6 hidden h-3 w-3 rounded-full sm:block"
-                style={{ background: ACCENT }}
+                style={{ background: ACCENT_INK }}
                 aria-hidden="true"
               />
               <div className="flex h-full flex-col border border-white/10 bg-white/[0.03] p-6">
                 <p
                   className="text-xs font-bold uppercase tracking-widest"
-                  style={{ color: ACCENT }}
+                  style={{ color: ACCENT_INK }}
                 >
                   {phase.range}
                 </p>
@@ -104,7 +104,7 @@ export function TimelineSection() {
                     <li key={focus} className="flex items-start gap-2.5">
                       <span
                         className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
-                        style={{ background: ACCENT }}
+                        style={{ background: ACCENT_INK }}
                         aria-hidden="true"
                       />
                       <span className="text-sm leading-relaxed text-white/65">{focus}</span>

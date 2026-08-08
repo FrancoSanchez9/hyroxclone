@@ -1,75 +1,112 @@
 import { createFileRoute, useNavigate, redirect } from "@tanstack/react-router";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { m, AnimatePresence } from "framer-motion";
-import { toast } from "sonner";
 import {
   LayoutDashboard,
   CalendarDays,
   Users,
   PanelsTopLeft,
+  Inbox,
+  Trophy,
+  FileText,
   LogOut,
-  Pencil,
-  Star,
   ShieldCheck,
 } from "lucide-react";
 import { getSession, logout, useSession } from "@/lib/auth";
-import { upcomingEvents } from "@/data/events";
+import type { RunluvEvent } from "@/data/events";
+import { listEventsForAdmin } from "@/lib/events";
+import { adminStats, type AdminStats } from "@/lib/admin";
+import { countNew } from "@/lib/forms";
+import { EventsPanel } from "@/components/sections/admin/EventsPanel";
+import { ResultsPanel } from "@/components/sections/admin/ResultsPanel";
+import { ContentPanel } from "@/components/sections/admin/ContentPanel";
+import { InboxPanel } from "@/components/sections/admin/InboxPanel";
+import { SectionsPanel } from "@/components/sections/admin/SectionsPanel";
+import { UsersPanel } from "@/components/sections/admin/UsersPanel";
 import { cn } from "@/lib/utils";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT_INK, EASE } from "@/lib/theme";
 
-// ponytail: in-memory mock data + toasts; wire to a real API when a backend exists.
+// Todo el panel lee de Supabase: eventos y secciones desde sus tablas, usuarios
+// y métricas desde las RPC `admin_users()` / `admin_stats()`, que verifican el
+// rol antes de tocar `auth.users`.
 
 const TABS = [
   { id: "resumen", label: "Resumen", Icon: LayoutDashboard },
   { id: "eventos", label: "Eventos", Icon: CalendarDays },
+  { id: "resultados", label: "Resultados", Icon: Trophy },
+  { id: "solicitudes", label: "Solicitudes", Icon: Inbox },
   { id: "usuarios", label: "Usuarios", Icon: Users },
+  { id: "contenido", label: "Contenido", Icon: FileText },
   { id: "secciones", label: "Secciones", Icon: PanelsTopLeft },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
 
-const STATS = [
-  { value: "5", label: "Eventos activos" },
-  { value: "1,248", label: "Usuarios" },
-  { value: "3,412", label: "Inscripciones" },
-  { value: "$2.9M", label: "Ingresos MXN" },
-];
+// Los ingresos se abrevian sólo a partir del millón: por debajo, ver la cifra
+// exacta importa más que la estética.
+function money(mxn: number) {
+  if (mxn >= 1_000_000) return `$${(mxn / 1_000_000).toFixed(1)}M`;
+  return `$${mxn.toLocaleString("es-MX", { maximumFractionDigits: 0 })}`;
+}
 
-const MOCK_USERS = [
-  { name: "Ana Torres", email: "ana.torres@gmail.com", role: "runner", races: 3 },
-  { name: "Luis Hernández", email: "luish@hotmail.com", role: "runner", races: 1 },
-  { name: "María Sandoval", email: "msandoval@runluv.mx", role: "admin", races: 0 },
-  { name: "Carlos Peña", email: "cpena@gmail.com", role: "runner", races: 5 },
-  { name: "Sofía Ramos", email: "sofia.r@gmail.com", role: "runner", races: 2 },
-];
-
-const SITE_SECTIONS = [
-  { id: "hero", label: "Hero + contador" },
-  { id: "que-es", label: "¿Qué es runluv?" },
-  { id: "desafios", label: "Elige tu desafío" },
-  { id: "stats", label: "Stats (franja lima)" },
-  { id: "eventos", label: "Próximas carreras" },
-];
-
-const demoToast = () => toast("Demo — los cambios no se guardan todavía");
-
-const MONTHS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
-
-function MonthDate({ dateStr }: { dateStr: string }) {
-  const d = new Date(dateStr + "T00:00:00");
-  return (
-    <span className="tabular-nums text-white/60">
-      {d.getDate()} {MONTHS[d.getMonth()]} {d.getFullYear()}
-    </span>
-  );
+function statCards(data: AdminStats | null) {
+  const n = (v: number) => (data === null ? "—" : v.toLocaleString("es-MX"));
+  return [
+    { value: n(data?.events ?? 0), label: "Eventos activos" },
+    { value: n(data?.users ?? 0), label: "Usuarios" },
+    { value: n(data?.registrations ?? 0), label: "Inscripciones" },
+    { value: data === null ? "—" : money(data.revenue), label: "Ingresos MXN" },
+    { value: n(data?.leads ?? 0), label: "Leads captados" },
+  ];
 }
 
 function AdminPage() {
   const navigate = useNavigate();
   const { session } = useSession();
   const [tab, setTab] = useState<TabId>("resumen");
-  const [visible, setVisible] = useState<Record<string, boolean>>(() =>
-    Object.fromEntries(SITE_SECTIONS.map((s) => [s.id, true])),
-  );
+  const [events, setEvents] = useState<RunluvEvent[]>([]);
+  const [eventsLoading, setEventsLoading] = useState(true);
+  const [eventsError, setEventsError] = useState<string | null>(null);
+  const [stats, setStats] = useState<AdminStats | null>(null);
+  const [statsError, setStatsError] = useState<string | null>(null);
+  const [pending, setPending] = useState(0);
+
+  const loadEvents = useCallback(async () => {
+    setEventsLoading(true);
+    setEventsError(null);
+    try {
+      setEvents(await listEventsForAdmin());
+    } catch (e) {
+      setEventsError(e instanceof Error ? e.message : "No se pudieron cargar los eventos.");
+    } finally {
+      setEventsLoading(false);
+    }
+  }, []);
+
+  const loadStats = useCallback(async () => {
+    setStatsError(null);
+    try {
+      setStats(await adminStats());
+    } catch (e) {
+      setStatsError(e instanceof Error ? e.message : "No se pudieron cargar las métricas.");
+    }
+  }, []);
+
+  // Cuántas solicitudes siguen sin abrir: es el número que decide si hay que
+  // entrar al panel hoy, así que va en la pestaña y no escondido dentro.
+  const loadPending = useCallback(async () => {
+    try {
+      const counts = await countNew();
+      setPending(Object.values(counts).reduce((a: number, b: number) => a + b, 0));
+    } catch {
+      setPending(0); // sin permisos o sin red: el badge simplemente no aparece
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadEvents();
+    void loadStats();
+    void loadPending();
+  }, [loadEvents, loadStats, loadPending]);
 
   const handleLogout = async () => {
     await logout();
@@ -90,7 +127,7 @@ function AdminPage() {
           <div>
             <p
               className="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.3em]"
-              style={{ color: ACCENT }}
+              style={{ color: ACCENT_INK }}
             >
               <ShieldCheck className="h-4 w-4" />
               Administración
@@ -99,7 +136,7 @@ function AdminPage() {
               className="text-[clamp(2.2rem,6vw,4rem)] leading-[0.9] tracking-tight text-white uppercase"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
-              Panel <span style={{ color: ACCENT }}>runluv®</span>
+              Panel <span style={{ color: ACCENT_INK }}>runluv®</span>
             </h1>
             <p className="mt-2 text-xs text-white/50">{session?.email}</p>
           </div>
@@ -123,12 +160,22 @@ function AdminPage() {
               className={cn(
                 "inline-flex items-center gap-2 border px-4 py-2.5 text-xs font-bold uppercase tracking-widest transition-[background-color,border-color,color] duration-150 active:scale-[0.96]",
                 tab === id
-                  ? "border-rl-accent bg-rl-accent text-black"
+                  ? "border-rl-accent-ink bg-rl-accent text-black"
                   : "border-white/15 text-white/50 hover:border-white/40 hover:text-white",
               )}
             >
               <Icon className="h-3.5 w-3.5" />
               {label}
+              {id === "solicitudes" && pending > 0 && (
+                <span
+                  className={cn(
+                    "ml-0.5 min-w-5 px-1.5 py-0.5 text-[10px] font-bold tabular-nums",
+                    tab === id ? "bg-black/20 text-black" : "bg-rl-accent text-black",
+                  )}
+                >
+                  {pending}
+                </span>
+              )}
             </button>
           ))}
         </div>
@@ -144,178 +191,52 @@ function AdminPage() {
             className="pt-8"
           >
             {tab === "resumen" && (
-              <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                {STATS.map((s) => (
-                  <div key={s.label} className="border border-white/10 bg-white/[0.03] p-6">
-                    <p
-                      className="tabular-nums text-4xl leading-none sm:text-5xl"
-                      style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT }}
-                    >
-                      {s.value}
-                    </p>
-                    <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-white/50">
-                      {s.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              <>
+                {statsError && (
+                  <p className="mb-4 border border-red-500/30 bg-red-500/5 p-4 text-sm text-red-300">
+                    {statsError}
+                  </p>
+                )}
+                <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
+                  {statCards(statsError ? null : stats).map((s) => (
+                    <div key={s.label} className="border border-white/10 bg-white/[0.03] p-6">
+                      <p
+                        className="tabular-nums text-4xl leading-none sm:text-5xl"
+                        style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT_INK }}
+                      >
+                        {s.value}
+                      </p>
+                      <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-white/50">
+                        {s.label}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-4 text-xs text-white/35">
+                  Inscripciones e ingresos cuentan solo órdenes pagadas; se llenarán cuando el
+                  checkout cobre de verdad (Fase 4).
+                </p>
+              </>
             )}
 
             {tab === "eventos" && (
-              <div className="overflow-x-auto border border-white/10">
-                <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead>
-                    <tr style={{ background: ACCENT }}>
-                      {["Evento", "Fecha", "Ciudad", "Cupo", "Estado", ""].map((h) => (
-                        <th
-                          key={h}
-                          className="px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-black"
-                        >
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-white/10">
-                    {upcomingEvents.map((e) => (
-                      <tr
-                        key={e.id}
-                        className="transition-colors duration-150 hover:bg-white/[0.03]"
-                      >
-                        <td className="px-4 py-3.5 font-semibold text-white">{e.name}</td>
-                        <td className="px-4 py-3.5">
-                          <MonthDate dateStr={e.date} />
-                        </td>
-                        <td className="px-4 py-3.5 text-white/60">{e.city}</td>
-                        <td className="px-4 py-3.5 tabular-nums text-white/60">
-                          {e.spotsLeft ?? "—"}
-                        </td>
-                        <td className="px-4 py-3.5">
-                          {e.featured ? (
-                            <span
-                              className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-black"
-                              style={{ background: ACCENT }}
-                            >
-                              Próxima
-                            </span>
-                          ) : (
-                            <span className="text-xs text-white/50">Activo</span>
-                          )}
-                        </td>
-                        <td className="px-4 py-3.5">
-                          <div className="flex justify-end gap-1.5">
-                            <button
-                              type="button"
-                              onClick={demoToast}
-                              aria-label={`Editar ${e.name}`}
-                              className="border border-white/15 p-2 text-white/50 transition-colors duration-150 hover:border-white/50 hover:text-white active:scale-[0.94]"
-                            >
-                              <Pencil className="h-3.5 w-3.5" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={demoToast}
-                              aria-label={`Destacar ${e.name}`}
-                              className="border border-white/15 p-2 text-white/50 transition-colors duration-150 hover:border-rl-accent hover:text-rl-accent active:scale-[0.94]"
-                            >
-                              <Star className="h-3.5 w-3.5" />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <EventsPanel
+                events={events}
+                loading={eventsLoading}
+                error={eventsError}
+                onRefresh={() => void loadEvents()}
+              />
             )}
 
-            {tab === "usuarios" && (
-              <div className="overflow-x-auto border border-white/10">
-                <table className="w-full min-w-[560px] text-left text-sm">
-                  <thead>
-                    <tr style={{ background: ACCENT }}>
-                      {["Nombre", "Correo", "Rol", "Carreras"].map((h) => (
-                        <th
-                          key={h}
-                          className="px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-black"
-                        >
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-white/10">
-                    {MOCK_USERS.map((u) => (
-                      <tr
-                        key={u.email}
-                        className="transition-colors duration-150 hover:bg-white/[0.03]"
-                      >
-                        <td className="px-4 py-3.5 font-semibold text-white">{u.name}</td>
-                        <td className="px-4 py-3.5 text-white/60">{u.email}</td>
-                        <td className="px-4 py-3.5">
-                          <span
-                            className={cn(
-                              "px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest",
-                              u.role === "admin"
-                                ? "bg-rl-accent text-black"
-                                : "border border-white/20 text-white/50",
-                            )}
-                          >
-                            {u.role}
-                          </span>
-                        </td>
-                        <td className="px-4 py-3.5 tabular-nums text-white/60">{u.races}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
+            {tab === "resultados" && <ResultsPanel events={events} />}
 
-            {tab === "secciones" && (
-              <div className="flex max-w-2xl flex-col gap-3">
-                <p className="mb-2 text-sm text-white/50">
-                  Controla qué secciones se muestran en la página de inicio.
-                </p>
-                {SITE_SECTIONS.map((s) => {
-                  const on = visible[s.id];
-                  return (
-                    <button
-                      key={s.id}
-                      type="button"
-                      role="switch"
-                      aria-checked={on}
-                      onClick={() => {
-                        setVisible((v) => ({ ...v, [s.id]: !v[s.id] }));
-                        demoToast();
-                      }}
-                      className="flex items-center justify-between border border-white/10 bg-white/[0.03] px-5 py-4 text-left transition-colors duration-150 hover:border-white/25 active:scale-[0.99]"
-                    >
-                      <span
-                        className={cn("text-sm font-semibold", on ? "text-white" : "text-white/50")}
-                      >
-                        {s.label}
-                      </span>
-                      {/* Toggle */}
-                      <span
-                        className="relative h-6 w-11 shrink-0 rounded-full transition-colors duration-200"
-                        style={{
-                          background: on
-                            ? ACCENT
-                            : "color-mix(in srgb, var(--color-white) 15%, transparent)",
-                        }}
-                        aria-hidden="true"
-                      >
-                        <span
-                          className="absolute top-0.5 h-5 w-5 rounded-full bg-black transition-transform duration-200 ease-out-strong"
-                          style={{ transform: on ? "translateX(1.45rem)" : "translateX(0.125rem)" }}
-                        />
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
+            {tab === "solicitudes" && <InboxPanel onCountsChanged={() => void loadPending()} />}
+
+            {tab === "usuarios" && <UsersPanel />}
+
+            {tab === "contenido" && <ContentPanel />}
+
+            {tab === "secciones" && <SectionsPanel />}
           </m.div>
         </AnimatePresence>
       </div>

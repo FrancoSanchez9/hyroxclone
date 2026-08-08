@@ -1,15 +1,19 @@
 import { m } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { type RaceResult } from "@/data/results";
 import { Flag } from "./Flag";
 import { ACCENT } from "@/lib/theme";
 
+/**
+ * Un escalón del podio. Recibe la marca ya formateada porque cada modalidad la
+ * expresa distinto — tiempo, vueltas o kilómetros — y el podio no tiene por qué
+ * saber cuál aplica.
+ */
 export function PodiumCard({
   r,
   stepH,
   isWinner,
 }: {
-  r: RaceResult;
+  r: { rank: number | null; name: string; metric: string; nationality: string | null };
   stepH: number;
   isWinner?: boolean;
 }) {
@@ -28,15 +32,17 @@ export function PodiumCard({
       <div
         className={cn(
           "w-full flex flex-col items-center px-4 pt-5 pb-4 gap-1 border",
-          isWinner ? "border-rl-accent/50 bg-rl-accent/10" : "border-white/10 bg-white/2",
+          isWinner ? "border-rl-accent-ink/50 bg-rl-accent-ink/10" : "border-white/10 bg-white/2",
         )}
       >
-        <div className="flex items-center gap-2 mb-1">
-          <Flag code={r.flagCode} />
-          <span className="text-[10px] font-bold uppercase tracking-widest text-white/50">
-            {r.nationality}
-          </span>
-        </div>
+        {r.nationality && (
+          <div className="flex items-center gap-2 mb-1">
+            <Flag code={r.nationality.slice(0, 2).toLowerCase()} />
+            <span className="text-[10px] font-bold uppercase tracking-widest text-white/50">
+              {r.nationality}
+            </span>
+          </div>
+        )}
         {isWinner ? (
           <p
             className="text-white text-center uppercase leading-none text-pretty"
@@ -46,11 +52,11 @@ export function PodiumCard({
               letterSpacing: "0.06em",
             }}
           >
-            {r.firstName} {r.lastName}
+            {r.name}
           </p>
         ) : (
           <p className="text-sm font-bold text-white/90 text-center leading-tight text-pretty">
-            {r.firstName} {r.lastName}
+            {r.name}
           </p>
         )}
         <p
@@ -68,7 +74,7 @@ export function PodiumCard({
               : { fontSize: "1.1rem" }
           }
         >
-          {r.totalTime}
+          {r.metric}
         </p>
       </div>
       {/* Step */}

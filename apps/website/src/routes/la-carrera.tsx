@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { guardPage } from "@/lib/site-pages";
+import { getSectionVisibility, isVisible } from "@/lib/site-sections";
 import { LaCarreraHeroSection } from "@/components/sections/la-carrera/LaCarreraHeroSection";
 import { FormatSection } from "@/components/sections/la-carrera/FormatSection";
 import { DivisionsSection } from "@/components/sections/la-carrera/DivisionsSection";
@@ -7,19 +9,27 @@ import { RulesByModalitySection } from "@/components/sections/la-carrera/RulesBy
 import { BottomCTA } from "@/components/sections/la-carrera/BottomCTA";
 
 function LaCarreraPage() {
+  const sections = Route.useLoaderData();
+  // Los ids son los de `site_sections` con page_id='la-carrera'.
+  const show = (id: string) => isVisible(sections, id);
+
   return (
     <>
-      <LaCarreraHeroSection />
-      <FormatSection />
-      <DivisionsSection />
-      <RulesByModalitySection />
-      <RulesSection />
-      <BottomCTA />
+      {show("la-carrera.hero") && <LaCarreraHeroSection />}
+      {show("la-carrera.formato") && <FormatSection />}
+      {show("la-carrera.divisiones") && <DivisionsSection />}
+      {show("la-carrera.reglas-modalidad") && <RulesByModalitySection />}
+      {show("la-carrera.reglas") && <RulesSection />}
+      {show("la-carrera.cta") && <BottomCTA />}
     </>
   );
 }
 
 export const Route = createFileRoute("/la-carrera")({
+  // Guard de página: si el admin la apaga, la URL responde 404 de verdad en vez de
+  // seguir viva e indexada. Falla abierta: sin lectura de la base, se muestra.
+  beforeLoad: () => guardPage("la-carrera"),
+  loader: () => getSectionVisibility(),
   head: () => ({
     meta: [
       { title: "La Carrera | runluv® — Corre sobre circuitos de clase mundial" },

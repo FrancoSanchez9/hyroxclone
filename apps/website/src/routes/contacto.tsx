@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { guardPage } from "@/lib/site-pages";
 import { seo } from "@/lib/seo";
 import { useState } from "react";
 import { useForm } from "@tanstack/react-form";
@@ -8,6 +9,7 @@ import { Mail, MessageCircle, MapPin } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { submitContactMessage, submitErrorMessage } from "@/lib/forms";
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -76,13 +78,23 @@ function ContactoPage() {
       asunto: "",
       mensaje: "",
     },
-    // TODO: conectar con Supabase (insertar en tabla `mensajes_contacto`)
-    // y enviar notificación por correo. Por ahora solo confirma en el cliente.
-    onSubmit: async () => {
-      setSubmitted(true);
-      toast.success("¡Mensaje enviado!", {
-        description: "Gracias por escribirnos. Te responderemos lo antes posible.",
-      });
+    // Solo se confirma si la base aceptó el insert: un "¡Enviado!" sobre un
+    // mensaje perdido es peor que un error honesto.
+    onSubmit: async ({ value }) => {
+      try {
+        await submitContactMessage({
+          name: value.nombre,
+          email: value.email,
+          subject: value.asunto,
+          message: value.mensaje,
+        });
+        setSubmitted(true);
+        toast.success("¡Mensaje enviado!", {
+          description: "Gracias por escribirnos. Te responderemos lo antes posible.",
+        });
+      } catch (error) {
+        toast.error("No se pudo enviar", { description: submitErrorMessage(error) });
+      }
     },
   });
 
@@ -121,16 +133,16 @@ function ContactoPage() {
                   href={channel.href}
                   target={channel.href.startsWith("http") ? "_blank" : undefined}
                   rel={channel.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="group flex items-center gap-4 border border-rl-border bg-rl-card px-5 py-4 transition-[border-color,transform] duration-[160ms] hover:border-rl-accent focus-visible:outline-2 focus-visible:outline-rl-accent focus-visible:outline-offset-2 active:scale-[0.98]"
+                  className="group flex items-center gap-4 border border-rl-border bg-rl-card px-5 py-4 transition-[border-color,transform] duration-[160ms] hover:border-rl-accent-ink focus-visible:outline-2 focus-visible:outline-rl-accent-ink focus-visible:outline-offset-2 active:scale-[0.98]"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-rl-accent/10">
-                    <channel.icon className="h-5 w-5 text-rl-accent" />
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-rl-accent-ink/10">
+                    <channel.icon className="h-5 w-5 text-rl-accent-ink" />
                   </span>
                   <span className="min-w-0">
                     <span className="block text-xs uppercase tracking-widest text-white/60">
                       {channel.label}
                     </span>
-                    <span className="block truncate text-sm font-medium text-white group-hover:text-rl-accent">
+                    <span className="block truncate text-sm font-medium text-white group-hover:text-rl-accent-ink">
                       {channel.value}
                     </span>
                   </span>
@@ -138,8 +150,8 @@ function ContactoPage() {
               ))}
 
               <div className="flex items-center gap-4 border border-rl-border bg-rl-card px-5 py-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-rl-accent/10">
-                  <MapPin className="h-5 w-5 text-rl-accent" />
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-rl-accent-ink/10">
+                  <MapPin className="h-5 w-5 text-rl-accent-ink" />
                 </span>
                 <span className="min-w-0">
                   <span className="block text-xs uppercase tracking-widest text-white/60">
@@ -153,7 +165,7 @@ function ContactoPage() {
 
           {/* Formulario */}
           <div>
-            <Badge variant="outline" className="mb-4 text-rl-accent border-rl-accent/30">
+            <Badge variant="outline" className="mb-4 text-rl-accent-ink border-rl-accent-ink/30">
               FORMULARIO
             </Badge>
             <h2
@@ -168,10 +180,10 @@ function ContactoPage() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, ease: "easeOut" }}
-                className="rounded-lg border border-rl-accent/30 bg-rl-accent/5 px-6 py-8 text-center"
+                className="rounded-lg border border-rl-accent-ink/30 bg-rl-accent-ink/5 px-6 py-8 text-center"
               >
                 <p
-                  className="mb-2 text-2xl text-rl-accent"
+                  className="mb-2 text-2xl text-rl-accent-ink"
                   style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.05em" }}
                 >
                   ¡MENSAJE ENVIADO!
@@ -196,7 +208,7 @@ function ContactoPage() {
                         htmlFor={field.name}
                         className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-white/60"
                       >
-                        Nombre completo <span className="text-rl-accent">*</span>
+                        Nombre completo <span className="text-rl-accent-ink">*</span>
                       </label>
                       <input
                         id={field.name}
@@ -205,7 +217,7 @@ function ContactoPage() {
                         onBlur={field.handleBlur}
                         onChange={(e) => field.handleChange(e.target.value)}
                         required
-                        className="w-full border border-rl-border bg-rl-card2 px-4 py-3 text-sm text-white placeholder-white/30 outline-none transition-colors duration-150 focus:border-rl-accent focus-visible:ring-2 focus-visible:ring-rl-accent"
+                        className="w-full border border-rl-border bg-rl-card2 px-4 py-3 text-sm text-white placeholder-white/30 outline-none transition-colors duration-150 focus:border-rl-accent-ink focus-visible:ring-2 focus-visible:ring-rl-accent-ink"
                         placeholder="Tu nombre completo"
                       />
                     </div>
@@ -219,7 +231,7 @@ function ContactoPage() {
                         htmlFor={field.name}
                         className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-white/60"
                       >
-                        Email <span className="text-rl-accent">*</span>
+                        Email <span className="text-rl-accent-ink">*</span>
                       </label>
                       <input
                         id={field.name}
@@ -229,7 +241,7 @@ function ContactoPage() {
                         onBlur={field.handleBlur}
                         onChange={(e) => field.handleChange(e.target.value)}
                         required
-                        className="w-full border border-rl-border bg-rl-card2 px-4 py-3 text-sm text-white placeholder-white/30 outline-none transition-colors duration-150 focus:border-rl-accent focus-visible:ring-2 focus-visible:ring-rl-accent"
+                        className="w-full border border-rl-border bg-rl-card2 px-4 py-3 text-sm text-white placeholder-white/30 outline-none transition-colors duration-150 focus:border-rl-accent-ink focus-visible:ring-2 focus-visible:ring-rl-accent-ink"
                         placeholder="tu@email.com"
                       />
                     </div>
@@ -243,7 +255,7 @@ function ContactoPage() {
                         htmlFor={field.name}
                         className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-white/60"
                       >
-                        Asunto <span className="text-rl-accent">*</span>
+                        Asunto <span className="text-rl-accent-ink">*</span>
                       </label>
                       <select
                         id={field.name}
@@ -252,7 +264,7 @@ function ContactoPage() {
                         onBlur={field.handleBlur}
                         onChange={(e) => field.handleChange(e.target.value)}
                         required
-                        className="w-full appearance-none border border-rl-border bg-rl-card2 px-4 py-3 text-sm text-white outline-none transition-colors duration-150 focus:border-rl-accent focus-visible:ring-2 focus-visible:ring-rl-accent"
+                        className="w-full appearance-none border border-rl-border bg-rl-card2 px-4 py-3 text-sm text-white outline-none transition-colors duration-150 focus:border-rl-accent-ink focus-visible:ring-2 focus-visible:ring-rl-accent-ink"
                       >
                         <option value="" disabled>
                           Selecciona un tema
@@ -274,7 +286,7 @@ function ContactoPage() {
                         htmlFor={field.name}
                         className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-white/60"
                       >
-                        Mensaje <span className="text-rl-accent">*</span>
+                        Mensaje <span className="text-rl-accent-ink">*</span>
                       </label>
                       <textarea
                         id={field.name}
@@ -284,7 +296,7 @@ function ContactoPage() {
                         onChange={(e) => field.handleChange(e.target.value)}
                         required
                         rows={5}
-                        className="w-full resize-none border border-rl-border bg-rl-card2 px-4 py-3 text-sm text-white placeholder-white/30 outline-none transition-colors duration-150 focus:border-rl-accent focus-visible:ring-2 focus-visible:ring-rl-accent"
+                        className="w-full resize-none border border-rl-border bg-rl-card2 px-4 py-3 text-sm text-white placeholder-white/30 outline-none transition-colors duration-150 focus:border-rl-accent-ink focus-visible:ring-2 focus-visible:ring-rl-accent-ink"
                         placeholder="Cuéntanos en qué podemos ayudarte..."
                       />
                     </div>
@@ -309,7 +321,7 @@ function ContactoPage() {
                   Al enviar aceptas nuestro{" "}
                   <a
                     href="/privacidad"
-                    className="text-rl-accent hover:underline focus-visible:outline-none focus-visible:underline"
+                    className="text-rl-accent-ink hover:underline focus-visible:outline-none focus-visible:underline"
                   >
                     Aviso de Privacidad
                   </a>
@@ -325,6 +337,9 @@ function ContactoPage() {
 }
 
 export const Route = createFileRoute("/contacto")({
+  // Guard de página: si el admin la apaga, la URL responde 404 de verdad en vez de
+  // seguir viva e indexada. Falla abierta: sin lectura de la base, se muestra.
+  beforeLoad: () => guardPage("contacto"),
   head: () => ({
     meta: seo({
       title: "Contacto",

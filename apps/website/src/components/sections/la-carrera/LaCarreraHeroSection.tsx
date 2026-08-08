@@ -3,7 +3,7 @@ import { m, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { RaceTrack } from "./RaceTrack";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
-import { ACCENT } from "@/lib/theme";
+import { ACCENT, ACCENT_INK } from "@/lib/theme";
 
 const TITLE_LINES: { text: string; accent?: boolean }[] = [
   { text: "LA CARRERA" },
@@ -37,7 +37,7 @@ export function LaCarreraHeroSection() {
         <div>
           <span
             className="hero-rise mb-5 inline-block text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ animationDelay: "0s", color: ACCENT }}
+            style={{ animationDelay: "0s", color: ACCENT_INK }}
           >
             La experiencia runluv®
           </span>
@@ -53,7 +53,7 @@ export function LaCarreraHeroSection() {
                   className="hero-line text-[clamp(2.8rem,8vw,6rem)]"
                   style={{
                     animationDelay: `${(0.1 + i * 0.1).toFixed(2)}s`,
-                    ...(line.accent ? { color: ACCENT } : {}),
+                    ...(line.accent ? { color: ACCENT_INK } : {}),
                   }}
                 >
                   {line.text}

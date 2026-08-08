@@ -1,21 +1,27 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { FaqAccordionItem } from "@/components/sections/faq/FaqAccordionItem";
-import { faqData, type FAQCategory } from "@/data/faq";
+import { type FAQCategory } from "@/data/faq";
 
 export function FaqCategoryList({
   categories,
+  allCategories,
   searchTerm,
   slug,
 }: {
   categories: FAQCategory[];
+  /**
+   * El catálogo completo, sin filtrar por la búsqueda: el índice numerado y el
+   * ancla de scroll deben ser estables aunque el usuario esté filtrando.
+   */
+  allCategories: FAQCategory[];
   searchTerm: string;
   slug: (title: string) => string;
 }) {
   return (
     <div className="space-y-14 sm:space-y-16">
       {categories.map((category) => {
-        const categoryIndex = faqData.findIndex((item) => item.title === category.title);
+        const categoryIndex = allCategories.findIndex((item) => item.title === category.title);
         const headingId = `faq-cat-${categoryIndex}`;
 
         return (
@@ -75,7 +81,7 @@ export function FaqCategoryList({
 
       <aside className="border-y border-rl-border-strong bg-white/[0.025] px-5 py-8 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:px-8">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-rl-accent">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-rl-accent-ink">
             ¿Aún tienes dudas?
           </p>
           <h2 className="mt-2 text-balance text-3xl leading-none text-white sm:text-4xl">

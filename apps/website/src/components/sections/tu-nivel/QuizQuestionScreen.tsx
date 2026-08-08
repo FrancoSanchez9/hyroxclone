@@ -1,10 +1,11 @@
 import { m, type Variants } from "framer-motion";
 import { ChevronLeft } from "lucide-react";
 import { EASE } from "@/lib/animation";
-import { ACCENT } from "@/lib/theme";
+
 import { QuizOption } from "./QuizOption";
 import type { LetterOption } from "@/lib/quiz-scoring";
 import type { BrujulaQuestion, NivelQuestion } from "./QuizSection";
+import { ACCENT_INK } from "@/lib/theme";
 
 export function QuizQuestionScreen({
   step,
@@ -46,7 +47,7 @@ export function QuizQuestionScreen({
         <div className="mb-4 flex items-center justify-between">
           <span
             className="border px-3 py-1.5 text-xs font-bold uppercase tracking-[0.2em]"
-            style={{ borderColor: "rgba(212,255,0,0.4)", color: ACCENT }}
+            style={{ borderColor: "rgba(212,255,0,0.4)", color: ACCENT_INK }}
           >
             {isBrujula ? "01 — Tu motor" : "02 — Tu nivel"}
           </span>
@@ -60,7 +61,7 @@ export function QuizQuestionScreen({
         <div className="h-1.5 w-full bg-white/10">
           <m.div
             className="h-full w-full"
-            style={{ background: ACCENT, transformOrigin: "left" }}
+            style={{ background: ACCENT_INK, transformOrigin: "left" }}
             initial={false}
             animate={{ scaleX: (step + 1) / totalQuestions }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: EASE }}

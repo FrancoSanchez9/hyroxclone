@@ -37,7 +37,15 @@
   --color-rl-card: #111111;
   --color-rl-card2: #1a1a1a;
   --color-rl-white: #ffffff;
+  /* El acento cumple dos trabajos distintos y sólo uno sobrevive al tema light:
+     - `rl-accent` es RELLENO: fondos sólidos con tinta oscura encima (CTAs,
+       badges, chips activos). Funciona igual en ambos temas.
+     - `rl-accent-ink` es TINTA: texto, iconos, bordes finos, rings, washes.
+       Lima puro sobre papel da 1.04:1 — invisible. En light se oscurece.
+     Regla: si el lima es el fondo → `rl-accent`; si es la marca sobre otra
+     superficie → `rl-accent-ink`. */
   --color-rl-accent: #d4ff00;
+  --color-rl-accent-ink: #d4ff00;
   --color-rl-muted: #666666;
 
   /* Aurora range — the accent stretched into a gradient family for atmospheric
@@ -86,6 +94,12 @@
   --color-rl-muted: #7c8172;
   --color-rl-border: rgba(16, 18, 4, 0.12);
 
+  /* Mismo hue que #d4ff00 (70°), bajado en luminancia hasta pasar AA:
+     5.09:1 sobre el canvas papel, 5.87:1 sobre las cards blancas.
+     Se lee como el lima de la marca en versión tinta, no como otro color.
+     `--color-rl-accent` NO se toca: el CTA lima sigue siendo lima. */
+  --color-rl-accent-ink: #5a6b00;
+
   --color-rl-surface-canvas: #f2f3ea;
   --color-rl-surface-subtle: #e9ebdf;
   --color-rl-surface-raised: #ffffff;
@@ -120,6 +134,7 @@
   --color-rl-card2: #1a1a1a;
   --color-rl-white: #ffffff;
   --color-rl-muted: #666666;
+  --color-rl-accent-ink: #d4ff00;
   --color-rl-border: rgba(255, 255, 255, 0.08);
   --color-rl-surface-canvas: #000000;
   --color-rl-surface-subtle: #0a0a0a;
@@ -198,6 +213,16 @@
     0 4px 16px rgba(16, 18, 4, 0.07),
     0 0 0 1px rgba(120, 140, 0, 0.16);
 }
+/* El CTA lima sobre papel casi no define su silueta (#d4ff00 vs #f2f3ea ≈ 1.04:1
+   de contraste de borde). Un hairline de la misma familia le devuelve el filo.
+   El par `.bg-rl-accent.text-black` selecciona sólo las superficies lima que
+   llevan tinta encima — botones, badges, chips activos — y deja fuera los
+   adornos sin texto (puntos de 2px, la barra de progreso de scroll), donde un
+   anillo inset se vería como un borde sucio. */
+[data-theme="light"] .bg-rl-accent.text-black {
+  box-shadow: inset 0 0 0 1px rgba(90, 107, 0, 0.35);
+}
+
 /* Every <Card> (and any surface opting in) lifts off the warm paper canvas. */
 [data-theme="light"] .rl-surface-card {
   box-shadow: var(--rl-shadow-sm);
@@ -285,9 +310,12 @@
     text-wrap: pretty;
   }
 
+  /* El fondo lima es constante en ambos temas, así que la tinta también debe
+     serlo: `--color-rl-surface-canvas` se invierte a papel en light y dejaba el
+     texto seleccionado en 1.04:1. Negro fijo — el mismo trato que los CTAs. */
   ::selection {
     background: var(--color-rl-accent);
-    color: var(--color-rl-surface-canvas);
+    color: #101204;
   }
 
   h1,

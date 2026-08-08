@@ -1,7 +1,7 @@
 import { m } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
 
 export function TrainingClubCTA() {
   return (
@@ -24,14 +24,14 @@ export function TrainingClubCTA() {
         transition={{ duration: 0.55, ease: EASE }}
         className="relative z-10 mx-auto flex max-w-2xl flex-col items-center gap-6 px-6 text-center"
       >
-        <p className="text-xs font-bold uppercase tracking-[0.3em]" style={{ color: ACCENT }}>
+        <p className="text-xs font-bold uppercase tracking-[0.3em]" style={{ color: ACCENT_INK }}>
           Comunidad
         </p>
         <h2
           className="text-balance text-5xl uppercase leading-none tracking-wide text-white sm:text-6xl md:text-7xl"
           style={{ fontFamily: "'Bebas Neue', sans-serif" }}
         >
-          Entrena con tu <span style={{ color: ACCENT }}>club</span>
+          Entrena con tu <span style={{ color: ACCENT_INK }}>club</span>
         </h2>
         <p className="max-w-prose text-base leading-relaxed text-white/55">
           Encuentra un club de running o un coach cerca de ti y prepárate en comunidad para tu

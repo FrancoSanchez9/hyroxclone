@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
-import { seasonPass, seasonCircuits } from "@/data/events";
-import { SEASON_NAME } from "@/data/season";
-import { ACCENT } from "@/lib/theme";
+import { type RunluvEvent } from "@/data/events";
+import { seasonCircuits } from "@/lib/events";
+import { seasonName } from "@/lib/season";
+import { ACCENT, ACCENT_INK } from "@/lib/theme";
 
 const perks = [
   "Inscripción a las 5 paradas de la temporada",
@@ -13,8 +14,17 @@ const perks = [
 
 const money = (n: number) => `$${n.toLocaleString("es-MX")}`;
 
-export function SeasonPassSection() {
+export function SeasonPassSection({
+  seasonPass,
+  events,
+}: {
+  seasonPass: RunluvEvent;
+  events: RunluvEvent[];
+}) {
   const tier = seasonPass.prices?.[0];
+  const circuits = seasonCircuits(events);
+  // La etiqueta sale del calendario recibido, no de una constante: el admin mueve fechas.
+  const season = seasonName(events);
 
   return (
     <section
@@ -27,9 +37,9 @@ export function SeasonPassSection() {
           <div>
             <p
               className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-              style={{ color: ACCENT }}
+              style={{ color: ACCENT_INK }}
             >
-              Pase · {SEASON_NAME}
+              Pase · {season}
             </p>
             <h2
               className="text-[clamp(3rem,8vw,6rem)] font-normal uppercase leading-[0.9] tracking-wide text-white text-balance"
@@ -37,7 +47,7 @@ export function SeasonPassSection() {
             >
               Una inscripción.
               <br />
-              <span style={{ color: ACCENT }}>Los 5 autódromos.</span>
+              <span style={{ color: ACCENT_INK }}>Los 5 autódromos.</span>
               <br />
               Un ranking.
             </h2>
@@ -50,7 +60,10 @@ export function SeasonPassSection() {
             <ul className="mt-8 flex flex-col gap-3">
               {perks.map((perk) => (
                 <li key={perk} className="flex items-start gap-3">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-rl-accent" aria-hidden="true" />
+                  <Check
+                    className="mt-0.5 h-4 w-4 shrink-0 text-rl-accent-ink"
+                    aria-hidden="true"
+                  />
                   <span className="text-sm leading-relaxed text-white/75 sm:text-base">{perk}</span>
                 </li>
               ))}
@@ -72,14 +85,14 @@ export function SeasonPassSection() {
             {tier?.note && (
               <p
                 className="mt-1 text-xs font-bold uppercase tracking-widest"
-                style={{ color: ACCENT }}
+                style={{ color: ACCENT_INK }}
               >
                 {tier.note}
               </p>
             )}
 
             <ol className="mt-8 flex flex-col gap-3">
-              {seasonCircuits.map((c, i) => (
+              {circuits.map((c, i) => (
                 <li key={c.id} className="flex items-center gap-3 border-b border-white/8 pb-3">
                   <span
                     className="flex h-6 w-6 shrink-0 items-center justify-center border border-white/20 text-[11px] font-bold tabular-nums text-white/60"

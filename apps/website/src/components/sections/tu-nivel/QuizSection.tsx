@@ -21,7 +21,7 @@ import {
 import { QuizIntroScreen } from "./QuizIntroScreen";
 import { QuizQuestionScreen } from "./QuizQuestionScreen";
 import { QuizResultScreen } from "./QuizResultScreen";
-import { ACCENT } from "@/lib/theme";
+import { ACCENT_HEX } from "@/lib/theme";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -259,7 +259,7 @@ async function generateShareImage(data: ShareCardData): Promise<Blob> {
 
   // Header — personalised brand line, auto-shrunk so long names still fit the margin
   ctx.letterSpacing = "8px";
-  ctx.fillStyle = ACCENT;
+  ctx.fillStyle = ACCENT_HEX;
   const header = data.name ? `EL ADN RUNLUV® DE ${data.name.toUpperCase()}` : "MI ADN RUNLUV®";
   let headerSize = 34;
   ctx.font = `bold ${headerSize}px Inter, sans-serif`;
@@ -272,7 +272,7 @@ async function generateShareImage(data: ShareCardData): Promise<Blob> {
 
   // Direction — the giant lime payoff
   ctx.font = "190px 'Bebas Neue', sans-serif";
-  ctx.fillStyle = ACCENT;
+  ctx.fillStyle = ACCENT_HEX;
   ctx.fillText(data.direction, M, 400);
 
   // ADN bars
@@ -289,11 +289,11 @@ async function generateShareImage(data: ShareCardData): Promise<Blob> {
     ctx.fillStyle = "rgba(255,255,255,0.85)";
     ctx.fillText(bar.label, M, y);
     const pctText = `${Math.round(bar.pct)}%`;
-    ctx.fillStyle = i === 0 ? ACCENT : "rgba(255,255,255,0.5)";
+    ctx.fillStyle = i === 0 ? ACCENT_HEX : "rgba(255,255,255,0.5)";
     ctx.fillText(pctText, W - M - ctx.measureText(pctText).width, y);
     ctx.fillStyle = "rgba(255,255,255,0.1)";
     ctx.fillRect(M, y + 18, barW, 10);
-    ctx.fillStyle = i === 0 ? ACCENT : "rgba(255,255,255,0.8)";
+    ctx.fillStyle = i === 0 ? ACCENT_HEX : "rgba(255,255,255,0.8)";
     ctx.fillRect(M, y + 18, barW * (bar.pct / 100), 10);
     y += 96;
   });
@@ -302,7 +302,7 @@ async function generateShareImage(data: ShareCardData): Promise<Blob> {
   y += 60;
   ctx.letterSpacing = "4px";
   ctx.font = "bold 28px Inter, sans-serif";
-  ctx.fillStyle = ACCENT;
+  ctx.fillStyle = ACCENT_HEX;
   ctx.fillText("MI ARQUETIPO", M, y);
   ctx.letterSpacing = "0px";
   y += 100;
@@ -320,7 +320,7 @@ async function generateShareImage(data: ShareCardData): Promise<Blob> {
   // Challenge — inverted lime card
   const cardY = 1440;
   const cardH = 330;
-  ctx.fillStyle = ACCENT;
+  ctx.fillStyle = ACCENT_HEX;
   ctx.fillRect(M, cardY, W - M * 2, cardH);
   ctx.letterSpacing = "4px";
   ctx.font = "bold 28px Inter, sans-serif";
@@ -341,7 +341,7 @@ async function generateShareImage(data: ShareCardData): Promise<Blob> {
   ctx.font = "bold 28px Inter, sans-serif";
   ctx.fillStyle = "rgba(255,255,255,0.45)";
   ctx.fillText("¿CUÁL ES TU SIGUIENTE VUELTA?", M, 1850);
-  ctx.fillStyle = ACCENT;
+  ctx.fillStyle = ACCENT_HEX;
   const runluvText = "RUNLUV.MX";
   ctx.fillText(runluvText, W - M - ctx.measureText(runluvText).width, 1850);
   ctx.letterSpacing = "0px";

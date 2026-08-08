@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { guardPage } from "@/lib/site-pages";
+import { getSectionVisibility, isVisible } from "@/lib/site-sections";
 import { m } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
@@ -7,7 +9,7 @@ import { PillarsSection } from "@/components/sections/preparacion/PillarsSection
 import { TimelineSection } from "@/components/sections/preparacion/TimelineSection";
 import { StationTipsSection } from "@/components/sections/preparacion/StationTipsSection";
 import { TrainingClubCTA } from "@/components/sections/preparacion/TrainingClubCTA";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
 
 function PrepHero() {
   return (
@@ -36,7 +38,7 @@ function PrepHero() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4 }}
           className="mb-4 inline-block text-xs font-bold uppercase tracking-[0.3em]"
-          style={{ color: ACCENT }}
+          style={{ color: ACCENT_INK }}
         >
           Preparación runluv®
         </m.span>
@@ -75,18 +77,25 @@ function PrepHero() {
 }
 
 function PreparacionPage() {
+  const sections = Route.useLoaderData();
+  const show = (id: string) => isVisible(sections, id);
+
   return (
     <>
-      <PrepHero />
-      <PillarsSection />
-      <TimelineSection />
-      <StationTipsSection />
-      <TrainingClubCTA />
+      {show("preparacion.hero") && <PrepHero />}
+      {show("preparacion.pilares") && <PillarsSection />}
+      {show("preparacion.timeline") && <TimelineSection />}
+      {show("preparacion.estaciones") && <StationTipsSection />}
+      {show("preparacion.club") && <TrainingClubCTA />}
     </>
   );
 }
 
 export const Route = createFileRoute("/preparacion")({
+  // Guard de página: si el admin la apaga, la URL responde 404 de verdad en vez de
+  // seguir viva e indexada. Falla abierta: sin lectura de la base, se muestra.
+  beforeLoad: () => guardPage("preparacion"),
+  loader: () => getSectionVisibility(),
   head: () => ({
     meta: [
       { title: "Preparación | runluv® — Guías y Entrenamientos para Competir" },

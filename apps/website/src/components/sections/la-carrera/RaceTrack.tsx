@@ -147,7 +147,7 @@ export function RaceTrack({ className }: { className?: string }) {
         >
           El circuito
         </span>
-        <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.28em] text-rl-accent sm:text-[10px]">
+        <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.28em] text-rl-accent-ink sm:text-[10px]">
           Autódromo · Clase mundial
         </span>
       </div>

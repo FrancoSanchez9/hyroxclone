@@ -1,11 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { guardPage } from "@/lib/site-pages";
 import { m } from "framer-motion";
 import { Star } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
 import { Link } from "@tanstack/react-router";
 import { Flag } from "@/components/sections/ranking/Flag";
+
+import { getEvents } from "@/lib/events";
+import { seasonName } from "@/lib/season";
 import { EASE } from "@/lib/theme";
-import { SEASON_NAME } from "@/data/season";
 
 const qualificationCriteria = [
   {
@@ -109,6 +112,8 @@ const elite15Athletes = [
 ];
 
 function Elite15Page() {
+  const events = Route.useLoaderData();
+
   return (
     <div style={{ background: "var(--color-rl-surface-canvas)", minHeight: "100dvh" }}>
       <PageHero
@@ -267,7 +272,7 @@ function Elite15Page() {
             className="mb-14"
           >
             <p className="text-xs font-bold uppercase tracking-[0.3em] text-white mb-3">
-              {SEASON_NAME}
+              {seasonName(events)}
             </p>
             <h2
               className="text-5xl md:text-7xl font-normal leading-none text-white uppercase"
@@ -374,5 +379,11 @@ function Elite15Page() {
 }
 
 export const Route = createFileRoute("/elite-15")({
+  // Guard de página: si el admin la apaga, la URL responde 404 de verdad en vez de
+  // seguir viva e indexada. Falla abierta: sin lectura de la base, se muestra.
+  beforeLoad: () => guardPage("elite-15"),
+  // La página era estática, pero la etiqueta de temporada tiene que salir del calendario
+  // real: es una lectura indexada más y getEvents() ya cae al respaldo si la base falla.
+  loader: () => getEvents(),
   component: Elite15Page,
 });

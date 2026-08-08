@@ -1,12 +1,13 @@
 import { m } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { ACCENT, EASE } from "@/lib/theme";
+
 import {
   DIVISION_HINTS,
   gridStagger,
   cardItem,
 } from "@/components/sections/eventos/registration/shared";
+import { ACCENT, EASE } from "@/lib/theme";
 
 export function DivisionStep({
   categories,
@@ -44,7 +45,7 @@ export function DivisionStep({
               className={cn(
                 "group relative flex cursor-pointer flex-col items-start gap-1 overflow-hidden border p-4 text-left transition-colors duration-200",
                 selected
-                  ? "border-rl-accent text-white"
+                  ? "border-rl-accent-ink text-white"
                   : "border-white/15 text-white/60 hover:border-white/40 hover:text-white",
               )}
               style={selected ? { background: "rgba(212,255,0,0.08)" } : undefined}
@@ -64,7 +65,7 @@ export function DivisionStep({
                 className={cn(
                   "absolute right-3 top-3 transition-[opacity,transform] duration-200",
                   selected
-                    ? "text-rl-accent opacity-100"
+                    ? "text-rl-accent-ink opacity-100"
                     : "-translate-x-1 text-white/50 opacity-0 group-hover:translate-x-0 group-hover:opacity-100",
                 )}
                 aria-hidden="true"

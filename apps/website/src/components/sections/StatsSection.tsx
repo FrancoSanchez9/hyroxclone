@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
-import { ACCENT } from "@/lib/theme";
+
 import { useInViewOnce } from "@/lib/useInViewOnce";
+import { ACCENT } from "@/lib/theme";
 
 interface Stat {
   prefix?: string;

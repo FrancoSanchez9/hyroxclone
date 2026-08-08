@@ -2,10 +2,11 @@ import { m, type Variants } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, RotateCcw, Share2 } from "lucide-react";
 import { EASE } from "@/lib/animation";
-import { ACCENT } from "@/lib/theme";
+
 import { DIRECTION_LABELS, MODAL_DESCRIPTIONS, type Direction } from "@/lib/quiz-scoring";
 import type { QuizLead } from "./QuizLeadForm";
 import type { QuizResult } from "./QuizSection";
+import { ACCENT, ACCENT_INK } from "@/lib/theme";
 
 export function QuizResultScreen({
   lead,
@@ -42,7 +43,7 @@ export function QuizResultScreen({
           className="text-balance text-4xl leading-none tracking-wider text-white uppercase sm:text-5xl"
           style={{ fontFamily: "'Bebas Neue', sans-serif" }}
         >
-          {lead?.name}, <span style={{ color: ACCENT }}>cruzaste la meta</span>
+          {lead?.name}, <span style={{ color: ACCENT_INK }}>cruzaste la meta</span>
         </p>
       </m.div>
 
@@ -52,7 +53,7 @@ export function QuizResultScreen({
         <m.div
           variants={sectionVariants}
           className="border border-white/10 border-l-2 bg-white/[0.03] p-6 lg:order-3"
-          style={{ borderLeftColor: ACCENT }}
+          style={{ borderLeftColor: ACCENT_INK }}
         >
           <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-white/50">
             Tu arquetipo
@@ -80,7 +81,7 @@ export function QuizResultScreen({
           </p>
           <p
             className="text-balance text-6xl leading-none tracking-wider uppercase sm:text-7xl"
-            style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT }}
+            style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT_INK }}
           >
             {DIRECTION_LABELS[result.topDirection]}
           </p>
@@ -128,7 +129,7 @@ export function QuizResultScreen({
                     style={{
                       background:
                         i === 0
-                          ? ACCENT
+                          ? ACCENT_INK
                           : "color-mix(in srgb, var(--color-white) 80%, transparent)",
                       transformOrigin: "left",
                     }}
@@ -183,7 +184,7 @@ export function QuizResultScreen({
                   className="flex items-center justify-between gap-2 border border-white/10 px-3 py-2.5 transition-colors duration-150 hover:border-white/30"
                 >
                   <span className="text-xs font-medium text-white">{alt.name}</span>
-                  <span className="tabular-nums text-xs font-bold" style={{ color: ACCENT }}>
+                  <span className="tabular-nums text-xs font-bold" style={{ color: ACCENT_INK }}>
                     {alt.affinity}%
                   </span>
                 </div>

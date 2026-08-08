@@ -1,7 +1,8 @@
 import { useRef } from "react";
 import { cn } from "@/lib/utils";
-import { ACCENT } from "@/lib/theme";
+
 import { useInViewOnce } from "@/lib/useInViewOnce";
+import { ACCENT_INK } from "@/lib/theme";
 
 interface AnimatedTitleProps {
   text: string;
@@ -40,7 +41,7 @@ export function AnimatedTitle({ text, className, accent = [] }: AnimatedTitlePro
             )}
             style={{
               transitionDelay: `${i * 35}ms`,
-              ...(accent.includes(w) ? { color: ACCENT } : {}),
+              ...(accent.includes(w) ? { color: ACCENT_INK } : {}),
             }}
           >
             {w}

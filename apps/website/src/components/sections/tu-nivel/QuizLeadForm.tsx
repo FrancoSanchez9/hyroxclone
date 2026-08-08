@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { ACCENT } from "@/lib/theme";
+import { ACCENT, ACCENT_INK } from "@/lib/theme";
 
 export interface QuizLead {
   name: string;
@@ -32,11 +32,11 @@ export function QuizLeadForm({ onSubmit }: { onSubmit: (lead: QuizLead) => void 
     <div className="mx-auto max-w-md">
       <p
         className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.3em]"
-        style={{ color: ACCENT }}
+        style={{ color: ACCENT_INK }}
       >
         <span
           className="h-2 w-2 animate-pulse rounded-full"
-          style={{ background: ACCENT }}
+          style={{ background: ACCENT_INK }}
           aria-hidden="true"
         />
         Casi en la meta
@@ -45,7 +45,7 @@ export function QuizLeadForm({ onSubmit }: { onSubmit: (lead: QuizLead) => void 
         className="text-balance text-4xl leading-[0.95] tracking-wide text-white uppercase sm:text-5xl"
         style={{ fontFamily: "'Bebas Neue', sans-serif" }}
       >
-        Desbloquea tu <span style={{ color: ACCENT }}>ADN runluv®</span>
+        Desbloquea tu <span style={{ color: ACCENT_INK }}>ADN runluv®</span>
       </h2>
       <p className="mt-4 text-sm leading-relaxed text-white/60">
         Terminaste el recorrido. Dinos cómo quieres que te llamemos y revela tu resultado.
@@ -56,7 +56,7 @@ export function QuizLeadForm({ onSubmit }: { onSubmit: (lead: QuizLead) => void 
           htmlFor="ql-name"
           className="text-[11px] font-bold uppercase tracking-widest text-white/50"
         >
-          ¿Cómo te gustaría que te llamen? <span style={{ color: ACCENT }}>*</span>
+          ¿Cómo te gustaría que te llamen? <span style={{ color: ACCENT_INK }}>*</span>
         </label>
         <input
           id="ql-name"
@@ -75,7 +75,7 @@ export function QuizLeadForm({ onSubmit }: { onSubmit: (lead: QuizLead) => void 
             borderColor: error
               ? "#f87171"
               : "color-mix(in srgb, var(--color-white) 15%, transparent)",
-            outlineColor: ACCENT,
+            outlineColor: ACCENT_INK,
           }}
           placeholder="Tu nombre o apodo"
         />

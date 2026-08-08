@@ -89,7 +89,7 @@ function AthleteCard({ athlete, index }: { athlete: (typeof athletes)[number]; i
         <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4">
           <span className="text-xs uppercase tracking-widest text-white/50">Best Time</span>
           <span
-            className="tabular-nums text-xl font-normal text-rl-accent"
+            className="tabular-nums text-xl font-normal text-rl-accent-ink"
             style={{ fontFamily: "'Bebas Neue', sans-serif" }}
           >
             {athlete.bestTime}
@@ -118,7 +118,7 @@ export function AthletesSection() {
           className="mb-14 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6"
         >
           <div>
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-rl-accent">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-rl-accent-ink">
               Elite Athletes
             </p>
             <AnimatedTitle
@@ -129,7 +129,7 @@ export function AthletesSection() {
           </div>
           <Link
             to="/athletes"
-            className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-white/50 hover:text-rl-accent transition-colors duration-200 border-b border-transparent hover:border-rl-accent pb-0.5 shrink-0"
+            className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-white/50 hover:text-rl-accent-ink transition-colors duration-200 border-b border-transparent hover:border-rl-accent-ink pb-0.5 shrink-0"
           >
             Meet All Athletes →
           </Link>

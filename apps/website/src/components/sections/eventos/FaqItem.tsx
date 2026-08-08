@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { ACCENT } from "@/lib/theme";
+import { ACCENT_INK } from "@/lib/theme";
 
 export function FaqItem({ q, a, index }: { q: string; a: string; index: number }) {
   const [open, setOpen] = useState(false);
@@ -22,7 +22,7 @@ export function FaqItem({ q, a, index }: { q: string; a: string; index: number }
           className="w-10 shrink-0 tabular-nums text-3xl leading-none transition-colors duration-200"
           style={{
             fontFamily: "'Bebas Neue', sans-serif",
-            color: open ? ACCENT : "color-mix(in srgb, var(--color-white) 25%, transparent)",
+            color: open ? ACCENT_INK : "color-mix(in srgb, var(--color-white) 25%, transparent)",
           }}
           aria-hidden="true"
         >
@@ -37,7 +37,7 @@ export function FaqItem({ q, a, index }: { q: string; a: string; index: number }
         <span
           className={cn("shrink-0 transition-transform duration-200", open && "rotate-45")}
           style={{
-            color: open ? ACCENT : "color-mix(in srgb, var(--color-white) 40%, transparent)",
+            color: open ? ACCENT_INK : "color-mix(in srgb, var(--color-white) 40%, transparent)",
           }}
           aria-hidden="true"
         >

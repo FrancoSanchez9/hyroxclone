@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { getSupabase } from "@/lib/supabase";
-import { ACCENT } from "@/lib/theme";
+import { ACCENT_INK } from "@/lib/theme";
 
 /**
  * Aterrizaje del OAuth de Google. Con flowType 'pkce' Supabase vuelve aquí con
@@ -85,7 +85,7 @@ function AuthCallbackPage() {
         </>
       ) : (
         <>
-          <Loader2 className="h-8 w-8 animate-spin" style={{ color: ACCENT }} />
+          <Loader2 className="h-8 w-8 animate-spin" style={{ color: ACCENT_INK }} />
           <p className="text-sm text-white/55">Completando tu inicio de sesión…</p>
         </>
       )}

@@ -27,7 +27,7 @@ export function HowToApplySection() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
           <div>
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-rl-accent">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-rl-accent-ink">
               Así empieza
             </p>
             <h2 className="text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.9] tracking-[0.01em] text-white">
@@ -51,7 +51,9 @@ export function HowToApplySection() {
                 key={step.number}
                 className="group grid gap-5 border-b border-rl-border-subtle py-7 sm:grid-cols-[4rem_1fr_auto] sm:items-start sm:gap-7"
               >
-                <span className="font-mono text-sm font-bold text-rl-accent">{step.number}</span>
+                <span className="font-mono text-sm font-bold text-rl-accent-ink">
+                  {step.number}
+                </span>
                 <div>
                   <h3 className="text-3xl leading-none tracking-wide text-white">{step.title}</h3>
                   <p className="mt-3 max-w-xl text-sm leading-relaxed text-rl-text-secondary">
@@ -59,7 +61,7 @@ export function HowToApplySection() {
                   </p>
                 </div>
                 <ArrowDownRight
-                  className="hidden h-6 w-6 text-rl-text-muted transition-[color,transform] duration-160 group-hover:translate-x-1 group-hover:translate-y-1 group-hover:text-rl-accent sm:block"
+                  className="hidden h-6 w-6 text-rl-text-muted transition-[color,transform] duration-160 group-hover:translate-x-1 group-hover:translate-y-1 group-hover:text-rl-accent-ink sm:block"
                   aria-hidden="true"
                 />
               </li>

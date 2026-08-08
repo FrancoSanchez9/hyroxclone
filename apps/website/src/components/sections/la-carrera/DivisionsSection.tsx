@@ -1,7 +1,7 @@
 import { m } from "framer-motion";
 import { divisions } from "@/data/events";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT_INK, EASE } from "@/lib/theme";
 
 export function DivisionsSection() {
   return (
@@ -10,7 +10,7 @@ export function DivisionsSection() {
         <div className="mb-12 max-w-2xl">
           <p
             className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT }}
+            style={{ color: ACCENT_INK }}
           >
             Categorías
           </p>
@@ -33,11 +33,11 @@ export function DivisionsSection() {
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE }}
               whileHover={{ y: -4 }}
-              className="group flex flex-col gap-3 border border-white/10 border-l-2 border-l-transparent bg-white/[0.03] p-6 transition-colors duration-200 hover:border-l-rl-accent"
+              className="group flex flex-col gap-3 border border-white/10 border-l-2 border-l-transparent bg-white/[0.03] p-6 transition-colors duration-200 hover:border-l-rl-accent-ink"
             >
               <div className="flex items-baseline justify-between gap-3">
                 <h3
-                  className="text-3xl uppercase leading-none tracking-wide text-white transition-colors duration-200 group-hover:text-rl-accent"
+                  className="text-3xl uppercase leading-none tracking-wide text-white transition-colors duration-200 group-hover:text-rl-accent-ink"
                   style={{ fontFamily: "'Bebas Neue', sans-serif" }}
                 >
                   {division.name}
@@ -54,7 +54,7 @@ export function DivisionsSection() {
                 <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50">
                   Formato
                 </p>
-                <p className="mt-1 text-xs font-semibold" style={{ color: ACCENT }}>
+                <p className="mt-1 text-xs font-semibold" style={{ color: ACCENT_INK }}>
                   {division.weights.women}
                 </p>
               </div>

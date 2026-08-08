@@ -1,4 +1,4 @@
-import { ACCENT } from "@/lib/theme";
+import { ACCENT_INK } from "@/lib/theme";
 
 export function OrderSummary({
   eventName,
@@ -24,7 +24,7 @@ export function OrderSummary({
           <span className="text-[10px] font-bold uppercase tracking-widest text-white/50">
             Orden
           </span>
-          <span className="font-mono text-sm font-bold" style={{ color: ACCENT }}>
+          <span className="font-mono text-sm font-bold" style={{ color: ACCENT_INK }}>
             {orderId}
           </span>
         </div>

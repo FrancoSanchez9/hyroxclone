@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "@tanstack/react-router";
+import { Link, useLocation, useLoaderData } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { navItems, topRightLinks } from "@/data/navigation";
+import { isPageVisible } from "@/lib/site-pages";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import logoSrc from "@/assets/logo-mark.webp";
@@ -11,6 +12,14 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const mobileDialogRef = useRef<HTMLDialogElement>(null);
   const { pathname: currentPath } = useLocation();
+
+  // La visibilidad se lee del loader del root porque la Navbar vive fuera de toda
+  // ruta. Enlazar a una página apagada dejaría un enlace del menú que devuelve 404.
+  const { pages } = useLoaderData({ from: "__root__" });
+  const showPage = (pageId?: string) => !pageId || isPageVisible(pages, pageId);
+
+  const visibleNavItems = navItems.filter((item) => showPage(item.pageId));
+  const visibleTopRightLinks = topRightLinks.filter((link) => showPage(link.pageId));
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 8);
@@ -86,7 +95,7 @@ export function Navbar() {
           </Link>
 
           <div className="hidden md:flex items-center gap-0.5">
-            {navItems.map((item) => {
+            {visibleNavItems.map((item) => {
               const isActive = item.href
                 ? currentPath === item.href || currentPath.startsWith(item.href + "/")
                 : false;
@@ -120,25 +129,33 @@ export function Navbar() {
               )}
               inert={hideActions}
             >
-              <Link
-                to="/tu-nivel"
-                className="px-4 py-2 text-xs font-bold uppercase tracking-widest text-rl-accent border border-rl-accent/50 transition-[background-color,border-color,transform] duration-[160ms] ease-out-strong hover:bg-rl-accent/10 hover:border-rl-accent active:scale-[0.96]"
-              >
-                Tu reto
-              </Link>
-              <Link
-                to="/ranking"
-                className="px-4 py-2 text-xs font-bold uppercase tracking-widest text-white/80 border border-white/25 transition-[background-color,border-color,color,transform] duration-[160ms] ease-out-strong hover:border-white hover:text-white active:scale-[0.96]"
-              >
-                Ranking
-              </Link>
-              <Link
-                to="/eventos"
-                className="btn-sheen px-5 py-2 text-xs font-bold uppercase tracking-widest text-black bg-rl-accent transition-[filter,transform] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
-                style={{ boxShadow: "0 0 24px rgba(212,255,0,0.25)" }}
-              >
-                Inscripciones
-              </Link>
+              {/* Estos tres van sueltos en el JSX (estilos distintos), así que se
+                  condicionan uno a uno: si no, se escaparían del filtro. */}
+              {showPage("tu-nivel") && (
+                <Link
+                  to="/tu-nivel"
+                  className="px-4 py-2 text-xs font-bold uppercase tracking-widest text-rl-accent-ink border border-rl-accent-ink/50 transition-[background-color,border-color,transform] duration-[160ms] ease-out-strong hover:bg-rl-accent-ink/10 hover:border-rl-accent-ink active:scale-[0.96]"
+                >
+                  Tu reto
+                </Link>
+              )}
+              {showPage("ranking") && (
+                <Link
+                  to="/ranking"
+                  className="px-4 py-2 text-xs font-bold uppercase tracking-widest text-white/80 border border-white/25 transition-[background-color,border-color,color,transform] duration-[160ms] ease-out-strong hover:border-white hover:text-white active:scale-[0.96]"
+                >
+                  Ranking
+                </Link>
+              )}
+              {showPage("eventos") && (
+                <Link
+                  to="/eventos"
+                  className="btn-sheen px-5 py-2 text-xs font-bold uppercase tracking-widest text-black bg-rl-accent transition-[filter,transform] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
+                  style={{ boxShadow: "0 0 24px rgba(212,255,0,0.25)" }}
+                >
+                  Inscripciones
+                </Link>
+              )}
             </div>
 
             <ThemeToggle />
@@ -203,7 +220,7 @@ export function Navbar() {
               </div>
 
               <div className="overflow-y-auto flex-1 pb-safe">
-                {navItems.map((item) => (
+                {visibleNavItems.map((item) => (
                   <Link
                     key={item.label}
                     to={item.href ?? "/"}
@@ -215,16 +232,18 @@ export function Navbar() {
                 ))}
 
                 <div className="px-6 pt-6 pb-8 flex flex-col gap-3">
-                  {topRightLinks.map((link, i) => (
+                  {visibleTopRightLinks.map((link) => (
                     <Link
                       key={link.label}
                       to={link.href}
                       onClick={closeMobileMenu}
                       className={cn(
                         "min-h-12 px-5 py-3 text-center text-sm font-bold uppercase tracking-widest transition-[filter,background-color,border-color,transform] duration-[160ms] active:scale-[0.96]",
-                        i === 1
+                        // El botón sólido es "Inscripciones"; se identifica por su
+                        // pageId y no por su posición, que cambia al filtrar.
+                        link.pageId === "eventos"
                           ? "bg-rl-accent text-black hover:brightness-95"
-                          : "border border-rl-accent/50 text-rl-accent hover:bg-rl-accent/10",
+                          : "border border-rl-accent-ink/50 text-rl-accent-ink hover:bg-rl-accent-ink/10",
                       )}
                     >
                       {link.label}

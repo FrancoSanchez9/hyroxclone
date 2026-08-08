@@ -11,8 +11,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { getSession, logout, useSession } from "@/lib/auth";
-import { getNextEvent, seasonCircuits } from "@/data/events";
-import { ACCENT, EASE } from "@/lib/theme";
+import { getEvents, nextEvent as findNextEvent, seasonCircuits } from "@/lib/events";
+import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
 
 const MONTHS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
 function longDate(dateStr: string) {
@@ -29,7 +29,9 @@ const DASHBOARD_SHORTCUTS = [
 function DashboardPage() {
   const navigate = useNavigate();
   const { session } = useSession();
-  const nextEvent = getNextEvent();
+  const events = Route.useLoaderData();
+  const nextEvent = findNextEvent(events);
+  const circuits = seasonCircuits(events);
   // ponytail: el historial real de carreras llega en la Fase 5 (leer `orders` y la
   // vista `passport`). Hasta entonces, 0 sellos.
   const stampedCircuits = 0;
@@ -58,7 +60,7 @@ function DashboardPage() {
           <div>
             <p
               className="mb-2 text-xs font-bold uppercase tracking-[0.3em]"
-              style={{ color: ACCENT }}
+              style={{ color: ACCENT_INK }}
             >
               Tu panel
             </p>
@@ -66,7 +68,7 @@ function DashboardPage() {
               className="text-[clamp(2.4rem,7vw,4.5rem)] leading-[0.9] tracking-tight text-white uppercase"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
-              Hola, <span style={{ color: ACCENT }}>{session?.name ?? "corredor"}</span>
+              Hola, <span style={{ color: ACCENT_INK }}>{session?.name ?? "corredor"}</span>
             </h1>
           </div>
           <div className="flex items-center gap-2">
@@ -114,7 +116,7 @@ function DashboardPage() {
             <div>
               <p
                 className="text-[10px] font-bold uppercase tracking-[0.25em]"
-                style={{ color: ACCENT }}
+                style={{ color: ACCENT_INK }}
               >
                 Tu próxima carrera
               </p>
@@ -126,11 +128,11 @@ function DashboardPage() {
               </h2>
               <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-white/60">
                 <span className="flex items-center gap-2">
-                  <Calendar className="h-4 w-4" style={{ color: ACCENT }} />
+                  <Calendar className="h-4 w-4" style={{ color: ACCENT_INK }} />
                   {longDate(nextEvent.date)}
                 </span>
                 <span className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4" style={{ color: ACCENT }} />
+                  <MapPin className="h-4 w-4" style={{ color: ACCENT_INK }} />
                   {nextEvent.venue}, {nextEvent.city}
                 </span>
               </div>
@@ -157,12 +159,12 @@ function DashboardPage() {
             >
               <Link
                 to={s.to}
-                className="group flex h-full flex-col gap-3 border border-white/10 border-t-2 border-t-transparent bg-white/[0.03] p-6 transition-colors duration-200 hover:border-t-rl-accent"
+                className="group flex h-full flex-col gap-3 border border-white/10 border-t-2 border-t-transparent bg-white/[0.03] p-6 transition-colors duration-200 hover:border-t-rl-accent-ink"
               >
-                <s.Icon size={26} style={{ color: ACCENT }} aria-hidden="true" />
+                <s.Icon size={26} style={{ color: ACCENT_INK }} aria-hidden="true" />
                 <div>
                   <h3
-                    className="text-xl uppercase leading-none tracking-wide text-white transition-colors duration-200 group-hover:text-rl-accent"
+                    className="text-xl uppercase leading-none tracking-wide text-white transition-colors duration-200 group-hover:text-rl-accent-ink"
                     style={{ fontFamily: "'Bebas Neue', sans-serif" }}
                   >
                     {s.label}
@@ -185,7 +187,7 @@ function DashboardPage() {
             <div>
               <p
                 className="text-[10px] font-bold uppercase tracking-[0.25em]"
-                style={{ color: ACCENT }}
+                style={{ color: ACCENT_INK }}
               >
                 Pasaporte runluv®
               </p>
@@ -198,11 +200,11 @@ function DashboardPage() {
             </div>
             {/* ponytail: 0 sellado — enchufar al historial de inscripciones cuando exista backend. */}
             <span className="text-sm font-bold uppercase tracking-widest text-white/50">
-              {stampedCircuits}/{seasonCircuits.length} sellados
+              {stampedCircuits}/{circuits.length} sellados
             </span>
           </div>
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-5">
-            {seasonCircuits.map((c) => (
+            {circuits.map((c) => (
               <div
                 key={c.id}
                 className="flex flex-col items-center gap-2 border border-dashed border-white/15 py-4 text-center"
@@ -220,7 +222,7 @@ function DashboardPage() {
               to="/checkout"
               search={{ event: "pase-temporada-2026", division: "", category: "", qty: 1 }}
               className="underline hover:text-white"
-              style={{ color: ACCENT }}
+              style={{ color: ACCENT_INK }}
             >
               Consigue el pase de temporada
             </Link>
@@ -237,7 +239,11 @@ function DashboardPage() {
         >
           <p className="text-sm text-white/50">
             Aún no tienes inscripciones activas.{" "}
-            <Link to="/eventos" className="underline hover:text-white" style={{ color: ACCENT }}>
+            <Link
+              to="/eventos"
+              className="underline hover:text-white"
+              style={{ color: ACCENT_INK }}
+            >
               Encuentra tu próxima carrera
             </Link>{" "}
             y aparecerá aquí.
@@ -256,6 +262,7 @@ export const Route = createFileRoute("/dashboard")({
   beforeLoad: async () => {
     if (!(await getSession())) throw redirect({ to: "/auth/login" });
   },
+  loader: () => getEvents(),
   head: () => ({
     meta: [{ title: "Mi panel | runluv®" }],
   }),

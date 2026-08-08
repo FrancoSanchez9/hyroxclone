@@ -1,6 +1,6 @@
 import { m } from "framer-motion";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT_INK, EASE } from "@/lib/theme";
 
 const tips = [
   {
@@ -33,7 +33,7 @@ export function StationTipsSection() {
         <div className="mb-12 max-w-2xl">
           <p
             className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT }}
+            style={{ color: ACCENT_INK }}
           >
             Estrategia
           </p>
@@ -56,7 +56,7 @@ export function StationTipsSection() {
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.45, delay: idx * 0.1, ease: EASE }}
               whileHover={{ y: -4 }}
-              className="flex h-full flex-col gap-3 border border-white/10 border-t-2 border-t-transparent bg-white/[0.04] p-6 backdrop-blur-sm transition-colors duration-200 hover:border-t-rl-accent"
+              className="flex h-full flex-col gap-3 border border-white/10 border-t-2 border-t-transparent bg-white/[0.04] p-6 backdrop-blur-sm transition-colors duration-200 hover:border-t-rl-accent-ink"
             >
               <div className="flex items-center justify-between gap-2">
                 <h3
@@ -68,7 +68,7 @@ export function StationTipsSection() {
               </div>
               <span
                 className="w-fit border px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest"
-                style={{ borderColor: "rgba(212,255,0,0.4)", color: ACCENT }}
+                style={{ borderColor: "rgba(212,255,0,0.4)", color: ACCENT_INK }}
               >
                 {t.badge}
               </span>

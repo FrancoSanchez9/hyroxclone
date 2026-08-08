@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { ACCENT } from "@/lib/theme";
+import { ACCENT, ACCENT_INK } from "@/lib/theme";
 
 const bullets = [
   "Sin clasificación previa — todos pueden participar",
@@ -51,7 +51,7 @@ export function WhatIsRunluvSection() {
             />
             <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
             <div className="absolute bottom-4 left-4 right-4">
-              <p className="text-xs font-bold uppercase tracking-widest text-rl-accent">
+              <p className="text-xs font-bold uppercase tracking-widest text-rl-accent-ink">
                 LA EXPERIENCIA RUNLUV®
               </p>
             </div>
@@ -70,7 +70,7 @@ export function WhatIsRunluvSection() {
               siguiente desafío.
             </p>
             <p
-              className="text-lg font-bold uppercase tracking-wide text-rl-accent text-pretty"
+              className="text-lg font-bold uppercase tracking-wide text-rl-accent-ink text-pretty"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
               Bienvenido a la comunidad runluv®
@@ -79,7 +79,10 @@ export function WhatIsRunluvSection() {
             <ul className="flex flex-col gap-3">
               {bullets.map((bullet) => (
                 <li key={bullet} className="flex items-start gap-3">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-rl-accent" aria-hidden="true" />
+                  <Check
+                    className="mt-0.5 h-4 w-4 shrink-0 text-rl-accent-ink"
+                    aria-hidden="true"
+                  />
                   <span className="text-sm leading-relaxed text-white/70 sm:text-base">
                     {bullet}
                   </span>
@@ -96,7 +99,7 @@ export function WhatIsRunluvSection() {
               </Link>
               <Link
                 to="/tu-nivel"
-                className="inline-flex items-center justify-center h-12 px-7 text-sm font-bold uppercase tracking-widest text-rl-accent border border-rl-accent/50 hover:border-rl-accent hover:bg-rl-accent/10 transition-[border-color,background-color] duration-[160ms] active:scale-[0.96]"
+                className="inline-flex items-center justify-center h-12 px-7 text-sm font-bold uppercase tracking-widest text-rl-accent-ink border border-rl-accent-ink/50 hover:border-rl-accent-ink hover:bg-rl-accent-ink/10 transition-[border-color,background-color] duration-[160ms] active:scale-[0.96]"
               >
                 Encuentra tu desafío
               </Link>
@@ -115,7 +118,7 @@ export function WhatIsRunluvSection() {
                       className="text-5xl uppercase leading-none md:text-6xl"
                       style={
                         word === "RUNLUV®"
-                          ? { fontFamily: "'Bebas Neue', sans-serif", color: ACCENT }
+                          ? { fontFamily: "'Bebas Neue', sans-serif", color: ACCENT_INK }
                           : {
                               fontFamily: "'Bebas Neue', sans-serif",
                               color: "transparent",

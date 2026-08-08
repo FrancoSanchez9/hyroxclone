@@ -36,7 +36,7 @@ export function CategoryStep({
             className={cn(
               "cursor-pointer border px-5 py-2.5 text-sm font-semibold uppercase tracking-wide transition-colors duration-150",
               selectedCategory === cat
-                ? "border-rl-accent bg-rl-accent text-black"
+                ? "border-rl-accent-ink bg-rl-accent text-black"
                 : "border-white/15 text-white/60 hover:border-white/40 hover:text-white",
             )}
           >

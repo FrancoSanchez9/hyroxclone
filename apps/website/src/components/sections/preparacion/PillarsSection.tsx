@@ -1,7 +1,7 @@
 import { m } from "framer-motion";
 import { Activity, Gauge, Dumbbell, Moon } from "lucide-react";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT_INK, EASE } from "@/lib/theme";
 
 const pillars = [
   {
@@ -60,7 +60,7 @@ export function PillarsSection() {
         <div className="mb-14 max-w-2xl">
           <p
             className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT }}
+            style={{ color: ACCENT_INK }}
           >
             Metodología
           </p>
@@ -86,7 +86,7 @@ export function PillarsSection() {
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE }}
                 whileHover={{ y: -4 }}
-                className="group relative flex flex-col gap-3 overflow-hidden border border-white/10 border-t-2 border-t-transparent bg-white/[0.03] p-7 transition-colors duration-200 hover:border-t-rl-accent"
+                className="group relative flex flex-col gap-3 overflow-hidden border border-white/10 border-t-2 border-t-transparent bg-white/[0.03] p-7 transition-colors duration-200 hover:border-t-rl-accent-ink"
               >
                 <span
                   className="pointer-events-none absolute -right-2 -top-4 select-none tabular-nums leading-none text-white/[0.05]"
@@ -95,7 +95,7 @@ export function PillarsSection() {
                 >
                   {pillar.number}
                 </span>
-                <Icon size={26} style={{ color: ACCENT }} aria-hidden="true" />
+                <Icon size={26} style={{ color: ACCENT_INK }} aria-hidden="true" />
                 <h3
                   className="text-2xl uppercase leading-none tracking-wide text-white"
                   style={{ fontFamily: "'Bebas Neue', sans-serif" }}

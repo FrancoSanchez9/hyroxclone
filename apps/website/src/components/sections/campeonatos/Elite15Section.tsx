@@ -1,7 +1,7 @@
 import { m } from "framer-motion";
 import { BarChart3, Medal } from "lucide-react";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT_INK, EASE } from "@/lib/theme";
 
 const cards = [
   {
@@ -34,7 +34,7 @@ export function Elite15Section() {
         <div className="mb-12 max-w-2xl">
           <p
             className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT }}
+            style={{ color: ACCENT_INK }}
           >
             Elite LUV
           </p>
@@ -72,7 +72,7 @@ export function Elite15Section() {
             <div className="absolute bottom-0 left-0 p-6">
               <p
                 className="text-4xl uppercase leading-none tracking-wide sm:text-5xl"
-                style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT }}
+                style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT_INK }}
               >
                 Elite LUV
               </p>
@@ -92,9 +92,9 @@ export function Elite15Section() {
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.45, delay: i * 0.1, ease: EASE }}
                 whileHover={{ y: -4 }}
-                className="flex flex-col gap-4 border border-white/10 border-l-2 border-l-transparent bg-white/[0.03] p-8 transition-colors duration-200 hover:border-l-rl-accent"
+                className="flex flex-col gap-4 border border-white/10 border-l-2 border-l-transparent bg-white/[0.03] p-8 transition-colors duration-200 hover:border-l-rl-accent-ink"
               >
-                <card.Icon size={28} style={{ color: ACCENT }} aria-hidden="true" />
+                <card.Icon size={28} style={{ color: ACCENT_INK }} aria-hidden="true" />
                 <h3
                   className="text-2xl uppercase leading-none tracking-wide text-white"
                   style={{ fontFamily: "'Bebas Neue', sans-serif" }}

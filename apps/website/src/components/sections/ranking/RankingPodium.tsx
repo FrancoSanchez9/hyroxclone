@@ -1,14 +1,23 @@
-import { type RaceResult } from "@/data/results";
+import { displayName, formatMetric, type RaceResult } from "@/lib/results";
 import { PodiumCard } from "./PodiumCard";
 
-interface RankingPodiumProps {
+export function RankingPodium({
+  top3,
+  race,
+  division,
+}: {
   top3: RaceResult[];
   race: string;
   division: string;
-}
-
-export function RankingPodium({ top3, race, division }: RankingPodiumProps) {
+}) {
   if (top3.length < 3) return null;
+
+  const card = (r: RaceResult) => ({
+    rank: r.rank,
+    name: displayName(r),
+    metric: formatMetric(r, division),
+    nationality: r.nationality,
+  });
 
   return (
     <div
@@ -20,9 +29,9 @@ export function RankingPodium({ top3, race, division }: RankingPodiumProps) {
           {race} · {division}
         </p>
         <div className="flex items-end justify-center">
-          <PodiumCard r={top3[1]} stepH={112} />
-          <PodiumCard r={top3[0]} stepH={156} isWinner />
-          <PodiumCard r={top3[2]} stepH={80} />
+          <PodiumCard r={card(top3[1])} stepH={112} />
+          <PodiumCard r={card(top3[0])} stepH={156} isWinner />
+          <PodiumCard r={card(top3[2])} stepH={80} />
         </div>
       </div>
     </div>

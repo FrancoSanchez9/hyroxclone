@@ -3,16 +3,17 @@ import { useEffect, useMemo, useState } from "react";
 import { m, AnimatePresence } from "framer-motion";
 import { Check, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { upcomingEvents, seasonPass } from "@/data/events";
+import { getEvent } from "@/lib/events";
 import { useSession } from "@/lib/auth";
 import { EASE } from "@/lib/animation";
 import { trackEvent } from "@/lib/analytics";
-import { ACCENT } from "@/lib/theme";
+
 import { IdentifyStep } from "@/components/sections/checkout/IdentifyStep";
 import { DetailsStep } from "@/components/sections/checkout/DetailsStep";
 import { PaymentStep } from "@/components/sections/checkout/PaymentStep";
 import { DoneStep } from "@/components/sections/checkout/DoneStep";
 import { STEP_LABELS, STEP_ORDER, money, type Step } from "@/components/sections/checkout/shared";
+import { ACCENT, ACCENT_INK } from "@/lib/theme";
 
 interface CheckoutSearch {
   event: string;
@@ -23,10 +24,8 @@ interface CheckoutSearch {
 
 function CheckoutPage() {
   const navigate = useNavigate();
-  const { event: eventId, division, category, qty } = Route.useSearch();
-  const event =
-    upcomingEvents.find((e) => e.id === eventId) ??
-    (eventId === seasonPass.id ? seasonPass : undefined);
+  const { division, category, qty } = Route.useSearch();
+  const event = Route.useLoaderData();
 
   // La sesión resuelve async, así que no puede decidir el paso inicial de entrada:
   // arrancamos en "identify" y saltamos a "details" cuando confirmamos que hay
@@ -54,7 +53,7 @@ function CheckoutPage() {
   if (authLoading) {
     return (
       <div className="flex min-h-dvh items-center justify-center bg-rl-dark">
-        <Loader2 className="h-8 w-8 animate-spin" style={{ color: ACCENT }} />
+        <Loader2 className="h-8 w-8 animate-spin" style={{ color: ACCENT_INK }} />
         <span className="sr-only">Cargando…</span>
       </div>
     );
@@ -117,7 +116,10 @@ function CheckoutPage() {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-lg">
-        <p className="mb-2 text-xs font-bold uppercase tracking-[0.3em]" style={{ color: ACCENT }}>
+        <p
+          className="mb-2 text-xs font-bold uppercase tracking-[0.3em]"
+          style={{ color: ACCENT_INK }}
+        >
           {event.name}
         </p>
         <h1
@@ -142,7 +144,7 @@ function CheckoutPage() {
                         background: done || active ? ACCENT : "transparent",
                         borderColor:
                           done || active
-                            ? ACCENT
+                            ? ACCENT_INK
                             : "color-mix(in srgb, var(--color-white) 20%, transparent)",
                         color:
                           done || active
@@ -165,7 +167,7 @@ function CheckoutPage() {
                     <div className="relative h-px flex-1 bg-white/10">
                       <div
                         className="absolute inset-y-0 left-0 w-full origin-left transition-transform duration-300"
-                        style={{ transform: `scaleX(${done ? 1 : 0})`, background: ACCENT }}
+                        style={{ transform: `scaleX(${done ? 1 : 0})`, background: ACCENT_INK }}
                       />
                     </div>
                   )}
@@ -250,6 +252,9 @@ export const Route = createFileRoute("/checkout")({
     category: typeof s.category === "string" ? s.category : "",
     qty: Math.max(1, Math.floor(Number(s.qty)) || 1),
   }),
+  // El evento se busca por id: la lectura solo se repite si cambia ?event=.
+  loaderDeps: ({ search }: { search: CheckoutSearch }) => ({ eventId: search.event }),
+  loader: ({ deps }) => getEvent(deps.eventId),
   // Client-only: the initial step depends on localStorage auth (isAuthenticated),
   // which the server can't read — SSR'ing it would cause a hydration mismatch for
   // logged-in users. No SEO value on a checkout flow anyway.

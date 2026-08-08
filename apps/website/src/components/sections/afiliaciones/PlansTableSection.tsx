@@ -70,7 +70,7 @@ export function PlansTableSection() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-rl-accent">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-rl-accent-ink">
               Modelo de colaboración
             </p>
             <h2 className="max-w-3xl text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.9] tracking-[0.01em] text-white">
@@ -86,7 +86,7 @@ export function PlansTableSection() {
         <div className="grid gap-px bg-rl-border-subtle md:hidden">
           {plans.map((plan) => (
             <article key={plan.key} className="relative bg-rl-surface-raised p-6">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-rl-accent">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-rl-accent-ink">
                 {plan.eyebrow}
               </p>
               <h3 className="mt-4 text-4xl leading-none text-white">{plan.name}</h3>
@@ -126,7 +126,7 @@ export function PlansTableSection() {
                     scope="col"
                     className="relative w-[25%] border border-rl-border-subtle bg-rl-surface-raised p-5 text-left align-top"
                   >
-                    <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-rl-accent">
+                    <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-rl-accent-ink">
                       {plan.eyebrow}
                     </span>
                     <span className="mt-3 block text-3xl leading-none text-white">{plan.name}</span>

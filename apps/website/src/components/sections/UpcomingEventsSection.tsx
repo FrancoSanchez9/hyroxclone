@@ -1,4 +1,4 @@
-import { upcomingEvents, type RunluvEvent } from "@/data/events";
+import { type RunluvEvent } from "@/data/events";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/Card";
@@ -75,7 +75,7 @@ function FeaturedEventCard({ event }: { event: RunluvEvent }) {
           </h3>
 
           <div className="flex flex-col gap-2 mt-2">
-            <div className="flex items-center gap-2 text-rl-accent">
+            <div className="flex items-center gap-2 text-rl-accent-ink">
               <Calendar className="w-4 h-4 shrink-0" />
               <span className="text-sm font-semibold tracking-wider">
                 {formatDateRange(event.date, event.endDate)}
@@ -148,7 +148,7 @@ function EventCard({ event }: { event: RunluvEvent }) {
           </div>
         )}
         <CardHeader className="pb-3">
-          <div className="flex items-center gap-2 text-rl-accent mb-1">
+          <div className="flex items-center gap-2 text-rl-accent-ink mb-1">
             <Calendar className="w-3.5 h-3.5 shrink-0" />
             <span className="text-xs font-bold tracking-widest">
               {formatDateRange(event.date, event.endDate)}
@@ -197,7 +197,7 @@ function EventCard({ event }: { event: RunluvEvent }) {
           ) : (
             <Link
               to={event.registrationUrl}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-rl-accent hover:text-white transition-colors duration-150"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-rl-accent-ink hover:text-white transition-colors duration-150"
             >
               Inscríbete
               <ArrowRight className="w-3.5 h-3.5" />
@@ -209,9 +209,9 @@ function EventCard({ event }: { event: RunluvEvent }) {
   );
 }
 
-export function UpcomingEventsSection() {
-  const featuredEvent = upcomingEvents.find((e) => e.featured);
-  const remainingEvents = upcomingEvents.filter((e) => !e.featured);
+export function UpcomingEventsSection({ events }: { events: RunluvEvent[] }) {
+  const featuredEvent = events.find((e) => e.featured);
+  const remainingEvents = events.filter((e) => !e.featured);
 
   return (
     <section
@@ -248,7 +248,7 @@ export function UpcomingEventsSection() {
         <div className="flex justify-center">
           <Link
             to="/eventos"
-            className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-white/60 hover:text-rl-accent transition-colors duration-200 border-b border-transparent hover:border-rl-accent pb-0.5"
+            className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-white/60 hover:text-rl-accent-ink transition-colors duration-200 border-b border-transparent hover:border-rl-accent-ink pb-0.5"
           >
             Ver todas las carreras
             <ArrowRight className="w-4 h-4" />

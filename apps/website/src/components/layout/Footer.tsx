@@ -1,4 +1,5 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLoaderData } from "@tanstack/react-router";
+import { isPageVisible } from "@/lib/site-pages";
 import logoSrc from "@/assets/logo-mark.webp";
 
 function InstagramIcon() {
@@ -17,35 +18,45 @@ function LinkedInIcon() {
   );
 }
 
+// `pageId` ata cada enlace a su fila de `site_pages`: un enlace de footer que
+// apunta a una página apagada devolvería 404, que es justo lo que apagarla evitaba.
 const footerColumns = [
   {
     heading: "Competir",
     links: [
-      { label: "Eventos", href: "/eventos" },
-      { label: "La Carrera", href: "/la-carrera" },
-      { label: "Campeonatos", href: "/campeonatos" },
-      { label: "Tu Nivel", href: "/tu-nivel" },
+      { label: "Eventos", href: "/eventos", pageId: "eventos" },
+      { label: "La Carrera", href: "/la-carrera", pageId: "la-carrera" },
+      { label: "Campeonatos", href: "/campeonatos", pageId: "campeonatos" },
+      { label: "Tu Nivel", href: "/tu-nivel", pageId: "tu-nivel" },
     ],
   },
   {
     heading: "Prepararse",
     links: [
-      { label: "Preparación", href: "/preparacion" },
-      { label: "Gimnasios Afiliados", href: "/gimnasios" },
-      { label: "Afiliaciones", href: "/afiliaciones" },
+      { label: "Preparación", href: "/preparacion", pageId: "preparacion" },
+      { label: "Gimnasios Afiliados", href: "/gimnasios", pageId: "gimnasios" },
+      { label: "Afiliaciones", href: "/afiliaciones", pageId: "afiliaciones" },
     ],
   },
   {
     heading: "Comunidad",
     links: [
-      { label: "Voluntario", href: "/voluntario" },
-      { label: "FAQ", href: "/faq" },
-      { label: "Contacto", href: "/contacto" },
+      { label: "Voluntario", href: "/voluntario", pageId: "voluntario" },
+      { label: "FAQ", href: "/faq", pageId: "faq" },
+      { label: "Contacto", href: "/contacto", pageId: "contacto" },
     ],
   },
 ];
 
 export function Footer() {
+  const { pages } = useLoaderData({ from: "__root__" });
+
+  // Una columna que se queda sin enlaces se va entera: un encabezado suelto se lee
+  // como si el sitio estuviera roto.
+  const visibleColumns = footerColumns
+    .map((col) => ({ ...col, links: col.links.filter((l) => isPageVisible(pages, l.pageId)) }))
+    .filter((col) => col.links.length > 0);
+
   return (
     <footer
       style={{
@@ -99,7 +110,7 @@ export function Footer() {
           </div>
 
           {/* Columns */}
-          {footerColumns.map((col) => (
+          {visibleColumns.map((col) => (
             <div key={col.heading}>
               <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-white/50 mb-4">
                 {col.heading}

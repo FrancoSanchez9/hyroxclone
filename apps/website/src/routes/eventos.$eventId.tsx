@@ -1,8 +1,10 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { guardPage } from "@/lib/site-pages";
 import { useEffect, useState } from "react";
 import { useSession } from "@/lib/auth";
 import { m, AnimatePresence } from "framer-motion";
-import { upcomingEvents } from "@/data/events";
+import { getEvent, getEvents } from "@/lib/events";
+import { seasonName } from "@/lib/season";
 import { EventHero } from "@/components/sections/eventos/EventHero";
 import { CountdownStrip } from "@/components/sections/CountdownStrip";
 import { EventDetailsPanel } from "@/components/sections/eventos/EventDetailsPanel";
@@ -11,8 +13,7 @@ import { EventWelcomeSection } from "@/components/sections/eventos/EventWelcomeS
 import { EventRulesSection } from "@/components/sections/eventos/EventRulesSection";
 import { EventContentSections } from "@/components/sections/eventos/EventContentSections";
 import { EventFaqSection } from "@/components/sections/eventos/EventFaqSection";
-import { EASE } from "@/lib/theme";
-import { ACCENT } from "@/lib/theme";
+import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
 
 const TABS = [
   { id: "info", label: "Información" },
@@ -24,9 +25,8 @@ const TABS = [
 type TabId = (typeof TABS)[number]["id"];
 
 function EventDetailPage() {
-  const { eventId } = Route.useParams();
   const navigate = useNavigate();
-  const event = upcomingEvents.find((e) => e.id === eventId);
+  const { event, events } = Route.useLoaderData();
   // Solo decide el texto del botón: comprar funciona igual como invitado, el paso de
   // identificarse lo resuelve /checkout. Arranca en null tanto en SSR como en el
   // primer render del cliente, así que no hay mismatch al hidratar.
@@ -126,7 +126,7 @@ function EventDetailPage() {
                         <m.span
                           layoutId="tab-underline"
                           className="absolute inset-x-2 -bottom-px h-0.5"
-                          style={{ background: ACCENT }}
+                          style={{ background: ACCENT_INK }}
                           transition={{ type: "spring", stiffness: 500, damping: 32 }}
                         />
                       )}
@@ -146,7 +146,9 @@ function EventDetailPage() {
                 transition={{ duration: 0.25, ease: EASE }}
                 className="flex flex-col gap-16"
               >
-                {tab === "info" && <EventWelcomeSection event={event} />}
+                {tab === "info" && (
+                  <EventWelcomeSection event={event} seasonName={seasonName(events)} />
+                )}
                 {tab === "registro" && (
                   <EventRegistrationSection
                     event={event}
@@ -182,7 +184,7 @@ function EventDetailPage() {
                 {activePriceTier ? (
                   <>
                     <p
-                      className="text-4xl font-normal leading-none tabular-nums text-rl-accent"
+                      className="text-4xl font-normal leading-none tabular-nums text-rl-accent-ink"
                       style={{ fontFamily: "'Bebas Neue', sans-serif" }}
                     >
                       ${activePriceTier.price.toLocaleString("es-MX")}
@@ -225,7 +227,9 @@ function EventDetailPage() {
                 {event.spotsLeft !== undefined && !event.soldOut && (
                   <p className="text-center text-[11px] text-white/50">
                     Solo quedan{" "}
-                    <span className="tabular-nums font-bold text-rl-accent">{event.spotsLeft}</span>{" "}
+                    <span className="tabular-nums font-bold text-rl-accent-ink">
+                      {event.spotsLeft}
+                    </span>{" "}
                     lugares disponibles
                   </p>
                 )}
@@ -259,7 +263,7 @@ function EventDetailPage() {
                     {readyToBuy && activePriceTier && (
                       <div className="flex justify-between border-t border-white/10 pt-2 text-xs">
                         <span className="text-white/50 uppercase tracking-wide">Total</span>
-                        <span className="font-bold tabular-nums text-rl-accent">
+                        <span className="font-bold tabular-nums text-rl-accent-ink">
                           ${total.toLocaleString("es-MX")} {event.currency}
                         </span>
                       </div>
@@ -312,5 +316,15 @@ function EventDetailPage() {
 }
 
 export const Route = createFileRoute("/eventos/$eventId")({
+  // Guard de página: si el admin la apaga, la URL responde 404 de verdad en vez de
+  // seguir viva e indexada. Falla abierta: sin lectura de la base, se muestra.
+  beforeLoad: () => guardPage("eventos"),
+  // Además de esta parada se trae el calendario completo: la etiqueta de temporada
+  // necesita todas las fechas, no solo la de este evento. Van en paralelo para no sumar
+  // latencia al SSR del detalle.
+  loader: async ({ params }) => {
+    const [event, events] = await Promise.all([getEvent(params.eventId), getEvents()]);
+    return { event, events };
+  },
   component: EventDetailPage,
 });

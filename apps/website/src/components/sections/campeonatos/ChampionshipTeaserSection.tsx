@@ -1,5 +1,5 @@
 import { m } from "framer-motion";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
 
 export function ChampionshipTeaserSection() {
   return (
@@ -44,7 +44,7 @@ export function ChampionshipTeaserSection() {
               className="max-w-3xl text-[clamp(2.8rem,9vw,6rem)] leading-[0.9] tracking-wide text-white uppercase"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
-              Ciudad de <span style={{ color: ACCENT }}>México</span>
+              Ciudad de <span style={{ color: ACCENT_INK }}>México</span>
             </h2>
             <p
               className="text-lg font-semibold uppercase tracking-[0.2em] text-white/60"

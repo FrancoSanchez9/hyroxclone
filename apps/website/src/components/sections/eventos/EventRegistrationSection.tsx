@@ -3,7 +3,7 @@ import { m, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Check } from "lucide-react";
 import { type RunluvEvent } from "@/data/events";
 import { cn } from "@/lib/utils";
-import { ACCENT, EASE } from "@/lib/theme";
+
 import { StepSummary } from "@/components/sections/eventos/registration/StepSummary";
 import { DivisionStep } from "@/components/sections/eventos/registration/DivisionStep";
 import { CategoryStep } from "@/components/sections/eventos/registration/CategoryStep";
@@ -13,6 +13,7 @@ import {
   STEP_LABELS,
   panel,
 } from "@/components/sections/eventos/registration/shared";
+import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
 
 interface EventRegistrationSectionProps {
   event: RunluvEvent;
@@ -47,7 +48,7 @@ export function EventRegistrationSection({
       <div className="mb-8">
         <p
           className="mb-2 text-[10px] font-bold uppercase tracking-[0.25em]"
-          style={{ color: ACCENT }}
+          style={{ color: ACCENT_INK }}
         >
           Inscripción
         </p>
@@ -71,7 +72,7 @@ export function EventRegistrationSection({
                     className={cn(
                       "flex h-7 w-7 shrink-0 items-center justify-center border text-xs font-bold tabular-nums transition-colors duration-(--motion-duration-ui)",
                       done || isActive
-                        ? "border-rl-accent text-black"
+                        ? "border-rl-accent-ink text-black"
                         : "border-white/20 text-white/50",
                     )}
                     style={{ background: done || isActive ? ACCENT : "transparent" }}
@@ -91,7 +92,7 @@ export function EventRegistrationSection({
                   <div className="relative h-px flex-1 bg-white/10">
                     <m.div
                       className="absolute inset-y-0 left-0 w-full"
-                      style={{ background: ACCENT, transformOrigin: "left" }}
+                      style={{ background: ACCENT_INK, transformOrigin: "left" }}
                       initial={false}
                       animate={{ scaleX: derived > stepNo ? 1 : 0 }}
                       transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: EASE }}

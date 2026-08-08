@@ -1,7 +1,7 @@
 import { m, type Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { EASE } from "@/lib/animation";
-import { ACCENT } from "@/lib/theme";
+import { ACCENT, ACCENT_INK } from "@/lib/theme";
 
 export function QuizIntroScreen({
   shouldReduceMotion,
@@ -33,7 +33,7 @@ export function QuizIntroScreen({
                 ease: EASE,
                 delay: shouldReduceMotion ? 0 : 0.03 + i * 0.04,
               }}
-              style={line.accent ? { color: ACCENT } : undefined}
+              style={line.accent ? { color: ACCENT_INK } : undefined}
             >
               {line.text}
             </m.span>
@@ -70,7 +70,7 @@ export function QuizIntroScreen({
         <div
           className="animate-line-sweep absolute inset-y-0 w-1/3"
           style={{
-            background: `linear-gradient(90deg, transparent, ${ACCENT}, transparent)`,
+            background: `linear-gradient(90deg, transparent, ${ACCENT_INK}, transparent)`,
           }}
         />
       </m.div>

@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Badge } from "@/components/ui/Badge";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
-import { ACCENT } from "@/lib/theme";
+import { ACCENT, ACCENT_INK } from "@/lib/theme";
 
 const modalities = [
   {
@@ -104,7 +104,7 @@ function ModalityCard({ modality }: { modality: (typeof modalities)[number] }) {
         <div className="relative z-10 flex flex-col gap-3 border-t border-white/10 bg-black/25 p-6 backdrop-blur-md">
           <span
             className="text-4xl leading-none tracking-wide uppercase sm:text-6xl"
-            style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT }}
+            style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT_INK }}
           >
             {modality.shortName}
           </span>
@@ -127,7 +127,7 @@ function ModalityCard({ modality }: { modality: (typeof modalities)[number] }) {
             <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/45">
               Circuito
             </span>
-            <span className="text-sm font-semibold tabular-nums text-rl-accent">
+            <span className="text-sm font-semibold tabular-nums text-rl-accent-ink">
               {modality.circuito}
             </span>
           </div>

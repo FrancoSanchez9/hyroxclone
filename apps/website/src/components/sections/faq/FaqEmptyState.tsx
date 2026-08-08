@@ -9,7 +9,7 @@ export function FaqEmptyState({
 }) {
   return (
     <div className="border-y border-rl-border-subtle py-12 sm:py-16" role="status">
-      <p className="text-xs font-bold uppercase tracking-[0.24em] text-rl-accent">
+      <p className="text-xs font-bold uppercase tracking-[0.24em] text-rl-accent-ink">
         Sin coincidencias
       </p>
       <h2 className="mt-3 max-w-2xl text-balance text-4xl leading-none text-white sm:text-5xl">
@@ -28,7 +28,7 @@ export function FaqEmptyState({
         </button>
         <Link
           to="/contacto"
-          className="inline-flex min-h-12 items-center justify-center border border-rl-border-strong px-6 text-sm font-bold uppercase tracking-widest text-white transition-[border-color,color,transform] duration-160 hover:border-rl-accent hover:text-rl-accent active:scale-[0.96]"
+          className="inline-flex min-h-12 items-center justify-center border border-rl-border-strong px-6 text-sm font-bold uppercase tracking-widest text-white transition-[border-color,color,transform] duration-160 hover:border-rl-accent-ink hover:text-rl-accent-ink active:scale-[0.96]"
         >
           Contactar al equipo
         </Link>

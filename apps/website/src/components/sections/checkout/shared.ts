@@ -13,5 +13,5 @@ export const money = (n: number, currency = "MXN") => `$${n.toLocaleString("es-M
 
 // Shared input styling — mirrors the login page.
 export const inputCls =
-  "w-full border border-white/15 bg-white/[0.04] py-3.5 pl-11 pr-4 text-sm text-white placeholder:text-white/40 transition-[border-color] duration-150 focus:border-rl-accent focus:outline-none";
+  "w-full border border-white/15 bg-white/[0.04] py-3.5 pl-11 pr-4 text-sm text-white placeholder:text-white/40 transition-[border-color] duration-150 focus:border-rl-accent-ink focus:outline-none";
 export const labelCls = "text-[10px] font-bold uppercase tracking-widest text-white/50";

@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { guardPage } from "@/lib/site-pages";
 import { ArrowRight, MapPin, Users } from "lucide-react";
 import { VolunteerBenefitsSection } from "@/components/sections/voluntario/VolunteerBenefitsSection";
 import { VolunteerFormSection } from "@/components/sections/voluntario/VolunteerFormSection";
 import { VolunteerFaqSection } from "@/components/sections/voluntario/VolunteerFaqSection";
+import { getEvents } from "@/lib/events";
 
 function VolunteerHero() {
   return (
@@ -25,12 +27,12 @@ function VolunteerHero() {
 
       <div className="relative z-10 mx-auto flex min-h-[calc(44rem-5rem)] max-w-7xl flex-col justify-end px-6 pb-10 pt-24 sm:min-h-[calc(46rem-5rem)] sm:pb-14 lg:px-8">
         <div className="max-w-4xl">
-          <p className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-rl-accent">
+          <p className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-rl-accent-ink">
             <span className="h-2 w-2 bg-rl-accent" aria-hidden="true" />
             Equipo runluv®
           </p>
           <h1 className="max-w-4xl text-[clamp(3.5rem,9vw,7.75rem)] leading-[0.88] tracking-[0.01em] text-white">
-            La carrera también se gana <span className="text-rl-accent">fuera de la pista</span>
+            La carrera también se gana <span className="text-rl-accent-ink">fuera de la pista</span>
           </h1>
           <p className="mt-7 max-w-2xl text-base leading-relaxed text-rl-text-secondary sm:text-lg">
             Sé parte del equipo que convierte cada salida, cada punto de la ruta y cada llegada en
@@ -63,7 +65,7 @@ function VolunteerHero() {
               key={item.value}
               className="flex min-h-20 items-center gap-3 border-white/20 px-4 py-4 sm:border-l sm:first:border-l-0"
             >
-              <item.icon className="h-5 w-5 shrink-0 text-rl-accent" aria-hidden="true" />
+              <item.icon className="h-5 w-5 shrink-0 text-rl-accent-ink" aria-hidden="true" />
               <p>
                 <span className="block text-sm font-bold uppercase tracking-wider text-white">
                   {item.value}
@@ -79,17 +81,23 @@ function VolunteerHero() {
 }
 
 function VoluntarioPage() {
+  const events = Route.useLoaderData();
+
   return (
     <div className="min-h-dvh bg-rl-surface-canvas text-white">
       <VolunteerHero />
       <VolunteerBenefitsSection />
-      <VolunteerFormSection />
+      <VolunteerFormSection events={events} />
       <VolunteerFaqSection />
     </div>
   );
 }
 
 export const Route = createFileRoute("/voluntario")({
+  // Guard de página: si el admin la apaga, la URL responde 404 de verdad en vez de
+  // seguir viva e indexada. Falla abierta: sin lectura de la base, se muestra.
+  beforeLoad: () => guardPage("voluntario"),
+  loader: () => getEvents(),
   head: () => ({
     meta: [
       { title: "Voluntario | runluv® — Únete al Equipo de Operación" },

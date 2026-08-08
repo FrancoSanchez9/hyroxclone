@@ -1,7 +1,7 @@
 import { m } from "framer-motion";
 import { Timer, Route, ShieldCheck } from "lucide-react";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT_INK, EASE } from "@/lib/theme";
 
 const rules = [
   {
@@ -36,7 +36,7 @@ export function RulesSection() {
         <div className="mb-12 max-w-2xl">
           <p
             className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT }}
+            style={{ color: ACCENT_INK }}
           >
             Reglamento
           </p>
@@ -61,7 +61,7 @@ export function RulesSection() {
                 className="flex h-11 w-11 items-center justify-center"
                 style={{ background: "rgba(212,255,0,0.12)" }}
               >
-                <rule.Icon className="h-5 w-5" style={{ color: ACCENT }} aria-hidden="true" />
+                <rule.Icon className="h-5 w-5" style={{ color: ACCENT_INK }} aria-hidden="true" />
               </div>
               <h3
                 className="text-xl uppercase leading-none tracking-wide text-white"

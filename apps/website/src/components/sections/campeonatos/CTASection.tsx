@@ -1,10 +1,10 @@
 import { m } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { ACCENT, EASE } from "@/lib/theme";
-import { SEASON_NAME } from "@/data/season";
 
-export function CTASection() {
+import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
+
+export function CTASection({ seasonName }: { seasonName: string }) {
   return (
     <section
       className="relative w-full overflow-hidden py-24"
@@ -29,10 +29,10 @@ export function CTASection() {
           className="text-balance text-5xl uppercase leading-none tracking-wide text-white sm:text-6xl md:text-7xl"
           style={{ fontFamily: "'Bebas Neue', sans-serif" }}
         >
-          Tu primera vuelta <span style={{ color: ACCENT }}>comienza aquí</span>
+          Tu primera vuelta <span style={{ color: ACCENT_INK }}>comienza aquí</span>
         </h2>
         <p className="max-w-md text-base leading-relaxed text-white/55">
-          La {SEASON_NAME.toLowerCase()} es solo el inicio. Elige tu desafío, entrena, compite y
+          La {seasonName.toLowerCase()} es solo el inicio. Elige tu desafío, entrena, compite y
           forma parte de la comunidad runluv®.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">

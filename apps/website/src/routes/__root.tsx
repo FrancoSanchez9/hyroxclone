@@ -1,5 +1,10 @@
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { RootLayout } from "@/components/layout/RootLayout";
+import { getPageVisibility } from "@/lib/site-pages";
+// Único lugar que se queda con la constante en vez de derivar la temporada de la base:
+// la ruta raíz no tiene loader y su head se evalúa en cada request de cada ruta, así que
+// una lectura a Supabase aquí quedaría en el camino crítico del SSR de todo el sitio
+// para un texto de meta/JSON-LD que cambia una vez por temporada.
 import { SEASON_NAME, SEASON_START_YEAR } from "@/data/season";
 import "@/globals.css";
 
@@ -154,6 +159,11 @@ function RootDocument() {
 }
 
 export const Route = createRootRoute({
+  // La visibilidad de páginas se lee aquí y no en cada ruta porque la Navbar y el
+  // Footer viven en RootLayout, fuera de cualquier ruta, y no tienen loader propio.
+  // Además los datos del loader del root se serializan al cliente: al hidratar, la
+  // navegación ya se pinta filtrada sin una segunda consulta desde el navegador.
+  loader: async () => ({ pages: await getPageVisibility() }),
   head: () => ({
     meta: [
       { charSet: "utf-8" },

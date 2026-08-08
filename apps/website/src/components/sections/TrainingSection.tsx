@@ -70,7 +70,7 @@ function TrainingCard({ card, index }: { card: (typeof trainingCards)[number]; i
       whileTap={{ scale: 0.98 }}
       className="group cursor-pointer"
     >
-      <Card className="h-full overflow-hidden border-t-2 border-t-transparent transition-colors duration-200 group-hover:border-t-rl-accent">
+      <Card className="h-full overflow-hidden border-t-2 border-t-transparent transition-colors duration-200 group-hover:border-t-rl-accent-ink">
         {imageUrl && (
           <div className="relative h-44 overflow-hidden">
             <img
@@ -106,7 +106,7 @@ function TrainingCard({ card, index }: { card: (typeof trainingCards)[number]; i
         <CardFooter>
           <Link
             to={href}
-            className="inline-flex items-center gap-1 text-sm font-semibold text-rl-accent uppercase tracking-wider transition-opacity duration-150 hover:opacity-80"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-rl-accent-ink uppercase tracking-wider transition-opacity duration-150 hover:opacity-80"
           >
             {cta}
             <span aria-hidden="true"> →</span>
@@ -144,7 +144,7 @@ export function TrainingSection() {
           transition={{ duration: 0.38, ease: EASE }}
           className="mb-14 text-center"
         >
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-rl-accent">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-rl-accent-ink">
             PREPARACIÓN RUNLUV®
           </p>
           <AnimatedTitle

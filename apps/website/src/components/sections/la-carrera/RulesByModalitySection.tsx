@@ -1,6 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
-import { ACCENT } from "@/lib/theme";
+import { ACCENT_INK } from "@/lib/theme";
 
 interface ModalityRules {
   name: string;
@@ -84,7 +84,7 @@ function RuleList({ title, items }: { title: string; items: string[] }) {
           <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-white/70">
             <span
               className="mt-2 h-1 w-1 shrink-0 rounded-full"
-              style={{ background: ACCENT }}
+              style={{ background: ACCENT_INK }}
               aria-hidden="true"
             />
             {item}
@@ -102,7 +102,7 @@ export function RulesByModalitySection() {
         <div className="mb-12 max-w-2xl">
           <p
             className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT }}
+            style={{ color: ACCENT_INK }}
           >
             Reglamento
           </p>
@@ -126,7 +126,7 @@ export function RulesByModalitySection() {
               <summary className="flex cursor-pointer list-none items-center gap-4 p-5 marker:content-none [&::-webkit-details-marker]:hidden">
                 <span
                   className="text-3xl leading-none tracking-wide"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT }}
+                  style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT_INK }}
                 >
                   {m.short}
                 </span>
@@ -145,7 +145,7 @@ export function RulesByModalitySection() {
               <div className="flex flex-col gap-6 border-t border-white/10 p-5 pt-6">
                 <RuleList title="Cómo funciona" items={m.rules} />
 
-                <div className="border-l-2 pl-4" style={{ borderColor: ACCENT }}>
+                <div className="border-l-2 pl-4" style={{ borderColor: ACCENT_INK }}>
                   <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/45">
                     Criterio de victoria
                   </p>

@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ChevronDown } from "lucide-react";
-import { getNextEvent } from "@/data/events";
+import { type RunluvEvent } from "@/data/events";
 import { CountdownStrip } from "@/components/sections/CountdownStrip";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
-import { ACCENT } from "@/lib/theme";
+import { ACCENT, ACCENT_INK } from "@/lib/theme";
 
 const TITLE_LINES: { text: string; accent?: boolean; outline?: boolean }[] = [
   { text: "DESCUBRE" },
@@ -11,9 +11,7 @@ const TITLE_LINES: { text: string; accent?: boolean; outline?: boolean }[] = [
   { text: "HECHO", outline: true },
 ];
 
-export function HeroSection() {
-  const event = getNextEvent();
-
+export function HeroSection({ event }: { event: RunluvEvent }) {
   return (
     <section
       className="stay-dark relative flex min-h-dvh w-full flex-col overflow-hidden"
@@ -91,7 +89,7 @@ export function HeroSection() {
                   style={{
                     animationDelay: `${(0.15 + i * 0.05).toFixed(2)}s`,
                     ...(line.accent
-                      ? { color: ACCENT }
+                      ? { color: ACCENT_INK }
                       : line.outline
                         ? {
                             color: "transparent",
@@ -110,7 +108,7 @@ export function HeroSection() {
           <span
             aria-hidden="true"
             className="hero-underline mt-6 block h-[4px] w-28 origin-left transition-transform duration-300 ease-out group-hover:scale-x-[1.571] sm:mt-7"
-            style={{ background: ACCENT, boxShadow: "0 0 24px rgba(212,255,0,0.55)" }}
+            style={{ background: ACCENT_INK, boxShadow: "0 0 24px rgba(212,255,0,0.55)" }}
           />
 
           {/* Affordance táctil: en móvil no hay hover, esta leyenda invita al tap */}
@@ -122,7 +120,7 @@ export function HeroSection() {
             Descubre tu reto
             <ArrowRight
               className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
-              style={{ color: ACCENT }}
+              style={{ color: ACCENT_INK }}
             />
           </span>
         </Link>

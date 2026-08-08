@@ -22,7 +22,7 @@ export function QuizOption<T extends string>({
       className={cn(
         "group flex w-full cursor-pointer items-stretch overflow-hidden border text-left transition-[border-color,background-color,transform] duration-(--motion-duration-fast) ease-out-strong active:scale-[0.96]",
         selected
-          ? "border-rl-accent bg-rl-accent/10"
+          ? "border-rl-accent-ink bg-rl-accent-ink/10"
           : "border-rl-border-subtle bg-rl-surface-raised/30 hover:border-rl-border-strong hover:bg-rl-surface-raised/60",
       )}
     >
@@ -30,7 +30,7 @@ export function QuizOption<T extends string>({
         className={cn(
           "flex w-14 shrink-0 items-center justify-center border-r text-3xl leading-none transition-colors duration-150 sm:w-16 sm:text-4xl",
           selected
-            ? "border-rl-accent bg-rl-accent text-black"
+            ? "border-rl-accent-ink bg-rl-accent text-black"
             : "border-rl-border-subtle bg-rl-surface-raised/50 text-rl-text-muted group-hover:text-rl-text-secondary",
         )}
         style={{ fontFamily: "'Bebas Neue', sans-serif" }}

@@ -29,7 +29,7 @@ export function FaqDesktopCategoryNav({
               className={cn(
                 "grid min-h-11 grid-cols-[2rem_1fr_auto] items-center gap-3 border-l-2 px-4 py-2 transition-[color,border-color,background-color] duration-160",
                 link.isActive
-                  ? "border-rl-accent bg-white/[0.035] text-white"
+                  ? "border-rl-accent-ink bg-white/[0.035] text-white"
                   : "border-rl-border-subtle text-rl-text-muted hover:border-white/40 hover:bg-white/[0.025] hover:text-white",
               )}
               aria-current={link.isActive ? "location" : undefined}
@@ -37,7 +37,7 @@ export function FaqDesktopCategoryNav({
               <span
                 className={cn(
                   "text-lg leading-none tabular-nums",
-                  link.isActive && "text-rl-accent",
+                  link.isActive && "text-rl-accent-ink",
                 )}
                 style={{ fontFamily: "'Bebas Neue', sans-serif" }}
               >

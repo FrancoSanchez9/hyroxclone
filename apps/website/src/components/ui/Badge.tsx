@@ -11,7 +11,7 @@ const variantStyles: Record<BadgeVariant, string> = {
   dark: "bg-rl-card2 text-white border-transparent",
   outline: "bg-transparent text-current border-current",
   accent: "bg-rl-accent text-black border-transparent",
-  "accent-outline": "bg-transparent text-rl-accent border-rl-accent/50",
+  "accent-outline": "bg-transparent text-rl-accent-ink border-rl-accent-ink/50",
 };
 
 export function Badge({ variant = "yellow", className, children, ...props }: BadgeProps) {

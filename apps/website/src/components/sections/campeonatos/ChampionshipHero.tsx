@@ -2,16 +2,24 @@ import { Link } from "@tanstack/react-router";
 import { m, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
-import { ACCENT } from "@/lib/theme";
-import { SEASON_NAME, SEASON_YEAR_RANGE } from "@/data/season";
 
-const STATS = [
-  { value: "4", label: "Sedes clasificatorias" },
-  { value: "1", label: "Gran Final" },
-  { value: SEASON_YEAR_RANGE, label: "Primera temporada" },
-];
+import { ACCENT, ACCENT_INK } from "@/lib/theme";
 
-export function ChampionshipHero() {
+export function ChampionshipHero({
+  seasonName,
+  yearRange,
+}: {
+  seasonName: string;
+  yearRange: string;
+}) {
+  // STATS vive dentro del componente porque uno de sus valores es el rango de años,
+  // que ahora llega por props desde el loader en vez de ser una constante de módulo.
+  const STATS = [
+    { value: "4", label: "Sedes clasificatorias" },
+    { value: "1", label: "Gran Final" },
+    { value: yearRange, label: "Primera temporada" },
+  ];
+
   // Photo scrolls slower than the copy (same pattern as the home hero): the CSS
   // push-in stays on the img, the JS parallax lives on the wrapper.
   const { scrollY } = useScroll();
@@ -40,10 +48,10 @@ export function ChampionshipHero() {
       <div className="relative z-10 mx-auto max-w-7xl">
         <span
           className="hero-rise mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.3em]"
-          style={{ animationDelay: "0s", color: ACCENT }}
+          style={{ animationDelay: "0s", color: ACCENT_INK }}
         >
-          <span className="h-2 w-2 animate-pulse rounded-full" style={{ background: ACCENT }} />
-          {SEASON_NAME} · México
+          <span className="h-2 w-2 animate-pulse rounded-full" style={{ background: ACCENT_INK }} />
+          {seasonName} · México
         </span>
 
         <h1
@@ -62,7 +70,7 @@ export function ChampionshipHero() {
           <span aria-hidden="true" className="block overflow-hidden pb-[0.04em]">
             <span
               className="hero-line text-[clamp(2.8rem,9vw,6.5rem)]"
-              style={{ animationDelay: "0.2s", color: ACCENT }}
+              style={{ animationDelay: "0.2s", color: ACCENT_INK }}
             >
               RUNLUV®
             </span>
@@ -103,7 +111,7 @@ export function ChampionshipHero() {
             <div key={s.label} className="flex items-baseline gap-2">
               <span
                 className="text-4xl leading-none tabular-nums"
-                style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT }}
+                style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT_INK }}
               >
                 {s.value}
               </span>

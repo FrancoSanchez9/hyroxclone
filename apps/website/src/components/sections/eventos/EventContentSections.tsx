@@ -1,7 +1,7 @@
 import { m } from "framer-motion";
 import { MapPin, Navigation } from "lucide-react";
 import { type RunluvEvent, type ScheduleDay } from "@/data/events";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
 
 // Ambiente de carrera para el collage del venue (IDs ya usados en el sitio).
 const VENUE_GALLERY = [
@@ -72,7 +72,7 @@ export function EventContentSections({ event }: { event: RunluvEvent }) {
             <div>
               <p
                 className="mb-2 text-[10px] font-bold uppercase tracking-[0.25em]"
-                style={{ color: ACCENT }}
+                style={{ color: ACCENT_INK }}
               >
                 Dónde se corre
               </p>
@@ -89,7 +89,7 @@ export function EventContentSections({ event }: { event: RunluvEvent }) {
                 href={event.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden shrink-0 items-center gap-2 border border-white/20 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:border-rl-accent hover:bg-rl-accent hover:text-black sm:inline-flex"
+                className="hidden shrink-0 items-center gap-2 border border-white/20 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:border-rl-accent-ink hover:bg-rl-accent hover:text-black sm:inline-flex"
               >
                 <Navigation size={12} aria-hidden="true" />
                 Cómo llegar
@@ -121,7 +121,7 @@ export function EventContentSections({ event }: { event: RunluvEvent }) {
                 {/* franja de carrera */}
                 <div
                   className="pointer-events-none absolute inset-y-0 left-0 w-1.5"
-                  style={{ background: ACCENT }}
+                  style={{ background: ACCENT_INK }}
                   aria-hidden="true"
                 />
                 {/* franjas verdes diagonales */}
@@ -136,7 +136,7 @@ export function EventContentSections({ event }: { event: RunluvEvent }) {
                 <div className="absolute inset-x-0 bottom-0 p-4">
                   <p
                     className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest"
-                    style={{ color: ACCENT }}
+                    style={{ color: ACCENT_INK }}
                   >
                     <MapPin size={12} aria-hidden="true" /> {event.city}
                   </p>
@@ -162,7 +162,7 @@ export function EventContentSections({ event }: { event: RunluvEvent }) {
                     />
                     <div
                       className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5"
-                      style={{ background: ACCENT, opacity: i === 0 ? 1 : 0.4 }}
+                      style={{ background: ACCENT_INK, opacity: i === 0 ? 1 : 0.4 }}
                       aria-hidden="true"
                     />
                   </div>
@@ -181,7 +181,7 @@ export function EventContentSections({ event }: { event: RunluvEvent }) {
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
               className="flex flex-col overflow-hidden border-2"
-              style={{ borderColor: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.12)" }}
+              style={{ borderColor: ACCENT_INK, boxShadow: "0 0 40px rgba(212,255,0,0.12)" }}
             >
               {/* franja verde superior */}
               <div

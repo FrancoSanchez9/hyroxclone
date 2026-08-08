@@ -38,7 +38,7 @@ export function CookieBanner() {
           Usamos cookies para mejorar tu experiencia.{" "}
           <Link
             to="/privacidad"
-            className="font-semibold text-white underline underline-offset-2 transition-colors duration-150 hover:text-white/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent"
+            className="font-semibold text-white underline underline-offset-2 transition-colors duration-150 hover:text-white/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
           >
             Política de privacidad
           </Link>

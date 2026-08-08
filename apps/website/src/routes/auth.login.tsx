@@ -3,12 +3,12 @@ import { useState } from "react";
 import { m } from "framer-motion";
 import { Mail, Lock, User, ArrowRight, Loader2, MailCheck } from "lucide-react";
 import { signInWithPassword, signUpWithPassword, signInWithGoogle, getSession } from "@/lib/auth";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
 
 type Mode = "signin" | "signup";
 
 const inputCls =
-  "w-full border border-white/20 bg-white/[0.04] py-3.5 pl-11 pr-4 text-sm text-white placeholder:text-white/60 transition-[border-color] duration-150 focus:border-rl-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent";
+  "w-full border border-white/20 bg-white/[0.04] py-3.5 pl-11 pr-4 text-sm text-white placeholder:text-white/60 transition-[border-color] duration-150 focus:border-rl-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink";
 const labelCls = "text-xs font-bold uppercase tracking-widest text-white/70";
 
 /** Traduce los errores de Supabase (en inglés) a algo legible en español. */
@@ -142,7 +142,7 @@ function LoginPage() {
           <>
             <p
               className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-              style={{ color: ACCENT }}
+              style={{ color: ACCENT_INK }}
             >
               Área de corredores
             </p>
@@ -152,11 +152,11 @@ function LoginPage() {
             >
               {mode === "signin" ? (
                 <>
-                  Inicia <span style={{ color: ACCENT }}>sesión</span>
+                  Inicia <span style={{ color: ACCENT_INK }}>sesión</span>
                 </>
               ) : (
                 <>
-                  Crea tu <span style={{ color: ACCENT }}>cuenta</span>
+                  Crea tu <span style={{ color: ACCENT_INK }}>cuenta</span>
                 </>
               )}
             </h1>
