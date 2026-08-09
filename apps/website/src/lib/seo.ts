@@ -1,7 +1,13 @@
 export const SITE_NAME = "runluv®";
 
 // Dominio de producción. Ajustar cuando se confirme el dominio final.
-export const SITE_URL = "https://runluv.mx";
+/**
+ * El host canónico del sitio. Tiene que ser el que de verdad responde: apuntaba a
+ * runluv.mx, un dominio sin registro DNS, así que cada página le decía a Google que
+ * su versión buena vivía en un sitio inexistente. Eso no degrada el posicionamiento,
+ * lo anula.
+ */
+export const SITE_URL = "https://www.runluv.run";
 
 interface SeoInput {
   /** Título de la página. Se le añade " | runluv®" salvo que ya incluya el nombre del sitio. */

@@ -13,10 +13,10 @@ import "@/globals.css";
 const ORGANIZATION_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "https://runluv.mx/#organization",
+  "@id": "https://www.runluv.run/#organization",
   name: "runluv",
   legalName: "runluv®",
-  url: "https://runluv.mx",
+  url: "https://www.runluv.run",
   description:
     "Experiencia mexicana de running que transforma los autódromos en pistas para corredores de todos los niveles. Modalidades La Última Vuelta, Cada Paso Cuenta, 5K y 10K en Puebla, Guadalajara, León, Monterrey y Ciudad de México.",
   slogan: "Resiste hasta el final",
@@ -36,28 +36,35 @@ const ORGANIZATION_SCHEMA = {
     "desarrollo económico urbano mediante eventos",
     "colaboración público-privada en eventos deportivos",
   ],
-  sameAs: [
-    "https://www.linkedin.com/company/runluv",
-    "https://www.instagram.com/runluv.mx",
-    "https://twitter.com/runluvmx",
-    "https://www.youtube.com/@runluv",
-  ],
+  // sameAs es como los buscadores vinculan identidades: declarar aquí un perfil
+  // ajeno le dice a Google que ese contenido pertenece a la marca. Se retiraron dos:
+  // youtube.com/@runluv es el canal de otra persona (RENNIE ROSE) y
+  // twitter.com/runluvmx devuelve 404. Volver a agregarlos SOLO cuando existan y se
+  // haya verificado que son de runluv.
+  sameAs: ["https://www.instagram.com/runluv.mx"],
 };
 
 const WEBSITE_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://runluv.mx/#website",
+  "@id": "https://www.runluv.run/#website",
   name: "runluv®",
-  url: "https://runluv.mx",
-  publisher: { "@id": "https://runluv.mx/#organization" },
+  url: "https://www.runluv.run",
+  publisher: { "@id": "https://www.runluv.run/#organization" },
   inLanguage: "es-MX",
 };
 
-const FAQ_SCHEMA = {
+/**
+ * Función y no constante: evaluarlo al cargar el módulo rompía el build de
+ * producción. Rolldown parte este archivo y packages/content en dos chunks que se
+ * importan mutuamente, y al construir la plantilla `SEASON_NAME` todavía era
+ * undefined — `.toLowerCase()` sobre undefined tumbaba el servidor entero con un
+ * 500 en TODAS las rutas. Diferir la evaluación al render lo evita.
+ */
+const faqSchema = () => ({
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "@id": "https://runluv.mx/#faq",
+  "@id": "https://www.runluv.run/#faq",
   mainEntity: [
     {
       "@type": "Question",
@@ -108,16 +115,16 @@ const FAQ_SCHEMA = {
       },
     },
   ],
-};
+});
 
 const WEBPAGE_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "@id": "https://runluv.mx/#webpage",
+  "@id": "https://www.runluv.run/#webpage",
   name: "runluv® — Corre los autódromos de México y descubre tu límite",
-  url: "https://runluv.mx",
-  isPartOf: { "@id": "https://runluv.mx/#website" },
-  about: { "@id": "https://runluv.mx/#organization" },
+  url: "https://www.runluv.run",
+  isPartOf: { "@id": "https://www.runluv.run/#website" },
+  about: { "@id": "https://www.runluv.run/#organization" },
   inLanguage: "es-MX",
 };
 
@@ -143,7 +150,7 @@ function RootDocument() {
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema()) }}
         />
         <script
           type="application/ld+json"
@@ -175,10 +182,8 @@ export const Route = createRootRoute({
       },
       { name: "robots", content: "index, follow, max-snippet:-1, max-image-preview:large" },
       // Open Graph — og:url / og:image / twitter:image apuntan temporalmente a
-      // runluv.vercel.app (runluv.mx aún no resuelve). Cambiar de vuelta a
-      // runluv.mx cuando el dominio esté conectado.
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://runluv.vercel.app/" },
+      { property: "og:url", content: "https://www.runluv.run/" },
       { property: "og:site_name", content: "runluv®" },
       { property: "og:locale", content: "es_MX" },
       {
@@ -189,7 +194,7 @@ export const Route = createRootRoute({
         property: "og:description",
         content: `Running sobre los autódromos de México. Elige tu reto — La Última Vuelta, Cada Paso Cuenta, 5K o 10K — y vive la ${SEASON_NAME.toLowerCase()} con la Gran Final en el Autódromo Hermanos Rodríguez.`,
       },
-      { property: "og:image", content: "https://runluv.vercel.app/og-image.jpg" },
+      { property: "og:image", content: "https://www.runluv.run/og-image.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "runluv® — Running sobre los autódromos de México" },
@@ -204,11 +209,11 @@ export const Route = createRootRoute({
         name: "twitter:description",
         content: `Running sobre los autódromos de México. Elige tu reto y vive la ${SEASON_NAME.toLowerCase()}. Resiste hasta el final.`,
       },
-      { name: "twitter:image", content: "https://runluv.vercel.app/og-image.jpg" },
+      { name: "twitter:image", content: "https://www.runluv.run/og-image.jpg" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-      { rel: "canonical", href: "https://runluv.mx/" },
+      { rel: "canonical", href: "https://www.runluv.run/" },
       // Fonts — self-hosted, preloaded so they're ready before first paint (no FOUT).
       {
         rel: "preload",

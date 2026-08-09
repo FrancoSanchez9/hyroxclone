@@ -5,10 +5,16 @@ export default defineConfig({
     "*": "vp check --fix",
   },
   fmt: {
-    ignorePatterns: ["**/routeTree.gen.ts", ".agents/**", ".claude/**"],
+    ignorePatterns: [
+      "**/routeTree.gen.ts",
+      ".agents/**",
+      ".claude/**",
+      ".github/skills/**",
+      ".cursor/skills/**",
+    ],
   },
   lint: {
-    ignorePatterns: [".agents/**", ".claude/**"],
+    ignorePatterns: [".agents/**", ".claude/**", ".github/skills/**", ".cursor/skills/**"],
     options: { typeAware: true, typeCheck: true },
   },
   run: {

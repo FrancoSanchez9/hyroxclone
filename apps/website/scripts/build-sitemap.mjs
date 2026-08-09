@@ -22,7 +22,7 @@ import { dirname, join } from "node:path";
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const SALIDA = join(AQUI, "..", "public", "sitemap.xml");
-const SITIO = process.env.VITE_SITE_URL?.replace(/\/$/, "") || "https://runluv.mx";
+const SITIO = process.env.VITE_SITE_URL?.replace(/\/$/, "") || "https://www.runluv.run";
 
 const url = process.env.VITE_SUPABASE_URL;
 const key = process.env.VITE_SUPABASE_KEY;
