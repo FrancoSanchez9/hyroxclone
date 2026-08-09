@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useReducer, useRef, useEffect } from "react";
+import { useCallback, useMemo, useReducer, useRef, useState, useEffect } from "react";
 import { m, AnimatePresence, useReducedMotion, type Variants } from "framer-motion";
 import { toast } from "sonner";
 import { EASE } from "@/lib/animation";
@@ -21,7 +21,7 @@ import {
 import { QuizIntroScreen } from "./QuizIntroScreen";
 import { QuizQuestionScreen } from "./QuizQuestionScreen";
 import { QuizResultScreen } from "./QuizResultScreen";
-import { ACCENT } from "@/lib/theme";
+import { ACCENT_HEX } from "@/lib/theme";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -229,7 +229,7 @@ function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number
 
 async function generateShareImage(data: ShareCardData): Promise<Blob> {
   await Promise.all([
-    document.fonts.load("100px 'Bebas Neue'"),
+    document.fonts.load("600 100px 'Big Shoulders Display'"),
     document.fonts.load("bold 32px Inter"),
   ]);
 
@@ -259,7 +259,7 @@ async function generateShareImage(data: ShareCardData): Promise<Blob> {
 
   // Header — personalised brand line, auto-shrunk so long names still fit the margin
   ctx.letterSpacing = "8px";
-  ctx.fillStyle = ACCENT;
+  ctx.fillStyle = ACCENT_HEX;
   const header = data.name ? `EL ADN RUNLUV® DE ${data.name.toUpperCase()}` : "MI ADN RUNLUV®";
   let headerSize = 34;
   ctx.font = `bold ${headerSize}px Inter, sans-serif`;
@@ -271,8 +271,8 @@ async function generateShareImage(data: ShareCardData): Promise<Blob> {
   ctx.letterSpacing = "0px";
 
   // Direction — the giant lime payoff
-  ctx.font = "190px 'Bebas Neue', sans-serif";
-  ctx.fillStyle = ACCENT;
+  ctx.font = "600 190px 'Big Shoulders Display', sans-serif";
+  ctx.fillStyle = ACCENT_HEX;
   ctx.fillText(data.direction, M, 400);
 
   // ADN bars
@@ -289,11 +289,11 @@ async function generateShareImage(data: ShareCardData): Promise<Blob> {
     ctx.fillStyle = "rgba(255,255,255,0.85)";
     ctx.fillText(bar.label, M, y);
     const pctText = `${Math.round(bar.pct)}%`;
-    ctx.fillStyle = i === 0 ? ACCENT : "rgba(255,255,255,0.5)";
+    ctx.fillStyle = i === 0 ? ACCENT_HEX : "rgba(255,255,255,0.5)";
     ctx.fillText(pctText, W - M - ctx.measureText(pctText).width, y);
     ctx.fillStyle = "rgba(255,255,255,0.1)";
     ctx.fillRect(M, y + 18, barW, 10);
-    ctx.fillStyle = i === 0 ? ACCENT : "rgba(255,255,255,0.8)";
+    ctx.fillStyle = i === 0 ? ACCENT_HEX : "rgba(255,255,255,0.8)";
     ctx.fillRect(M, y + 18, barW * (bar.pct / 100), 10);
     y += 96;
   });
@@ -302,11 +302,11 @@ async function generateShareImage(data: ShareCardData): Promise<Blob> {
   y += 60;
   ctx.letterSpacing = "4px";
   ctx.font = "bold 28px Inter, sans-serif";
-  ctx.fillStyle = ACCENT;
+  ctx.fillStyle = ACCENT_HEX;
   ctx.fillText("MI ARQUETIPO", M, y);
   ctx.letterSpacing = "0px";
   y += 100;
-  ctx.font = "110px 'Bebas Neue', sans-serif";
+  ctx.font = "600 110px 'Big Shoulders Display', sans-serif";
   ctx.fillStyle = "#ffffff";
   ctx.fillText(data.archetypeName, M, y);
   y += 56;
@@ -320,14 +320,14 @@ async function generateShareImage(data: ShareCardData): Promise<Blob> {
   // Challenge — inverted lime card
   const cardY = 1440;
   const cardH = 330;
-  ctx.fillStyle = ACCENT;
+  ctx.fillStyle = ACCENT_HEX;
   ctx.fillRect(M, cardY, W - M * 2, cardH);
   ctx.letterSpacing = "4px";
   ctx.font = "bold 28px Inter, sans-serif";
   ctx.fillStyle = "rgba(0,0,0,0.6)";
   ctx.fillText(`MI DESAFÍO — ${data.affinity}% DE AFINIDAD`, M + 48, cardY + 76);
   ctx.letterSpacing = "0px";
-  ctx.font = "140px 'Bebas Neue', sans-serif";
+  ctx.font = "600 140px 'Big Shoulders Display', sans-serif";
   ctx.fillStyle = "#000000";
   ctx.fillText(data.challengeName, M + 48, cardY + 210);
   ctx.letterSpacing = "4px";
@@ -341,7 +341,7 @@ async function generateShareImage(data: ShareCardData): Promise<Blob> {
   ctx.font = "bold 28px Inter, sans-serif";
   ctx.fillStyle = "rgba(255,255,255,0.45)";
   ctx.fillText("¿CUÁL ES TU SIGUIENTE VUELTA?", M, 1850);
-  ctx.fillStyle = ACCENT;
+  ctx.fillStyle = ACCENT_HEX;
   const runluvText = "RUNLUV.MX";
   ctx.fillText(runluvText, W - M - ctx.measureText(runluvText).width, 1850);
   ctx.letterSpacing = "0px";
@@ -352,7 +352,13 @@ async function generateShareImage(data: ShareCardData): Promise<Blob> {
 }
 
 const EXIT_EASE = [0.4, 0, 1, 1] as const;
-const ANSWER_CONFIRMATION_MS = 220;
+/**
+ * Ventana entre elegir y cambiar de pantalla. A 220 ms el avance era
+ * irreversible en la práctica: no daba tiempo ni a leer que la opción quedó
+ * marcada. Ahora la selección se ve, el botón "Esperar, quiero cambiarla"
+ * alcanza a usarse, y elegir otra opción reinicia la cuenta.
+ */
+const ANSWER_CONFIRMATION_MS = 800;
 
 function getSlideVariants(shouldReduceMotion: boolean): Variants {
   if (shouldReduceMotion) {
@@ -405,6 +411,7 @@ type QuizAction =
   | { type: "advance" }
   | { type: "back" }
   | { type: "reset" }
+  | { type: "restore"; state: QuizState }
   | { type: "setLead"; lead: QuizLead };
 
 function initialQuizState(): QuizState {
@@ -415,6 +422,43 @@ function initialQuizState(): QuizState {
     nivelAnswers: Array(7).fill(null),
     lead: null,
   };
+}
+
+/**
+ * Son catorce preguntas: un refresh, una llamada entrante o un cambio de app en
+ * la pregunta 13 no puede costar todo el recorrido. `sessionStorage` y no
+ * `localStorage` a propósito — el progreso pertenece a esta visita, no a un
+ * quiz que quedó a medias hace tres semanas.
+ */
+const STORAGE_KEY = "runluv:quiz-progress:v1";
+
+function readPersistedQuiz(): QuizState | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<QuizState> | null;
+    if (
+      !parsed ||
+      typeof parsed.step !== "number" ||
+      !Array.isArray(parsed.brujulaAnswers) ||
+      !Array.isArray(parsed.nivelAnswers) ||
+      parsed.brujulaAnswers.length !== 7 ||
+      parsed.nivelAnswers.length !== 7
+    ) {
+      return null;
+    }
+    return {
+      started: Boolean(parsed.started),
+      step: Math.min(Math.max(0, Math.trunc(parsed.step)), TOTAL_QUESTIONS),
+      brujulaAnswers: parsed.brujulaAnswers as (LetterOption | null)[],
+      nivelAnswers: parsed.nivelAnswers as (number | null)[],
+      lead: parsed.lead ?? null,
+    };
+  } catch {
+    // Storage bloqueado o JSON corrupto: se arranca de cero, nunca se rompe.
+    return null;
+  }
 }
 
 function quizReducer(state: QuizState, action: QuizAction): QuizState {
@@ -437,6 +481,8 @@ function quizReducer(state: QuizState, action: QuizAction): QuizState {
       return { ...state, step: Math.max(0, state.step - 1) };
     case "reset":
       return initialQuizState();
+    case "restore":
+      return action.state;
     case "setLead":
       return { ...state, lead: action.lead };
     default:
@@ -498,18 +544,49 @@ export function QuizSection() {
   );
   const savedRef = useRef(false); // guards the one-time persist
 
+  // ── Progreso persistido entre recargas ──
+  // Restaurar va primero; el guardado se salta su primera pasada para no
+  // pisar lo que hay en storage con el estado vacío del montaje.
+  const hydratedRef = useRef(false);
+  useEffect(() => {
+    const saved = readPersistedQuiz();
+    if (saved) dispatch({ type: "restore", state: saved });
+  }, []);
+  useEffect(() => {
+    if (!hydratedRef.current) {
+      hydratedRef.current = true;
+      return;
+    }
+    try {
+      if (!started) window.sessionStorage.removeItem(STORAGE_KEY);
+      else {
+        window.sessionStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({ started, step, brujulaAnswers, nivelAnswers, lead }),
+        );
+      }
+    } catch {
+      // Modo privado o cuota llena: el quiz sigue funcionando sin persistir.
+    }
+  }, [started, step, brujulaAnswers, nivelAnswers, lead]);
+
   // Auto-advance: selecting an answer moves to the next question after a beat,
-  // long enough to see the lime selection land.
+  // long enough to see the lime selection land — y a frenarlo si te arrepientes.
+  const [advancePending, setAdvancePending] = useState(false);
   const advanceTimer = useRef<number | null>(null);
   const clearAdvance = useCallback(() => {
     if (advanceTimer.current !== null) {
       window.clearTimeout(advanceTimer.current);
       advanceTimer.current = null;
     }
+    setAdvancePending(false);
   }, []);
   const scheduleAdvance = useCallback(() => {
     clearAdvance();
+    setAdvancePending(true);
     advanceTimer.current = window.setTimeout(() => {
+      advanceTimer.current = null;
+      setAdvancePending(false);
       dispatch({ type: "advance" });
     }, ANSWER_CONFIRMATION_MS);
   }, [clearAdvance]);
@@ -629,6 +706,12 @@ export function QuizSection() {
   const isBrujula = step < 7;
   const nivelIndex = step - 7;
 
+  // El muro de captura es una columna angosta: darle `max-w-5xl` dejaba 448 px
+  // de formulario flotando en un contenedor de 1024. Sólo el resultado, que sí
+  // es una rejilla de dos columnas, necesita el ancho grande.
+  const shellWidth =
+    !started || step < TOTAL_QUESTIONS ? "max-w-3xl" : result && !lead ? "max-w-md" : "max-w-5xl";
+
   return (
     <section
       className="relative flex min-h-dvh w-full items-center overflow-hidden pb-20 pt-32 md:pt-36"
@@ -641,12 +724,18 @@ export function QuizSection() {
       <div
         aria-hidden="true"
         className="animate-blob pointer-events-none absolute -left-56 top-1/4 h-[34rem] w-[34rem] rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(212,255,0,0.08), transparent 70%)" }}
+        style={{
+          background:
+            "radial-gradient(circle, rgb(var(--color-rl-accent-rgb) / 0.08), transparent 70%)",
+        }}
       />
       <div
         aria-hidden="true"
         className="animate-blob-slow pointer-events-none absolute -right-56 bottom-0 h-[38rem] w-[38rem] rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(212,255,0,0.06), transparent 70%)" }}
+        style={{
+          background:
+            "radial-gradient(circle, rgb(var(--color-rl-accent-rgb) / 0.06), transparent 70%)",
+        }}
       />
       {/* Track lanes — faint verticals like lane lines */}
       <div
@@ -658,12 +747,22 @@ export function QuizSection() {
         }}
       />
       <div className="relative z-10 w-full">
-        <div
-          className={cn(
-            "mx-auto px-4 sm:px-6 lg:px-8",
-            !started || step < TOTAL_QUESTIONS ? "max-w-3xl" : "max-w-5xl",
-          )}
-        >
+        <div className={cn("mx-auto px-4 sm:px-6 lg:px-8", shellWidth)}>
+          {/* El h1 visible vive en la portada del quiz; al arrancar, esa pantalla
+              se desmonta y /tu-nivel se quedaría sin h1 el resto del recorrido. */}
+          {started && <h1 className="sr-only">Descubre hasta dónde puedes llegar</h1>}
+
+          {/* La región vive fuera del AnimatePresence a propósito: si se montara
+              junto a la pregunta, el lector de pantalla la vería nacer en vez de
+              cambiar y el auto-avance seguiría siendo silencioso. */}
+          <p aria-live="polite" className="sr-only">
+            {started && step < TOTAL_QUESTIONS
+              ? `Pregunta ${step + 1} de ${TOTAL_QUESTIONS}: ${
+                  step < 7 ? BRUJULA_QUESTIONS[step].text : NIVEL_QUESTIONS[step - 7].text
+                }`
+              : ""}
+          </p>
+
           <AnimatePresence mode="wait" initial={false}>
             {!started ? (
               <QuizIntroScreen
@@ -685,6 +784,8 @@ export function QuizSection() {
                 onSelectBrujula={handleSelectBrujula}
                 onSelectNivel={handleSelectNivel}
                 onBack={handleBack}
+                advancePending={advancePending}
+                onCancelAdvance={clearAdvance}
               />
             ) : result && !lead ? (
               <m.div

@@ -1,7 +1,7 @@
 import { m } from "framer-motion";
 import { BarChart3, Medal } from "lucide-react";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT_INK, EASE } from "@/lib/theme";
 
 const cards = [
   {
@@ -28,14 +28,14 @@ export function Elite15Section() {
       <div
         aria-hidden="true"
         className="animate-blob-slow pointer-events-none absolute -left-48 bottom-0 h-[32rem] w-[32rem] rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(212,255,0,0.06), transparent 70%)" }}
+        style={{
+          background:
+            "radial-gradient(circle, rgb(var(--color-rl-accent-rgb) / 0.06), transparent 70%)",
+        }}
       />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 max-w-2xl">
-          <p
-            className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT }}
-          >
+          <p className="mb-4 rl-label" style={{ color: ACCENT_INK }}>
             Elite LUV
           </p>
           <AnimatedTitle
@@ -43,7 +43,7 @@ export function Elite15Section() {
             accent={["ALTO"]}
             className="text-5xl text-white sm:text-6xl md:text-7xl"
           />
-          <p className="mt-4 text-sm leading-relaxed text-white/55 sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-white/70 sm:text-base">
             Elite LUV es la línea competitiva más alta de runluv®. Los corredores con mejores
             resultados buscan colocarse en el ranking para acceder a la competencia elite de la Gran
             Final.
@@ -72,7 +72,7 @@ export function Elite15Section() {
             <div className="absolute bottom-0 left-0 p-6">
               <p
                 className="text-4xl uppercase leading-none tracking-wide sm:text-5xl"
-                style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT }}
+                style={{ fontFamily: "var(--font-display)", color: ACCENT_INK }}
               >
                 Elite LUV
               </p>
@@ -92,16 +92,16 @@ export function Elite15Section() {
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.45, delay: i * 0.1, ease: EASE }}
                 whileHover={{ y: -4 }}
-                className="flex flex-col gap-4 border border-white/10 border-l-2 border-l-transparent bg-white/[0.03] p-8 transition-colors duration-200 hover:border-l-rl-accent"
+                className="flex flex-col gap-4 border border-white/10 border-l-2 border-l-transparent bg-white/[0.03] p-8 transition-colors duration-200 hover:border-l-rl-accent-ink"
               >
-                <card.Icon size={28} style={{ color: ACCENT }} aria-hidden="true" />
+                <card.Icon size={28} style={{ color: ACCENT_INK }} aria-hidden="true" />
                 <h3
                   className="text-2xl uppercase leading-none tracking-wide text-white"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   {card.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-white/55">{card.body}</p>
+                <p className="text-sm leading-relaxed text-white/70">{card.body}</p>
               </m.div>
             ))}
           </div>

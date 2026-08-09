@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-08-09T03:02:01.753Z",
+        "reason": "Usuario confirmó Inter como cara de cuerpo al elegir la dirección B del typeset: el display cambia a Big Shoulders Display, Inter se conserva por legibilidad en tablas de tiempos, formularios y admin"
+      }
+    ]
+  }
+}

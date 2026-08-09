@@ -3,7 +3,7 @@ import { m, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Check } from "lucide-react";
 import { type RunluvEvent } from "@/data/events";
 import { cn } from "@/lib/utils";
-import { ACCENT, EASE } from "@/lib/theme";
+
 import { StepSummary } from "@/components/sections/eventos/registration/StepSummary";
 import { DivisionStep } from "@/components/sections/eventos/registration/DivisionStep";
 import { CategoryStep } from "@/components/sections/eventos/registration/CategoryStep";
@@ -13,6 +13,7 @@ import {
   STEP_LABELS,
   panel,
 } from "@/components/sections/eventos/registration/shared";
+import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
 
 interface EventRegistrationSectionProps {
   event: RunluvEvent;
@@ -45,16 +46,13 @@ export function EventRegistrationSection({
     <section id="registro" aria-labelledby="reg-heading" className="scroll-mt-28">
       {/* Header + step tracker */}
       <div className="mb-8">
-        <p
-          className="mb-2 text-[10px] font-bold uppercase tracking-[0.25em]"
-          style={{ color: ACCENT }}
-        >
+        <p className="mb-2 rl-label" style={{ color: ACCENT_INK }}>
           Inscripción
         </p>
         <h2
           id="reg-heading"
           className="text-4xl leading-none tracking-wider text-white uppercase"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
           Inscríbete ahora
         </h2>
@@ -71,8 +69,8 @@ export function EventRegistrationSection({
                     className={cn(
                       "flex h-7 w-7 shrink-0 items-center justify-center border text-xs font-bold tabular-nums transition-colors duration-(--motion-duration-ui)",
                       done || isActive
-                        ? "border-rl-accent text-black"
-                        : "border-white/20 text-white/50",
+                        ? "border-rl-accent-ink text-black"
+                        : "border-white/20 text-white/60",
                     )}
                     style={{ background: done || isActive ? ACCENT : "transparent" }}
                   >
@@ -80,8 +78,10 @@ export function EventRegistrationSection({
                   </div>
                   <span
                     className={cn(
-                      "hidden text-[10px] font-bold uppercase tracking-widest transition-colors duration-(--motion-duration-ui) sm:inline",
-                      done || isActive ? "text-white" : "text-white/50",
+                      // sr-only en vez de hidden: en móvil el lector de pantalla oía
+                      // "1 2 3" sin saber qué era cada paso.
+                      "sr-only rl-label transition-colors duration-(--motion-duration-ui) sm:not-sr-only sm:inline",
+                      done || isActive ? "text-white" : "text-white/60",
                     )}
                   >
                     {label}
@@ -91,7 +91,7 @@ export function EventRegistrationSection({
                   <div className="relative h-px flex-1 bg-white/10">
                     <m.div
                       className="absolute inset-y-0 left-0 w-full"
-                      style={{ background: ACCENT, transformOrigin: "left" }}
+                      style={{ background: ACCENT_INK, transformOrigin: "left" }}
                       initial={false}
                       animate={{ scaleX: derived > stepNo ? 1 : 0 }}
                       transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: EASE }}
@@ -137,15 +137,37 @@ export function EventRegistrationSection({
           <AnimatePresence mode="wait" initial={false}>
             {active === 2 ? (
               <m.div {...panel} key="s2-open">
-                <CategoryStep
-                  categories={availableCategories}
-                  selectedCategory={selectedCategory}
-                  shouldReduceMotion={shouldReduceMotion}
-                  onSelect={(cat) => {
-                    onSelectCategory(cat);
-                    setEditing(null);
-                  }}
-                />
+                {availableCategories.length > 0 ? (
+                  <CategoryStep
+                    categories={availableCategories}
+                    selectedCategory={selectedCategory}
+                    shouldReduceMotion={shouldReduceMotion}
+                    onSelect={(cat) => {
+                      onSelectCategory(cat);
+                      setEditing(null);
+                    }}
+                  />
+                ) : (
+                  /* DIVISION_CATEGORIES está escrito a mano: cuando el admin da de alta una
+                     división nueva en el evento, el paso 2 se quedaba en blanco y sin salida.
+                     Aquí se dice qué pasó y se devuelve el control al paso anterior. */
+                  <div className="border border-white/15 bg-white/[0.03] p-6">
+                    <p className="text-sm font-bold text-white">
+                      Todavía no hay categorías para {selectedDivision}.
+                    </p>
+                    <p className="mt-2 text-sm text-white/60">
+                      Estamos terminando de configurar esta división. Elige otra para continuar con
+                      tu inscripción ahora.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setEditing(1)}
+                      className="mt-4 inline-flex h-11 cursor-pointer items-center px-5 rl-label text-white transition-colors duration-150 border border-white/25 hover:border-white/50 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white active:scale-[0.96]"
+                    >
+                      Elegir otra división
+                    </button>
+                  </div>
+                )}
               </m.div>
             ) : (
               selectedCategory && (

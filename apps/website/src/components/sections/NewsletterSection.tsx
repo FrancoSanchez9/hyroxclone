@@ -2,90 +2,96 @@ import { useReducer } from "react";
 import { m } from "framer-motion";
 import { Check } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { getSupabase } from "@/lib/supabase";
+import { isValidEmail, subscribeNewsletter, submitErrorMessage } from "@/lib/forms";
+import { upcomingEvents } from "@/data/events";
 import { EASE } from "@/lib/theme";
 
-const STORAGE_KEY = "runluv-newsletter-subs:v1";
-
 const perks = [
-  "10% de descuento en tu primera compra",
   "Apertura de inscripciones antes que nadie",
   "Resultados, rankings y noticias exclusivas",
 ];
 
+/**
+ * Las ciudades salen del calendario, no de una lista escrita a mano: la que
+ * había aquí ofrecía Acapulco, Cancún y Tijuana —donde no hay carrera— y se
+ * olvidaba de León. Si la temporada cambia, este `select` cambia con ella.
+ */
 const CITIES = [
-  "Ciudad de México",
-  "Monterrey",
-  "Guadalajara",
-  "Acapulco",
-  "Cancún",
-  "Puebla",
-  "Tijuana",
+  ...new Set(upcomingEvents.map((event) => event.name.replace("runluv® ", "").trim())),
   "Otro",
 ];
-
-function saveSubscriber(email: string, city: string) {
-  const existing: { email: string; city: string; date: string }[] = JSON.parse(
-    localStorage.getItem(STORAGE_KEY) ?? "[]",
-  );
-  if (existing.some((s) => s.email === email)) return;
-  existing.push({ email, city, date: new Date().toISOString() });
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
-  // Fire-and-forget a Supabase — no-op sin env vars; el PK de email deduplica.
-  void getSupabase().then(async (supabase) => {
-    if (!supabase) return;
-    const { error } = await supabase.from("leads").insert({ email, city, source: "newsletter" });
-    if (error && error.code !== "23505") console.warn("leads insert:", error.message);
-  });
-}
 
 type State = {
   email: string;
   city: string;
   sent: boolean;
-  emailError: boolean;
-  cityError: boolean;
+  sending: boolean;
+  emailError: string | null;
+  cityError: string | null;
+  submitError: string | null;
 };
 
 type Action =
   | { type: "setEmail"; value: string }
   | { type: "setCity"; value: string }
-  | { type: "validate"; emailError: boolean; cityError: boolean }
-  | { type: "submit" };
+  | { type: "invalid"; emailError: string | null; cityError: string | null }
+  | { type: "sending" }
+  | { type: "sent" }
+  | { type: "failed"; message: string };
 
 const initialState: State = {
   email: "",
   city: "",
   sent: false,
-  emailError: false,
-  cityError: false,
+  sending: false,
+  emailError: null,
+  cityError: null,
+  submitError: null,
 };
 
 function reducer(state: State, action: Action): State {
   switch (action.type) {
     case "setEmail":
-      return { ...state, email: action.value, emailError: false };
+      return { ...state, email: action.value, emailError: null, submitError: null };
     case "setCity":
-      return { ...state, city: action.value, cityError: false };
-    case "validate":
+      return { ...state, city: action.value, cityError: null, submitError: null };
+    case "invalid":
       return { ...state, emailError: action.emailError, cityError: action.cityError };
-    case "submit":
-      return { ...state, sent: true };
+    case "sending":
+      return { ...state, sending: true, submitError: null };
+    case "sent":
+      return { ...state, sending: false, sent: true };
+    case "failed":
+      return { ...state, sending: false, submitError: action.message };
   }
 }
 
 export function NewsletterSection() {
   const [state, dispatch] = useReducer(reducer, initialState);
-  const { email, city, sent, emailError, cityError } = state;
+  const { email, city, sent, sending, emailError, cityError, submitError } = state;
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    const noEmail = !email;
-    const noCity = !city;
-    dispatch({ type: "validate", emailError: noEmail, cityError: noCity });
-    if (noEmail || noCity) return;
-    saveSubscriber(email, city);
-    dispatch({ type: "submit" });
+  // Antes esto guardaba en `localStorage`, disparaba un insert cuyo error moría
+  // en un `console.warn` y declaraba éxito pasara lo que pasara. Ahora se espera
+  // la respuesta: si la suscripción no se guardó, no se dice que se guardó.
+  async function handleSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    if (sending) return;
+
+    const emailProblem = isValidEmail(email) ? null : "Ingresa un correo electrónico válido.";
+    const cityProblem = city ? null : "Selecciona tu ciudad.";
+    if (emailProblem || cityProblem) {
+      dispatch({ type: "invalid", emailError: emailProblem, cityError: cityProblem });
+      document.getElementById(emailProblem ? "nl-email" : "nl-city")?.focus();
+      return;
+    }
+
+    dispatch({ type: "sending" });
+    try {
+      await subscribeNewsletter({ email, city });
+      dispatch({ type: "sent" });
+    } catch (error) {
+      dispatch({ type: "failed", message: submitErrorMessage(error) });
+    }
   }
 
   return (
@@ -106,12 +112,10 @@ export function NewsletterSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: EASE }}
           >
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/60 mb-3">
-              Newsletter
-            </p>
+            <p className="rl-label text-white/60 mb-3">Newsletter</p>
             <h2
-              className="text-[clamp(2rem,5vw,3.5rem)] font-normal leading-none text-white uppercase mb-8 text-balance"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              className="rl-display-section font-normal text-white uppercase mb-8 text-balance"
+              style={{ fontFamily: "var(--font-display)" }}
             >
               SUSCRÍBETE AL{" "}
               <span
@@ -122,7 +126,7 @@ export function NewsletterSection() {
                   display: "inline-block",
                 }}
               >
-                RUNLUV
+                RUNLUV®
               </span>{" "}
               NEWSLETTER
             </h2>
@@ -136,7 +140,7 @@ export function NewsletterSection() {
                   >
                     <Check className="h-3 w-3 text-rl-surface-canvas" aria-hidden="true" />
                   </span>
-                  <span className="text-sm text-white/65">{p}</span>
+                  <span className="text-sm text-white/70">{p}</span>
                 </li>
               ))}
             </ul>
@@ -159,67 +163,68 @@ export function NewsletterSection() {
                 </span>
                 <p
                   className="text-3xl font-normal text-white uppercase"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
-                  ¡Listo! Bienvenido a la familia RunLuv
+                  ¡Listo! Bienvenido a la familia runluv®
                 </p>
-                <p className="text-sm text-white/50 text-pretty">
+                <p className="text-sm text-white/70 text-pretty">
                   Recibirás noticias de eventos en{" "}
-                  <span className="font-semibold text-white/70">{city}</span> y todo México.
+                  <span className="font-semibold text-white">{city}</span> y todo México.
                 </p>
               </output>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3">
+              <form
+                onSubmit={(e) => void handleSubmit(e)}
+                noValidate
+                className="flex flex-col gap-3"
+              >
                 {/* Email */}
                 <div className="flex flex-col gap-1">
-                  <label
-                    htmlFor="nl-email"
-                    className="text-[10px] font-bold uppercase tracking-widest text-white/50"
-                  >
+                  <label htmlFor="nl-email" className="rl-label text-white/60">
                     Correo electrónico *
                   </label>
                   <input
                     id="nl-email"
                     type="email"
                     inputMode="email"
+                    autoComplete="email"
                     value={email}
-                    aria-invalid={emailError}
+                    aria-required="true"
+                    aria-invalid={emailError ? true : undefined}
                     aria-describedby={emailError ? "nl-email-error" : undefined}
                     onChange={(e) => dispatch({ type: "setEmail", value: e.target.value })}
                     placeholder="tu@correo.com"
-                    className="h-12 px-4 text-sm text-rl-text-primary placeholder:text-rl-text-muted outline-none w-full border border-rl-border-subtle"
-                    style={{
-                      background: "var(--color-rl-surface-raised)",
-                      border: emailError ? "2px solid #ff4444" : undefined,
-                    }}
+                    className={`h-12 px-4 text-sm text-rl-text-primary placeholder:text-rl-text-muted outline-none w-full border ${
+                      emailError ? "border-2 border-rl-danger" : "border-rl-border-subtle"
+                    }`}
+                    style={{ background: "var(--color-rl-surface-raised)" }}
                   />
                   {emailError && (
-                    <p id="nl-email-error" role="alert" className="text-xs text-red-400">
-                      Ingresa un correo electrónico válido.
+                    <p id="nl-email-error" role="alert" className="text-xs text-rl-danger">
+                      {emailError}
                     </p>
                   )}
                 </div>
 
                 {/* City */}
                 <div className="flex flex-col gap-1">
-                  <label
-                    htmlFor="nl-city"
-                    className="text-[10px] font-bold uppercase tracking-widest text-white/50"
-                  >
+                  <label htmlFor="nl-city" className="rl-label text-white/60">
                     Tu ciudad *
                   </label>
                   <div className="relative">
                     <select
                       id="nl-city"
                       value={city}
-                      aria-invalid={cityError}
+                      aria-required="true"
+                      aria-invalid={cityError ? true : undefined}
                       aria-describedby={cityError ? "nl-city-error" : undefined}
                       onChange={(e) => dispatch({ type: "setCity", value: e.target.value })}
-                      className="h-12 w-full appearance-none px-4 pr-10 text-sm outline-none border border-rl-border-subtle"
+                      className={`h-12 w-full appearance-none px-4 pr-10 text-sm outline-none border ${
+                        cityError ? "border-2 border-rl-danger" : "border-rl-border-subtle"
+                      }`}
                       style={{
                         background: "var(--color-rl-surface-raised)",
                         color: city ? "var(--color-rl-text-primary)" : "var(--color-rl-text-muted)",
-                        border: cityError ? "2px solid #ff4444" : undefined,
                       }}
                     >
                       <option value="" disabled>
@@ -249,8 +254,8 @@ export function NewsletterSection() {
                     </svg>
                   </div>
                   {cityError && (
-                    <p id="nl-city-error" role="alert" className="text-xs text-red-400">
-                      Selecciona tu ciudad.
+                    <p id="nl-city-error" role="alert" className="text-xs text-rl-danger">
+                      {cityError}
                     </p>
                   )}
                 </div>
@@ -258,16 +263,24 @@ export function NewsletterSection() {
                 {/* Submit */}
                 <button
                   type="submit"
-                  className="mt-1 h-12 w-full px-8 text-sm font-bold uppercase tracking-widest text-rl-surface-canvas bg-rl-text-primary hover:bg-rl-text-primary/85 transition-[background-color] duration-150 active:scale-[0.96]"
+                  disabled={sending}
+                  aria-busy={sending || undefined}
+                  className="mt-1 h-12 w-full px-8 rl-label text-rl-surface-canvas bg-rl-text-primary hover:bg-rl-text-primary/85 transition-[background-color] duration-150 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-50"
                 >
-                  Suscribirme
+                  {sending ? "Enviando…" : "Suscribirme"}
                 </button>
 
-                <p className="text-xs text-white/50 text-pretty">
+                {submitError && (
+                  <p role="alert" className="text-xs font-medium text-rl-danger">
+                    {submitError}
+                  </p>
+                )}
+
+                <p className="text-xs text-white/60 text-pretty">
                   Al suscribirte aceptas nuestra{" "}
                   <Link
                     to="/privacidad"
-                    className="underline underline-offset-2 hover:text-white/60 transition-colors duration-150"
+                    className="underline underline-offset-2 hover:text-white transition-colors duration-150"
                   >
                     política de privacidad
                   </Link>

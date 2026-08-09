@@ -1,5 +1,6 @@
 import { type ChangeEvent, type FormEvent, type ReactNode, useState } from "react";
 import { ArrowRight, Building2, ChevronDown, Mail, Users } from "lucide-react";
+import { submitErrorMessage, submitGymApplication } from "@/lib/forms";
 
 type Fields = {
   gymName: string;
@@ -25,10 +26,10 @@ const EMPTY: Fields = {
 
 const REQUIRED: (keyof Fields)[] = ["gymName", "manager", "email", "city", "type"];
 const inputBase =
-  "min-h-12 w-full border bg-white/[0.04] px-4 text-sm text-white placeholder:text-rl-text-muted outline-none transition-[border-color,background-color,box-shadow] duration-160 hover:border-rl-border-strong focus:border-rl-accent focus:bg-white/[0.07] focus:ring-2 focus:ring-rl-accent/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent";
+  "min-h-12 w-full border bg-white/[0.04] px-4 text-sm text-white placeholder:text-rl-text-muted outline-none transition-[border-color,background-color,box-shadow] duration-160 hover:border-rl-border-strong focus:border-rl-accent-ink focus:bg-white/[0.07] focus:ring-2 focus:ring-rl-accent-ink/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink";
 const okBorder = "border-rl-border-strong";
-const errBorder = "border-red-400";
-const labelCls = "text-xs font-bold uppercase tracking-[0.16em] text-rl-text-secondary";
+const errBorder = "border-rl-danger";
+const labelCls = "rl-label text-rl-text-secondary";
 
 function validate(fields: Fields): Partial<Record<keyof Fields, string>> {
   const errors: Partial<Record<keyof Fields, string>> = {};
@@ -44,13 +45,16 @@ function validate(fields: Fields): Partial<Record<keyof Fields, string>> {
 export function ApplicationFormSection() {
   const [fields, setFields] = useState<Fields>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
+  const [sending, setSending] = useState(false);
 
   const set = (key: keyof Fields) => (value: string) => {
     setFields((current) => ({ ...current, [key]: value }));
     setErrors((current) => (current[key] ? { ...current, [key]: undefined } : current));
   };
 
-  function handleSubmit(event: FormEvent) {
+  // Antes esto abría un `mailto:` con el cuerpo prellenado; si el visitante no
+  // tenía cliente de correo, la solicitud no llegaba a ningún lado.
+  async function handleSubmit(event: FormEvent) {
     event.preventDefault();
     const found = validate(fields);
     if (Object.keys(found).length > 0) {
@@ -60,26 +64,28 @@ export function ApplicationFormSection() {
       return;
     }
 
-    const subject = `Solicitud de afiliación — ${fields.gymName}`;
-    const body = [
-      `Gimnasio: ${fields.gymName}`,
-      `Responsable: ${fields.manager}`,
-      `Correo: ${fields.email}`,
-      `Teléfono: ${fields.phone || "No indicado"}`,
-      `Ciudad: ${fields.city}`,
-      `Nivel de interés: ${fields.type}`,
-      `Miembros: ${fields.members || "No indicado"}`,
-      "",
-      "Mensaje:",
-      fields.message || "Sin mensaje adicional",
-    ].join("\n");
-
-    window.location.href = `mailto:contacto@runluv.mx?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    void import("sonner").then(({ toast }) =>
-      toast.info("Solicitud preparada", {
-        description: "Revisa el mensaje en tu aplicación de correo y presiona enviar.",
-      }),
-    );
+    setSending(true);
+    const { toast } = await import("sonner");
+    try {
+      await submitGymApplication({
+        gymName: fields.gymName,
+        manager: fields.manager,
+        email: fields.email,
+        phone: fields.phone,
+        city: fields.city,
+        interest: fields.type,
+        members: fields.members,
+        message: fields.message,
+      });
+      toast.success("¡Solicitud enviada!", {
+        description: "Revisaremos tu gimnasio y te contactaremos pronto.",
+      });
+      setFields(EMPTY);
+    } catch (error) {
+      toast.error("No se pudo enviar", { description: submitErrorMessage(error) });
+    } finally {
+      setSending(false);
+    }
   }
 
   const fieldProps = (key: keyof Fields) => ({
@@ -99,12 +105,8 @@ export function ApplicationFormSection() {
     >
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
         <div>
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-rl-accent">
-            Tu sede, el siguiente punto
-          </p>
-          <h2 className="max-w-xl text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.9] tracking-[0.01em] text-white">
-            Hablemos de tu afiliación
-          </h2>
+          <p className="mb-4 rl-label text-rl-accent-ink">Tu sede, el siguiente punto</p>
+          <h2 className="max-w-xl rl-display-page text-white">Hablemos de tu afiliación</h2>
           <p className="mt-6 max-w-lg text-sm leading-relaxed text-rl-text-secondary">
             Comparte la información básica. La solicitud inicia una conversación; no implica un
             compromiso ni una afiliación automática.
@@ -120,7 +122,7 @@ export function ApplicationFormSection() {
                 key={item.text}
                 className="flex min-h-16 items-center gap-4 border-b border-rl-border-subtle last:border-b-0"
               >
-                <item.icon className="h-5 w-5 shrink-0 text-rl-accent" aria-hidden="true" />
+                <item.icon className="h-5 w-5 shrink-0 text-rl-accent-ink" aria-hidden="true" />
                 <span className="text-sm text-rl-text-secondary">{item.text}</span>
               </div>
             ))}
@@ -129,26 +131,21 @@ export function ApplicationFormSection() {
           <p className="mt-8 text-xs leading-relaxed text-rl-text-muted">
             ¿Prefieres escribirnos?{" "}
             <a
-              href="mailto:contacto@runluv.mx"
-              className="inline-flex min-h-11 items-center text-white underline decoration-white/40 underline-offset-4 transition-[color,decoration-color] duration-160 hover:text-rl-accent hover:decoration-rl-accent"
+              href="mailto:contacto@runluv.run"
+              className="inline-flex min-h-11 items-center text-white underline decoration-white/40 underline-offset-4 transition-[color,decoration-color] duration-160 hover:text-rl-accent-ink hover:decoration-rl-accent-ink"
             >
-              contacto@runluv.mx
+              contacto@runluv.run
             </a>
           </p>
         </div>
 
         <div className="border border-rl-border-strong bg-white/[0.03] p-5 sm:p-8 lg:p-10">
-          <form className="space-y-6" onSubmit={handleSubmit} noValidate>
-            <div className="flex items-center justify-between gap-4 border-b border-rl-border-subtle pb-5">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-rl-accent">
-                  Solicitud inicial
-                </p>
-                <p className="mt-1 text-sm text-rl-text-secondary">
-                  Los campos con * son obligatorios.
-                </p>
-              </div>
-              <span className="font-mono text-xs text-rl-text-muted">01 / 01</span>
+          <form className="space-y-6" onSubmit={(e) => void handleSubmit(e)} noValidate>
+            <div className="border-b border-rl-border-subtle pb-5">
+              <p className="rl-label text-rl-accent-ink">Solicitud inicial</p>
+              <p className="mt-1 text-sm text-rl-text-secondary">
+                Los campos con * son obligatorios.
+              </p>
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2">
@@ -243,24 +240,24 @@ export function ApplicationFormSection() {
               <textarea
                 {...fieldProps("message")}
                 rows={4}
-                className={`w-full resize-y border bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-rl-text-muted outline-none transition-[border-color,background-color,box-shadow] duration-160 hover:border-rl-border-strong focus:border-rl-accent focus:bg-white/[0.07] focus:ring-2 focus:ring-rl-accent/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent ${okBorder}`}
+                className={`w-full resize-y border bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-rl-text-muted outline-none transition-[border-color,background-color,box-shadow] duration-160 hover:border-rl-border-strong focus:border-rl-accent-ink focus:bg-white/[0.07] focus:ring-2 focus:ring-rl-accent-ink/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink ${okBorder}`}
                 placeholder="Comunidad, objetivos o ideas para colaborar…"
               />
             </Field>
 
             <button
               type="submit"
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 bg-rl-accent px-7 text-sm font-bold uppercase tracking-widest text-black transition-[filter,transform] duration-160 hover:brightness-95 active:scale-[0.96] sm:w-auto"
+              disabled={sending}
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 bg-rl-accent px-7 rl-label text-black transition-[filter,transform] duration-160 hover:brightness-95 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-50 sm:w-auto"
             >
-              Preparar solicitud
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              {sending ? "Enviando…" : "Enviar solicitud"}
+              {!sending && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
             </button>
             <p className="text-xs leading-relaxed text-rl-text-muted">
-              Al continuar, abriremos tu aplicación de correo con la solicitud preparada. Revisa el
-              mensaje y envíalo para compartir tus datos. Consulta nuestro{" "}
+              Al enviar, guardamos tus datos para ponernos en contacto contigo. Consulta nuestro{" "}
               <a
                 href="/privacidad"
-                className="inline-flex min-h-11 items-center text-white underline decoration-white/40 underline-offset-4 transition-[color,decoration-color] duration-160 hover:text-rl-accent hover:decoration-rl-accent"
+                className="inline-flex min-h-11 items-center text-white underline decoration-white/40 underline-offset-4 transition-[color,decoration-color] duration-160 hover:text-rl-accent-ink hover:decoration-rl-accent-ink"
               >
                 aviso de privacidad
               </a>
@@ -287,11 +284,11 @@ function Field({
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={`gym-${name}`} className={labelCls}>
-        {label} {REQUIRED.includes(name) && <span className="text-rl-accent">*</span>}
+        {label} {REQUIRED.includes(name) && <span className="text-rl-accent-ink">*</span>}
       </label>
       {children}
       {error && (
-        <p id={`${name}-error`} role="alert" className="text-xs font-medium text-red-300">
+        <p id={`${name}-error`} role="alert" className="text-xs font-medium text-rl-danger">
           {error}
         </p>
       )}

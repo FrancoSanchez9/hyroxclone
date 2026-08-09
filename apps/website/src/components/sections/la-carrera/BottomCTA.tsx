@@ -1,12 +1,12 @@
 import { m } from "framer-motion";
-import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 export function BottomCTA() {
   return (
     <section
-      className="relative w-full overflow-hidden py-24"
+      className="rl-deferred-section relative w-full overflow-hidden py-24"
       style={{
         background:
           "linear-gradient(180deg, var(--color-rl-surface-subtle) 0%, var(--color-rl-surface-overlay) 100%)",
@@ -15,7 +15,10 @@ export function BottomCTA() {
       <div
         aria-hidden="true"
         className="animate-blob pointer-events-none absolute left-1/2 top-0 h-[30rem] w-[30rem] -translate-x-1/2 rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(212,255,0,0.09), transparent 70%)" }}
+        style={{
+          background:
+            "radial-gradient(circle, rgb(var(--color-rl-accent-rgb) / 0.09), transparent 70%)",
+        }}
       />
       <m.div
         initial={{ opacity: 0, y: 24 }}
@@ -26,21 +29,21 @@ export function BottomCTA() {
       >
         <h2
           className="text-balance text-5xl uppercase leading-none tracking-wide text-white sm:text-6xl md:text-7xl"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
-          Encuentra tu <span style={{ color: ACCENT }}>carrera</span>
+          Encuentra tu <span style={{ color: ACCENT_INK }}>carrera</span>
         </h2>
-        <p className="max-w-prose text-base leading-relaxed text-white/55">
+        <p className="max-w-prose text-base leading-relaxed text-white/70">
           Cinco autódromos. Una temporada. Elige tu ciudad, elige tu desafío e inscríbete.
         </p>
-        <Link
+        <PageLink
           to="/eventos"
-          className="inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
-          style={{ background: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.25)" }}
+          className="glow-accent inline-flex items-center gap-2 px-8 py-4 rl-label text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
+          style={{ background: ACCENT }}
         >
           Ver todos los eventos
           <ArrowRight className="h-4 w-4" />
-        </Link>
+        </PageLink>
       </m.div>
     </section>
   );

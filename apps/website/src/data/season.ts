@@ -1,4 +1,6 @@
 export {
+  formatSeasonName,
+  formatYearRange,
   SEASON_END_YEAR,
   SEASON_EVENT_DATES,
   SEASON_NAME,

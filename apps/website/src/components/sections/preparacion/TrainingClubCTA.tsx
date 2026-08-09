@@ -1,7 +1,7 @@
 import { m } from "framer-motion";
-import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 export function TrainingClubCTA() {
   return (
@@ -15,7 +15,10 @@ export function TrainingClubCTA() {
       <div
         aria-hidden="true"
         className="animate-blob pointer-events-none absolute left-1/2 top-0 h-[30rem] w-[30rem] -translate-x-1/2 rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(212,255,0,0.09), transparent 70%)" }}
+        style={{
+          background:
+            "radial-gradient(circle, rgb(var(--color-rl-accent-rgb) / 0.09), transparent 70%)",
+        }}
       />
       <m.div
         initial={{ opacity: 0, y: 24 }}
@@ -24,27 +27,27 @@ export function TrainingClubCTA() {
         transition={{ duration: 0.55, ease: EASE }}
         className="relative z-10 mx-auto flex max-w-2xl flex-col items-center gap-6 px-6 text-center"
       >
-        <p className="text-xs font-bold uppercase tracking-[0.3em]" style={{ color: ACCENT }}>
+        <p className="rl-label" style={{ color: ACCENT_INK }}>
           Comunidad
         </p>
         <h2
           className="text-balance text-5xl uppercase leading-none tracking-wide text-white sm:text-6xl md:text-7xl"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
-          Entrena con tu <span style={{ color: ACCENT }}>club</span>
+          Entrena con tu <span style={{ color: ACCENT_INK }}>club</span>
         </h2>
-        <p className="max-w-prose text-base leading-relaxed text-white/55">
+        <p className="max-w-prose text-base leading-relaxed text-white/70">
           Encuentra un club de running o un coach cerca de ti y prepárate en comunidad para tu
           próximo desafío runluv®.
         </p>
-        <Link
+        <PageLink
           to="/gimnasios"
-          className="inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
-          style={{ background: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.25)" }}
+          className="glow-accent inline-flex min-h-12 items-center gap-2 px-8 py-4 rl-label text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+          style={{ background: ACCENT }}
         >
           Encuentra tu club
-          <ArrowRight className="h-4 w-4" />
-        </Link>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </PageLink>
       </m.div>
     </section>
   );

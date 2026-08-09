@@ -1,7 +1,7 @@
 import { m } from "framer-motion";
 import { Timer, Route, ShieldCheck } from "lucide-react";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT_INK, EASE } from "@/lib/theme";
 
 const rules = [
   {
@@ -24,7 +24,7 @@ const rules = [
 export function RulesSection() {
   return (
     <section
-      className="w-full py-20 md:py-28"
+      className="rl-deferred-section w-full py-20 md:py-28"
       style={{
         background: "var(--color-rl-surface-subtle)",
         backgroundImage:
@@ -34,10 +34,7 @@ export function RulesSection() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 max-w-2xl">
-          <p
-            className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT }}
-          >
+          <p className="mb-4 rl-label" style={{ color: ACCENT_INK }}>
             Reglamento
           </p>
           <AnimatedTitle
@@ -59,17 +56,17 @@ export function RulesSection() {
             >
               <div
                 className="flex h-11 w-11 items-center justify-center"
-                style={{ background: "rgba(212,255,0,0.12)" }}
+                style={{ background: "rgb(var(--color-rl-accent-rgb) / 0.12)" }}
               >
-                <rule.Icon className="h-5 w-5" style={{ color: ACCENT }} aria-hidden="true" />
+                <rule.Icon className="h-5 w-5" style={{ color: ACCENT_INK }} aria-hidden="true" />
               </div>
               <h3
                 className="text-xl uppercase leading-none tracking-wide text-white"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 {rule.title}
               </h3>
-              <p className="text-sm leading-relaxed text-white/55">{rule.body}</p>
+              <p className="text-sm leading-relaxed text-white/70">{rule.body}</p>
             </m.div>
           ))}
         </div>

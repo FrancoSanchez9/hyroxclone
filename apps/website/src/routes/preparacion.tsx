@@ -1,13 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { guardPage } from "@/lib/site-pages";
+import { getSectionVisibility, isVisible } from "@/lib/site-sections";
 import { m } from "framer-motion";
-import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
 import { PillarsSection } from "@/components/sections/preparacion/PillarsSection";
 import { TimelineSection } from "@/components/sections/preparacion/TimelineSection";
 import { StationTipsSection } from "@/components/sections/preparacion/StationTipsSection";
 import { TrainingClubCTA } from "@/components/sections/preparacion/TrainingClubCTA";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 function PrepHero() {
   return (
@@ -28,28 +30,32 @@ function PrepHero() {
       <div
         aria-hidden="true"
         className="animate-blob pointer-events-none absolute -left-40 top-0 h-[30rem] w-[30rem] rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(212,255,0,0.09), transparent 70%)" }}
+        style={{
+          background:
+            "radial-gradient(circle, rgb(var(--color-rl-accent-rgb) / 0.09), transparent 70%)",
+        }}
       />
       <div className="relative z-10 mx-auto max-w-7xl">
         <m.span
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4 }}
-          className="mb-4 inline-block text-xs font-bold uppercase tracking-[0.3em]"
-          style={{ color: ACCENT }}
+          className="mb-4 inline-block rl-label"
+          style={{ color: ACCENT_INK }}
         >
           Preparación runluv®
         </m.span>
         <AnimatedTitle
+          as="h1"
           text="LLEGA LISTO A LA LÍNEA DE SALIDA"
           accent={["SALIDA"]}
-          className="text-[clamp(2.4rem,7vw,5.5rem)] text-white"
+          className="rl-display-page text-white"
         />
         <m.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: EASE, delay: 0.4 }}
-          className="mt-6 max-w-2xl text-base leading-relaxed text-white/60 sm:text-lg"
+          className="mt-6 rl-lead text-white/70"
         >
           Correr un autódromo exige base, ritmo y cabeza. Prepara tu desafío con método y llega al
           día del evento en tu mejor forma.
@@ -60,14 +66,14 @@ function PrepHero() {
           transition={{ duration: 0.5, ease: EASE, delay: 0.5 }}
           className="mt-8"
         >
-          <Link
+          <PageLink
             to="/tu-nivel"
-            className="inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
-            style={{ background: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.25)" }}
+            className="glow-accent inline-flex min-h-12 items-center gap-2 px-8 py-4 rl-label text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+            style={{ background: ACCENT }}
           >
             Encuentra tu desafío
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </PageLink>
         </m.div>
       </div>
     </section>
@@ -75,18 +81,25 @@ function PrepHero() {
 }
 
 function PreparacionPage() {
+  const sections = Route.useLoaderData();
+  const show = (id: string) => isVisible(sections, id);
+
   return (
     <>
-      <PrepHero />
-      <PillarsSection />
-      <TimelineSection />
-      <StationTipsSection />
-      <TrainingClubCTA />
+      {show("preparacion.hero") && <PrepHero />}
+      {show("preparacion.pilares") && <PillarsSection />}
+      {show("preparacion.timeline") && <TimelineSection />}
+      {show("preparacion.estaciones") && <StationTipsSection />}
+      {show("preparacion.club") && <TrainingClubCTA />}
     </>
   );
 }
 
 export const Route = createFileRoute("/preparacion")({
+  // Guard de página: si el admin la apaga, la URL responde 404 de verdad en vez de
+  // seguir viva e indexada. Falla abierta: sin lectura de la base, se muestra.
+  beforeLoad: () => guardPage("preparacion"),
+  loader: () => getSectionVisibility(),
   head: () => ({
     meta: [
       { title: "Preparación | runluv® — Guías y Entrenamientos para Competir" },

@@ -45,10 +45,8 @@ export function BenefitsSection() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-rl-accent">
-              Lo que suma a tu sede
-            </p>
-            <h2 className="max-w-xl text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.9] tracking-[0.01em] text-white">
+            <p className="mb-4 rl-label text-rl-accent-ink">Lo que suma a tu sede</p>
+            <h2 className="max-w-xl rl-display-page text-white">
               Una alianza que se nota en tu comunidad
             </h2>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-rl-text-secondary">
@@ -66,7 +64,7 @@ export function BenefitsSection() {
                   className="group min-h-56 border-b border-r border-rl-border-subtle bg-rl-surface-raised p-6 transition-[background-color] duration-160 hover:bg-rl-surface-overlay sm:p-7"
                 >
                   <div className="flex items-start justify-between gap-4">
-                    <span className="flex h-11 w-11 items-center justify-center border border-rl-accent/40 bg-rl-accent/8 text-rl-accent">
+                    <span className="flex h-11 w-11 items-center justify-center border border-rl-accent-ink/40 bg-rl-accent-ink/8 text-rl-accent-ink">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <span className="font-mono text-xs text-rl-text-muted">

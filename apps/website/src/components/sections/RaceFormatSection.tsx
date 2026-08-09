@@ -1,8 +1,7 @@
-import { Link } from "@tanstack/react-router";
 import { Badge } from "@/components/ui/Badge";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
-import { AuroraBackground } from "@/components/ui/AuroraBackground";
-import { ACCENT } from "@/lib/theme";
+import { ACCENT, ACCENT_INK } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 const modalities = [
   {
@@ -64,7 +63,7 @@ const modalities = [
 
 function ModalityCard({ modality }: { modality: (typeof modalities)[number] }) {
   return (
-    <div className="group h-full transition-[transform,box-shadow] duration-220 ease-out-strong hover:-translate-y-1.5 hover:shadow-[0_28px_70px_rgba(212,255,0,0.12)]">
+    <div className="group h-full transition-[transform,box-shadow] duration-220 ease-out-strong hover:-translate-y-1.5 hover:shadow-[0_28px_70px_rgb(var(--color-rl-accent-rgb)/0.12)]">
       <div
         className="spotlight-card stay-dark relative flex h-full min-h-[560px] flex-col justify-end overflow-hidden rounded-lg border border-white/10"
         onMouseMove={(e) => {
@@ -90,10 +89,10 @@ function ModalityCard({ modality }: { modality: (typeof modalities)[number] }) {
         <span
           className="pointer-events-none absolute right-4 top-2 select-none leading-none tabular-nums"
           style={{
-            fontFamily: "'Bebas Neue', sans-serif",
+            fontFamily: "var(--font-display)",
             fontSize: "7rem",
             color: "transparent",
-            WebkitTextStroke: "1.5px rgba(212,255,0,0.45)",
+            WebkitTextStroke: "1.5px rgb(var(--color-rl-accent-rgb) / 0.45)",
           }}
           aria-hidden="true"
         >
@@ -104,7 +103,7 @@ function ModalityCard({ modality }: { modality: (typeof modalities)[number] }) {
         <div className="relative z-10 flex flex-col gap-3 border-t border-white/10 bg-black/25 p-6 backdrop-blur-md">
           <span
             className="text-4xl leading-none tracking-wide uppercase sm:text-6xl"
-            style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT }}
+            style={{ fontFamily: "var(--font-display)", color: ACCENT_INK }}
           >
             {modality.shortName}
           </span>
@@ -112,22 +111,18 @@ function ModalityCard({ modality }: { modality: (typeof modalities)[number] }) {
           <div>
             <h3
               className="text-2xl leading-tight tracking-wide text-white uppercase"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--font-display)" }}
             >
               {modality.name}
             </h3>
-            <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/55">
-              {modality.tagline}
-            </p>
+            <p className="mt-1 rl-label text-white/70">{modality.tagline}</p>
           </div>
 
-          <p className="text-sm leading-relaxed text-white/70">{modality.description}</p>
+          <p className="text-sm leading-relaxed text-white/75">{modality.description}</p>
 
           <div className="flex items-center gap-2 border-y border-white/15 py-2.5">
-            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/45">
-              Circuito
-            </span>
-            <span className="text-sm font-semibold tabular-nums text-rl-accent">
+            <span className="rl-label text-white/60">Circuito</span>
+            <span className="text-sm font-semibold tabular-nums text-rl-accent-ink">
               {modality.circuito}
             </span>
           </div>
@@ -137,20 +132,20 @@ function ModalityCard({ modality }: { modality: (typeof modalities)[number] }) {
               <Badge
                 key={cat}
                 variant="outline"
-                className="rounded-sm border-white/25 text-[10px] text-white/60 font-medium"
+                className="rounded-sm border-white/25 text-xs text-white/70 font-medium"
               >
                 {cat}
               </Badge>
             ))}
           </div>
 
-          <Link
+          <PageLink
             to="/eventos"
-            className="btn-sheen mt-2 inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
+            className="btn-sheen mt-2 inline-flex items-center justify-center gap-2 px-6 py-3.5 rl-label text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
             style={{ background: ACCENT }}
           >
             Inscríbete <span aria-hidden="true">→</span>
-          </Link>
+          </PageLink>
         </div>
       </div>
     </div>
@@ -166,12 +161,10 @@ export function RaceFormatSection() {
           "linear-gradient(180deg, var(--color-rl-surface-canvas) 0%, var(--color-rl-surface-subtle) 30%, var(--color-rl-surface-overlay) 100%)",
       }}
     >
-      {/* Aurora backdrop — replaces the old single-color blobs */}
-      <AuroraBackground intensity="subtle" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-14 text-center">
-          <Badge variant="outline" className="mb-5 border-white/25 text-white/55 tracking-[0.2em]">
+          <Badge variant="outline" className="mb-5 border-white/25 text-white/70 tracking-[0.2em]">
             DESAFÍOS
           </Badge>
           <AnimatedTitle
@@ -179,8 +172,11 @@ export function RaceFormatSection() {
             accent={["DESAFÍO"]}
             className="text-5xl text-white text-balance sm:text-6xl md:text-7xl lg:text-8xl"
           />
-          <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-white/50 sm:text-base text-balance">
-            Tres modalidades diseñadas para diferentes formas de correr y competir.
+          <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-white/65 sm:text-base text-balance">
+            {/* Sin cifra a mano: estas tres tarjetas agrupan las cuatro modalidades de
+                `data/season-facts.ts` (la tercera cubre 5K y 10K), así que escribir un
+                número aquí era garantizar una contradicción con el resto del sitio. */}
+            Modalidades diseñadas para diferentes formas de correr y competir.
           </p>
         </div>
 
@@ -195,7 +191,7 @@ export function RaceFormatSection() {
         <div className="mt-12 flex justify-center">
           <a
             href="/la-carrera"
-            className="group inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.15em] text-white/55 transition-colors duration-200 hover:text-white active:scale-[0.96]"
+            className="group inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.15em] text-white/70 transition-colors duration-200 hover:text-white active:scale-[0.96]"
           >
             Ver todos los desafíos
             <span

@@ -1,11 +1,12 @@
 import { m, type Variants } from "framer-motion";
-import { Link } from "@tanstack/react-router";
 import { ArrowRight, RotateCcw, Share2 } from "lucide-react";
 import { EASE } from "@/lib/animation";
-import { ACCENT } from "@/lib/theme";
+
 import { DIRECTION_LABELS, MODAL_DESCRIPTIONS, type Direction } from "@/lib/quiz-scoring";
 import type { QuizLead } from "./QuizLeadForm";
 import type { QuizResult } from "./QuizSection";
+import { ACCENT, ACCENT_INK } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 export function QuizResultScreen({
   lead,
@@ -35,15 +36,15 @@ export function QuizResultScreen({
     >
       {/* ── Cabecera personalizada — el nombre del corredor primero ── */}
       <m.div variants={sectionVariants}>
-        <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-white/50">
+        <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-white/60">
           Resultado oficial
         </p>
-        <p
+        <h2
           className="text-balance text-4xl leading-none tracking-wider text-white uppercase sm:text-5xl"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
-          {lead?.name}, <span style={{ color: ACCENT }}>cruzaste la meta</span>
-        </p>
+          {lead?.name}, <span style={{ color: ACCENT_INK }}>cruzaste la meta</span>
+        </h2>
       </m.div>
 
       {/* ── En móvil el arquetipo va primero; en desktop se conserva el
@@ -52,48 +53,48 @@ export function QuizResultScreen({
         <m.div
           variants={sectionVariants}
           className="border border-white/10 border-l-2 bg-white/[0.03] p-6 lg:order-3"
-          style={{ borderLeftColor: ACCENT }}
+          style={{ borderLeftColor: ACCENT_INK }}
         >
-          <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-white/50">
+          <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-white/60">
             Tu arquetipo
           </p>
-          <p
+          <h3
             className="mb-3 text-4xl leading-none tracking-wider text-white uppercase sm:text-5xl"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            style={{ fontFamily: "var(--font-display)" }}
           >
             {result.archetype.name}
-          </p>
+          </h3>
           <p className="mb-3 text-pretty text-sm font-semibold leading-relaxed text-white">
             {result.archetype.headline}
           </p>
           <p className="mb-4 text-pretty text-sm leading-relaxed text-white/60">
             {result.archetype.message}
           </p>
-          <p className="border-l-2 border-white/20 pl-4 text-sm italic text-white/50">
+          <p className="border-l-2 border-white/20 pl-4 text-sm italic text-white/60">
             "{result.archetype.phrase}"
           </p>
         </m.div>
 
         <m.div variants={sectionVariants} className="lg:order-1 lg:self-end">
-          <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-white/50">
+          <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-white/60">
             Corres para
           </p>
-          <p
+          <h3
             className="text-balance text-6xl leading-none tracking-wider uppercase sm:text-7xl"
-            style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT }}
+            style={{ fontFamily: "var(--font-display)", color: ACCENT_INK }}
           >
             {DIRECTION_LABELS[result.topDirection]}
-          </p>
+          </h3>
           <div className="mt-6 border-t border-white/10 pt-4">
-            <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-white/50">
+            <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-white/60">
               Tu fortaleza
             </p>
-            <p
+            <h4
               className="text-2xl leading-none tracking-wider text-white uppercase sm:text-3xl"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--font-display)" }}
             >
               {result.nivelInfo.label}
-            </p>
+            </h4>
             <p className="mt-1 text-pretty text-sm leading-relaxed text-white/60">
               {result.nivelInfo.desc}
             </p>
@@ -101,9 +102,9 @@ export function QuizResultScreen({
         </m.div>
 
         <m.div variants={sectionVariants} className="lg:order-2 lg:self-end">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-white/50">
+          <h3 className="mb-4 text-xs font-semibold uppercase tracking-widest text-white/60">
             Tu ADN runluv®
-          </p>
+          </h3>
           <div className="space-y-3">
             {result.sortedBrujula.map(([dir, pct], i) => (
               <m.div
@@ -120,7 +121,7 @@ export function QuizResultScreen({
                   <span className="text-xs font-semibold uppercase tracking-widest text-white/70">
                     {DIRECTION_LABELS[dir as Direction]}
                   </span>
-                  <span className="tabular-nums text-xs text-white/50">{Math.round(pct)}%</span>
+                  <span className="tabular-nums text-xs text-white/60">{Math.round(pct)}%</span>
                 </div>
                 <div className="h-[3px] w-full bg-white/10">
                   <m.div
@@ -128,7 +129,7 @@ export function QuizResultScreen({
                     style={{
                       background:
                         i === 0
-                          ? ACCENT
+                          ? ACCENT_INK
                           : "color-mix(in srgb, var(--color-white) 80%, transparent)",
                       transformOrigin: "left",
                     }}
@@ -155,20 +156,20 @@ export function QuizResultScreen({
           >
             <span
               className="pointer-events-none absolute -right-2 -top-4 select-none tabular-nums leading-none text-black/10"
-              style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "9rem" }}
+              style={{ fontFamily: "var(--font-display)", fontSize: "9rem" }}
               aria-hidden="true"
             >
               {result.primary.affinity}%
             </span>
-            <p className="mb-1 text-xs font-bold uppercase tracking-widest text-black/60">
+            <p className="mb-1 rl-label text-black/60">
               Tu desafío — {result.primary.affinity}% de afinidad
             </p>
-            <p
+            <h3
               className="mb-3 text-5xl leading-none tracking-wider text-black uppercase sm:text-6xl"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--font-display)" }}
             >
               {result.primary.name}
-            </p>
+            </h3>
             <p className="max-w-md text-pretty text-sm font-medium leading-relaxed text-black/75">
               {MODAL_DESCRIPTIONS[result.primary.key]}
             </p>
@@ -183,7 +184,7 @@ export function QuizResultScreen({
                   className="flex items-center justify-between gap-2 border border-white/10 px-3 py-2.5 transition-colors duration-150 hover:border-white/30"
                 >
                   <span className="text-xs font-medium text-white">{alt.name}</span>
-                  <span className="tabular-nums text-xs font-bold" style={{ color: ACCENT }}>
+                  <span className="tabular-nums text-xs font-bold" style={{ color: ACCENT_INK }}>
                     {alt.affinity}%
                   </span>
                 </div>
@@ -197,7 +198,7 @@ export function QuizResultScreen({
       <m.div variants={sectionVariants} className="border-t border-white/10 pt-8">
         <p
           className="mb-6 text-balance text-center text-2xl leading-snug tracking-wider text-white uppercase sm:text-3xl"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
           {result.archetype.closes}
         </p>
@@ -205,33 +206,33 @@ export function QuizResultScreen({
           <button
             type="button"
             onClick={onShare}
-            className="flex items-center justify-center gap-2 px-7 py-4 text-sm font-bold uppercase tracking-wider text-black transition-[transform,filter] duration-150 active:scale-[0.96] hover:brightness-95"
-            style={{ background: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.25)" }}
+            className="glow-accent flex min-h-12 items-center justify-center gap-2 px-7 py-4 rl-label text-black transition-[transform,filter] duration-150 active:scale-[0.96] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+            style={{ background: ACCENT }}
           >
-            <Share2 className="h-4 w-4" />
+            <Share2 className="h-4 w-4" aria-hidden="true" />
             Compartir mi resultado
           </button>
-          <Link
+          <PageLink
             to="/eventos"
-            className="flex items-center justify-center gap-2 bg-rl-text-primary px-7 py-4 text-sm font-bold uppercase tracking-wider text-rl-surface-canvas transition-[transform,background-color] duration-150 active:scale-[0.96] hover:bg-rl-text-primary/90"
+            className="flex min-h-12 items-center justify-center gap-2 bg-rl-text-primary px-7 py-4 rl-label text-rl-surface-canvas transition-[transform,background-color] duration-150 active:scale-[0.96] hover:bg-rl-text-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
           >
             Inscribirme
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </PageLink>
+          <PageLink
             to="/la-carrera"
-            className="flex items-center justify-center gap-2 border border-white/40 px-7 py-4 text-sm font-semibold uppercase tracking-wider text-white transition-[border-color,background-color] duration-150 active:scale-[0.96] hover:border-white hover:bg-white/5"
+            className="flex min-h-12 items-center justify-center gap-2 border border-white/40 px-7 py-4 text-sm font-semibold uppercase tracking-wider text-white transition-[border-color,background-color] duration-150 active:scale-[0.96] hover:border-white hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
           >
             Otros desafíos
-          </Link>
+          </PageLink>
         </div>
         <div className="mt-4 flex justify-center">
           <button
             type="button"
             onClick={onReset}
-            className="flex items-center gap-2 px-4 py-2 text-sm text-white/50 transition-colors duration-150 active:scale-[0.96] hover:text-white/70"
+            className="flex min-h-11 items-center gap-2 px-4 py-2 text-sm text-white/60 transition-colors duration-150 active:scale-[0.96] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Volver a la salida
           </button>
         </div>

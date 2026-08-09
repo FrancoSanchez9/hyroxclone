@@ -12,6 +12,16 @@ const key = import.meta.env.VITE_SUPABASE_KEY as string | undefined;
 const isBrowser = typeof window !== "undefined";
 let clientPromise: Promise<SupabaseClient | null> | undefined;
 
+/**
+ * Config cruda para las pocas llamadas que NO pasan por el SDK, como consultar
+ * `/auth/v1/settings` para saber qué métodos de acceso están configurados en el
+ * proyecto. Se expone aquí para no repetir la lectura de env vars en cada módulo.
+ */
+export function getSupabaseConfig(): { url: string; key: string } | null {
+  if (!url || !key) return null;
+  return { url, key };
+}
+
 export function getSupabase(): Promise<SupabaseClient | null> {
   if (!url || !key) return Promise.resolve(null);
 

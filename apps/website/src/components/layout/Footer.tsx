@@ -1,4 +1,5 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLoaderData } from "@tanstack/react-router";
+import { isPageVisible } from "@/lib/site-pages";
 import logoSrc from "@/assets/logo-mark.webp";
 
 function InstagramIcon() {
@@ -17,42 +18,47 @@ function LinkedInIcon() {
   );
 }
 
+// `pageId` ata cada enlace a su fila de `site_pages`: un enlace de footer que
+// apunta a una página apagada devolvería 404, que es justo lo que apagarla evitaba.
 const footerColumns = [
   {
     heading: "Competir",
     links: [
-      { label: "Eventos", href: "/eventos" },
-      { label: "La Carrera", href: "/la-carrera" },
-      { label: "Campeonatos", href: "/campeonatos" },
-      { label: "Tu Nivel", href: "/tu-nivel" },
+      { label: "Eventos", href: "/eventos", pageId: "eventos" },
+      { label: "La Carrera", href: "/la-carrera", pageId: "la-carrera" },
+      { label: "Campeonatos", href: "/campeonatos", pageId: "campeonatos" },
+      { label: "Tu Nivel", href: "/tu-nivel", pageId: "tu-nivel" },
     ],
   },
   {
     heading: "Prepararse",
     links: [
-      { label: "Preparación", href: "/preparacion" },
-      { label: "Gimnasios Afiliados", href: "/gimnasios" },
-      { label: "Afiliaciones", href: "/afiliaciones" },
+      { label: "Preparación", href: "/preparacion", pageId: "preparacion" },
+      { label: "Gimnasios Afiliados", href: "/gimnasios", pageId: "gimnasios" },
+      { label: "Afiliaciones", href: "/afiliaciones", pageId: "afiliaciones" },
     ],
   },
   {
     heading: "Comunidad",
     links: [
-      { label: "Voluntario", href: "/voluntario" },
-      { label: "FAQ", href: "/faq" },
-      { label: "Contacto", href: "/contacto" },
+      { label: "Voluntario", href: "/voluntario", pageId: "voluntario" },
+      { label: "FAQ", href: "/faq", pageId: "faq" },
+      { label: "Contacto", href: "/contacto", pageId: "contacto" },
     ],
   },
 ];
 
 export function Footer() {
+  const { pages } = useLoaderData({ from: "__root__" });
+
+  // Una columna que se queda sin enlaces se va entera: un encabezado suelto se lee
+  // como si el sitio estuviera roto.
+  const visibleColumns = footerColumns
+    .map((col) => ({ ...col, links: col.links.filter((l) => isPageVisible(pages, l.pageId)) }))
+    .filter((col) => col.links.length > 0);
+
   return (
-    <footer
-      style={{
-        background: "var(--color-rl-surface-canvas)",
-        borderTop: "1px solid color-mix(in srgb, var(--color-white) 8%, transparent)",
-      }}
-    >
+    <footer className="border-t border-rl-border-subtle bg-rl-surface-canvas">
       <div className="max-w-7xl mx-auto px-6 pt-16 pb-8">
         {/* Top: logo + columns */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-14">
@@ -73,11 +79,7 @@ export function Footer() {
                 href="https://www.instagram.com/runluv.mx"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center w-11 h-11 text-white/60 hover:text-white transition-[color,transform] duration-150 active:scale-[0.96]"
-                style={{
-                  background: "var(--color-rl-surface-raised)",
-                  border: "1px solid color-mix(in srgb, var(--color-white) 10%, transparent)",
-                }}
+                className="flex items-center justify-center w-11 h-11 border border-rl-border-subtle bg-rl-surface-raised text-white/70 hover:text-white transition-[color,transform] duration-150 active:scale-[0.96]"
                 aria-label="RunLuv en Instagram"
               >
                 <InstagramIcon />
@@ -86,11 +88,7 @@ export function Footer() {
                 href="https://www.linkedin.com/company/runluv"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center w-11 h-11 text-white/60 hover:text-white transition-[color,transform] duration-150 active:scale-[0.96]"
-                style={{
-                  background: "var(--color-rl-surface-raised)",
-                  border: "1px solid color-mix(in srgb, var(--color-white) 10%, transparent)",
-                }}
+                className="flex items-center justify-center w-11 h-11 border border-rl-border-subtle bg-rl-surface-raised text-white/70 hover:text-white transition-[color,transform] duration-150 active:scale-[0.96]"
                 aria-label="RunLuv en LinkedIn"
               >
                 <LinkedInIcon />
@@ -99,17 +97,15 @@ export function Footer() {
           </div>
 
           {/* Columns */}
-          {footerColumns.map((col) => (
+          {visibleColumns.map((col) => (
             <div key={col.heading}>
-              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-white/50 mb-4">
-                {col.heading}
-              </h3>
+              <h3 className="rl-label text-white/70 mb-4">{col.heading}</h3>
               <ul className="space-y-2.5">
                 {col.links.map((link) => (
                   <li key={link.label}>
                     <Link
                       to={link.href}
-                      className="text-sm text-white/60 hover:text-white transition-colors duration-150"
+                      className="text-sm text-white/70 hover:text-white transition-colors duration-150"
                     >
                       {link.label}
                     </Link>
@@ -121,27 +117,24 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div
-          className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6"
-          style={{ borderTop: "1px solid color-mix(in srgb, var(--color-white) 8%, transparent)" }}
-        >
-          <p className="text-xs text-white/55">© RunLuv® 2026 · Todos los derechos reservados</p>
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-rl-border-subtle pt-6">
+          <p className="text-xs text-white/70">© RunLuv® 2026 · Todos los derechos reservados</p>
           <div className="flex gap-6">
             <Link
               to="/privacidad"
-              className="text-xs text-white/55 hover:text-white transition-colors duration-150"
+              className="text-xs text-white/70 hover:text-white transition-colors duration-150"
             >
               Privacidad
             </Link>
             <Link
               to="/terminos"
-              className="text-xs text-white/55 hover:text-white transition-colors duration-150"
+              className="text-xs text-white/70 hover:text-white transition-colors duration-150"
             >
               Términos
             </Link>
             <Link
               to="/contacto"
-              className="text-xs text-white/55 hover:text-white transition-colors duration-150"
+              className="text-xs text-white/70 hover:text-white transition-colors duration-150"
             >
               Contacto
             </Link>

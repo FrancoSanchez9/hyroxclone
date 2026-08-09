@@ -28,4 +28,4 @@ Allow: /
 User-agent: Googlebot
 Allow: /
 
-Sitemap: https://runluv.mx/sitemap.xml
+Sitemap: https://www.runluv.run/sitemap.xml

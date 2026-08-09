@@ -2,7 +2,13 @@ import { useRef, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { useInViewOnce } from "@/lib/useInViewOnce";
 
-/** Fades + lifts its children into view once without loading a motion runtime. */
+/**
+ * Aparece y se eleva al entrar en pantalla, sin cargar un runtime de animación.
+ *
+ * `useInViewOnce` arranca en `true`, así que el HTML servido lleva ya el estado
+ * final (`opacity-100`): sin JS el contenido se lee igual. El estado inicial sólo
+ * se aplica, antes del primer pintado, a lo que está fuera del viewport.
+ */
 export function Reveal({
   children,
   className,

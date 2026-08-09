@@ -1,9 +1,9 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowRight, ChevronDown } from "lucide-react";
-import { getNextEvent } from "@/data/events";
+import { type RunluvEvent } from "@/data/events";
 import { CountdownStrip } from "@/components/sections/CountdownStrip";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
-import { ACCENT } from "@/lib/theme";
+import { ACCENT, ACCENT_INK } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 const TITLE_LINES: { text: string; accent?: boolean; outline?: boolean }[] = [
   { text: "DESCUBRE" },
@@ -11,13 +11,11 @@ const TITLE_LINES: { text: string; accent?: boolean; outline?: boolean }[] = [
   { text: "HECHO", outline: true },
 ];
 
-export function HeroSection() {
-  const event = getNextEvent();
-
+export function HeroSection({ event }: { event: RunluvEvent }) {
   return (
     <section
       className="stay-dark relative flex min-h-dvh w-full flex-col overflow-hidden"
-      style={{ background: "#000" }}
+      style={{ background: "var(--color-rl-surface-canvas)" }}
       aria-label="Hero"
     >
       {/* Native scroll-driven parallax keeps Motion out of the critical route. */}
@@ -38,13 +36,15 @@ export function HeroSection() {
 
       {/* Overlays */}
       <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/70 via-black/25 to-black/85" />
-      {/* Aurora — lime/emerald/cyan fields drifting over the darkened photo */}
-      <AuroraBackground intensity="strong" className="z-[2] opacity-70" />
+      {/* Aurora — la ÚNICA del home. Antes había cuatro montadas a la vez (hero,
+          desafíos, próximas carreras y pase) = 12 capas de blur(80px) animadas en
+          paralelo. Se queda la del hero, y se queda más presente. */}
+      <AuroraBackground intensity="strong" className="z-[2] opacity-85" />
       {/* Breathing lime energy */}
       <div
         className="hero-glow pointer-events-none absolute inset-0 z-[3]"
         style={{
-          background: `radial-gradient(ellipse 70% 50% at 50% 0%, rgba(212,255,0,0.10) 0%, rgba(0,230,138,0.04) 45%, transparent 70%)`,
+          background: `radial-gradient(ellipse 70% 50% at 50% 0%, rgb(var(--color-rl-accent-rgb) / 0.12) 0%, rgba(0,230,138,0.05) 45%, transparent 70%)`,
         }}
       />
       {/* One-shot diagonal light streak (behind the text, over the image) */}
@@ -53,7 +53,7 @@ export function HeroSection() {
         className="hero-sweep pointer-events-none absolute inset-y-0 left-0 z-[5] w-1/3"
         style={{
           background:
-            "linear-gradient(100deg, transparent 0%, rgba(212,255,0,0.10) 42%, rgba(255,255,255,0.22) 50%, rgba(212,255,0,0.10) 58%, transparent 100%)",
+            "linear-gradient(100deg, transparent 0%, rgb(var(--color-rl-accent-rgb) / 0.10) 42%, rgba(255,255,255,0.22) 50%, rgb(var(--color-rl-accent-rgb) / 0.10) 58%, transparent 100%)",
         }}
       />
       {/* Grain texture */}
@@ -69,85 +69,79 @@ export function HeroSection() {
       />
 
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-5 pb-44 pt-28 text-center sm:px-6 sm:pt-32">
-        {/* El titular ES el CTA hacia el test — sin apariencia de botón. */}
-        <Link
-          to="/tu-nivel"
-          aria-label="Descubre de qué estás hecho — haz el test y encuentra tu reto"
-          className="group flex flex-col items-center focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-8"
+        {/* El titular vuelve a ser un titular. Cuando ERA un enlace al test, el hero
+            tenía cinco focos compitiendo (h1→/tu-nivel, CTA lima→inscripción, cue,
+            countdown y navbar) y el destino de conversión era el que menos pesaba.
+            Ahora sólo hay dos acciones y están jerarquizadas. */}
+        <h1
+          aria-label="Descubre de qué estás hecho"
+          className="uppercase leading-[0.92] tracking-tight text-white"
+          style={{ fontFamily: "var(--font-display)" }}
         >
-          <h1
-            aria-label="Descubre de qué estás hecho"
-            className="uppercase leading-[0.92] tracking-tight text-white transition-[filter] duration-200 group-hover:brightness-110"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-          >
-            {TITLE_LINES.map((line, i) => (
+          {TITLE_LINES.map((line, i) => (
+            <span key={line.text} aria-hidden="true" className="block overflow-hidden pb-[0.04em]">
               <span
-                key={line.text}
-                aria-hidden="true"
-                className="block overflow-hidden pb-[0.04em]"
+                className="hero-line rl-display-hero"
+                style={{
+                  animationDelay: `${(0.15 + i * 0.05).toFixed(2)}s`,
+                  ...(line.accent
+                    ? { color: ACCENT_INK }
+                    : line.outline
+                      ? {
+                          color: "transparent",
+                          WebkitTextStroke: "2px rgba(255,255,255,0.85)",
+                        }
+                      : {}),
+                }}
               >
-                <span
-                  className="hero-line text-[clamp(3.6rem,12vw,9rem)]"
-                  style={{
-                    animationDelay: `${(0.15 + i * 0.05).toFixed(2)}s`,
-                    ...(line.accent
-                      ? { color: ACCENT }
-                      : line.outline
-                        ? {
-                            color: "transparent",
-                            WebkitTextStroke: "2px rgba(255,255,255,0.85)",
-                          }
-                        : {}),
-                  }}
-                >
-                  {line.text}
-                </span>
+                {line.text}
               </span>
-            ))}
-          </h1>
+            </span>
+          ))}
+        </h1>
 
-          {/* Accent bar wipes in under the headline; grows on hover as the only affordance */}
-          <span
-            aria-hidden="true"
-            className="hero-underline mt-6 block h-[4px] w-28 origin-left transition-transform duration-300 ease-out group-hover:scale-x-[1.571] sm:mt-7"
-            style={{ background: ACCENT, boxShadow: "0 0 24px rgba(212,255,0,0.55)" }}
-          />
+        {/* Barra de acento bajo el titular — remate gráfico, ya no una affordance. */}
+        <span
+          aria-hidden="true"
+          className="hero-underline glow-accent-sm mt-6 block h-[4px] w-28 sm:mt-7"
+          style={{ background: ACCENT_INK }}
+        />
 
-          {/* Affordance táctil: en móvil no hay hover, esta leyenda invita al tap */}
-          <span
-            aria-hidden="true"
-            className="hero-rise mt-4 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.3em] text-white/70 transition-colors duration-200 group-hover:text-white"
-            style={{ animationDelay: "0.4s" }}
+        <div
+          className="hero-rise mt-9 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4"
+          style={{ animationDelay: "0.4s" }}
+        >
+          {/* Acción primaria: inscribirse. Es el único relleno lima del hero. */}
+          <PageLink
+            to={event.registrationUrl}
+            className="btn-sheen glow-accent inline-flex items-center justify-center gap-2 px-8 py-4 rl-label text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+            style={{ background: ACCENT }}
+          >
+            Inscríbete a La Última Vuelta
+          </PageLink>
+
+          {/* Acción secundaria explícita: el test baja de titular a botón de contorno. */}
+          <PageLink
+            to="/tu-nivel"
+            className="group inline-flex items-center justify-center gap-2 border border-white/35 px-8 py-4 rl-label text-white transition-[border-color,background-color] duration-[160ms] hover:border-white hover:bg-white/10 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
           >
             Descubre tu reto
             <ArrowRight
-              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
-              style={{ color: ACCENT }}
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              style={{ color: ACCENT_INK }}
+              aria-hidden="true"
             />
-          </span>
-        </Link>
-
-        <div
-          className="hero-rise mt-8 flex w-full flex-col items-stretch justify-center gap-4 sm:mt-9 sm:w-auto sm:flex-row sm:items-center"
-          style={{ animationDelay: "0.45s" }}
-        >
-          <Link
-            to={event.registrationUrl}
-            className="btn-sheen inline-flex items-center justify-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
-            style={{ background: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.3)" }}
-          >
-            Inscríbete a La Última Vuelta
-          </Link>
+          </PageLink>
         </div>
-      </div>
 
-      {/* Scroll cue — just above the countdown strip. Hidden on mobile where the
-          strip stacks and would collide with it. */}
-      <div
-        aria-hidden="true"
-        className="animate-scroll-cue pointer-events-none absolute bottom-32 left-1/2 z-10 hidden -translate-x-1/2 text-white/55 md:block"
-      >
-        <ChevronDown className="h-6 w-6" strokeWidth={1.5} />
+        {/* Pista de scroll — en el flujo del contenido, así tiene presencia también en
+            móvil (donde más falta hace) sin chocar con la franja apilada de abajo. */}
+        <span
+          aria-hidden="true"
+          className="animate-scroll-cue pointer-events-none mt-10 inline-block text-white/70"
+        >
+          <ChevronDown className="h-6 w-6" strokeWidth={1.5} />
+        </span>
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 z-10">

@@ -75,7 +75,7 @@ export const faqData: FAQCategory[] = [
       {
         question: "¿Qué modalidades existen en runluv®?",
         answer:
-          "Las modalidades pueden variar según el autódromo, pero runluv® contempla desafíos para diferentes niveles y formas de correr. Entre ellas pueden estar: 5K, 10K, La Última Vuelta, Cada Paso Cuenta, Parejas (Doubles), Teams y LUV Pro. Cada modalidad tiene reglas, duración y objetivos propios. La información específica estará disponible en la página de cada evento.",
+          "En cada parada hay cuatro modalidades: La Última Vuelta, Cada Paso Cuenta, 5K y 10K. La Gran Final suma una quinta, LUV Pro, para corredores de nivel competitivo. Cada modalidad tiene reglas, duración y objetivos propios, y dentro de ella eliges tu categoría: Individual Open, Individual Pro, Parejas (Doubles) o Teams en las de resistencia, y por rango de edad en 5K y 10K. La información específica estará disponible en la página de cada evento.",
       },
       {
         question: "¿Qué modalidad debo elegir si estoy empezando?",

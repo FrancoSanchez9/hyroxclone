@@ -55,7 +55,7 @@ const sections: LegalSection[] = [
     content: (
       <p>
         Si tienes preguntas sobre el uso de cookies, escríbenos a{" "}
-        <a href="mailto:info@runluv.mx">info@runluv.mx</a>. Consulta también nuestro{" "}
+        <a href="mailto:info@runluv.run">info@runluv.run</a>. Consulta también nuestro{" "}
         <a href="/privacidad">Aviso de Privacidad</a>.
       </p>
     ),

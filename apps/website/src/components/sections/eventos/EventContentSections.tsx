@@ -1,7 +1,7 @@
 import { m } from "framer-motion";
 import { MapPin, Navigation } from "lucide-react";
 import { type RunluvEvent, type ScheduleDay } from "@/data/events";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
 
 // Ambiente de carrera para el collage del venue (IDs ya usados en el sitio).
 const VENUE_GALLERY = [
@@ -34,7 +34,7 @@ export function EventContentSections({ event }: { event: RunluvEvent }) {
           <h2
             id="schedule-heading"
             className="text-4xl leading-none tracking-wider text-white uppercase mb-8"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            style={{ fontFamily: "var(--font-display)" }}
           >
             Horario de Salidas
           </h2>
@@ -42,9 +42,7 @@ export function EventContentSections({ event }: { event: RunluvEvent }) {
             {schedule.map((day) => (
               <div key={day.day} className="border border-white/10">
                 <div className="px-5 py-3 border-b border-white/10" style={{ background: ACCENT }}>
-                  <p className="text-xs font-bold uppercase tracking-widest text-black">
-                    {day.day}
-                  </p>
+                  <p className="rl-label text-black">{day.day}</p>
                 </div>
                 <div className="divide-y divide-white/6">
                   {day.waves.map((wave) => (
@@ -70,16 +68,13 @@ export function EventContentSections({ event }: { event: RunluvEvent }) {
         <section aria-labelledby="venue-heading">
           <div className="mb-6 flex items-end justify-between gap-4">
             <div>
-              <p
-                className="mb-2 text-[10px] font-bold uppercase tracking-[0.25em]"
-                style={{ color: ACCENT }}
-              >
+              <p className="mb-2 rl-label" style={{ color: ACCENT_INK }}>
                 Dónde se corre
               </p>
               <h2
                 id="venue-heading"
                 className="text-4xl leading-none tracking-wider text-white uppercase"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 Venue
               </h2>
@@ -89,7 +84,7 @@ export function EventContentSections({ event }: { event: RunluvEvent }) {
                 href={event.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden shrink-0 items-center gap-2 border border-white/20 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:border-rl-accent hover:bg-rl-accent hover:text-black sm:inline-flex"
+                className="hidden shrink-0 items-center gap-2 border border-white/20 px-5 py-2.5 rl-label text-white transition-colors duration-150 hover:border-rl-accent-ink hover:bg-rl-accent hover:text-black sm:inline-flex"
               >
                 <Navigation size={12} aria-hidden="true" />
                 Cómo llegar
@@ -121,7 +116,7 @@ export function EventContentSections({ event }: { event: RunluvEvent }) {
                 {/* franja de carrera */}
                 <div
                   className="pointer-events-none absolute inset-y-0 left-0 w-1.5"
-                  style={{ background: ACCENT }}
+                  style={{ background: ACCENT_INK }}
                   aria-hidden="true"
                 />
                 {/* franjas verdes diagonales */}
@@ -134,15 +129,12 @@ export function EventContentSections({ event }: { event: RunluvEvent }) {
                   }}
                 />
                 <div className="absolute inset-x-0 bottom-0 p-4">
-                  <p
-                    className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest"
-                    style={{ color: ACCENT }}
-                  >
+                  <p className="flex items-center gap-1.5 rl-label" style={{ color: ACCENT_INK }}>
                     <MapPin size={12} aria-hidden="true" /> {event.city}
                   </p>
                   <p
                     className="mt-1 text-xl leading-none tracking-wide text-white uppercase"
-                    style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                    style={{ fontFamily: "var(--font-display)" }}
                   >
                     {event.venue}
                   </p>
@@ -162,7 +154,7 @@ export function EventContentSections({ event }: { event: RunluvEvent }) {
                     />
                     <div
                       className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5"
-                      style={{ background: ACCENT, opacity: i === 0 ? 1 : 0.4 }}
+                      style={{ background: ACCENT_INK, opacity: i === 0 ? 1 : 0.4 }}
                       aria-hidden="true"
                     />
                   </div>
@@ -181,19 +173,17 @@ export function EventContentSections({ event }: { event: RunluvEvent }) {
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
               className="flex flex-col overflow-hidden border-2"
-              style={{ borderColor: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.12)" }}
+              style={{ borderColor: ACCENT_INK, boxShadow: "0 0 40px rgba(212,255,0,0.12)" }}
             >
               {/* franja verde superior */}
               <div
                 className="flex items-center justify-between px-4 py-2.5"
                 style={{ background: ACCENT }}
               >
-                <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-black">
+                <p className="flex items-center gap-1.5 rl-label text-black">
                   <MapPin size={12} aria-hidden="true" /> Ubicación en el mapa
                 </p>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-black/60">
-                  {event.country}
-                </span>
+                <span className="rl-label text-black/60">{event.country}</span>
               </div>
               {/* ponytail: free Google Maps embed (no API key) keyed off the venue query. */}
               <iframe
@@ -211,7 +201,7 @@ export function EventContentSections({ event }: { event: RunluvEvent }) {
                   href={event.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 py-3 text-xs font-bold uppercase tracking-widest text-black transition-[filter] duration-150 hover:brightness-95 sm:hidden"
+                  className="flex items-center justify-center gap-2 py-3 rl-label text-black transition-[filter] duration-150 hover:brightness-95 sm:hidden"
                   style={{ background: ACCENT }}
                 >
                   <Navigation size={12} aria-hidden="true" /> Abrir en Google Maps

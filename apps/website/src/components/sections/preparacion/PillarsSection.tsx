@@ -1,7 +1,7 @@
 import { m } from "framer-motion";
 import { Activity, Gauge, Dumbbell, Moon } from "lucide-react";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT_INK, EASE } from "@/lib/theme";
 
 const pillars = [
   {
@@ -58,10 +58,7 @@ export function PillarsSection() {
       <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-rl-dark via-transparent to-rl-dark" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-14 max-w-2xl">
-          <p
-            className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT }}
-          >
+          <p className="mb-4 rl-label" style={{ color: ACCENT_INK }}>
             Metodología
           </p>
           <AnimatedTitle
@@ -69,7 +66,7 @@ export function PillarsSection() {
             accent={["PILARES"]}
             className="text-5xl text-white sm:text-6xl md:text-7xl"
           />
-          <p className="mt-4 text-sm leading-relaxed text-white/55 sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-white/70 sm:text-base">
             La preparación que te lleva a la meta se apoya en cuatro pilares. Domínalos y llegarás
             listo para cualquier desafío.
           </p>
@@ -86,23 +83,23 @@ export function PillarsSection() {
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE }}
                 whileHover={{ y: -4 }}
-                className="group relative flex flex-col gap-3 overflow-hidden border border-white/10 border-t-2 border-t-transparent bg-white/[0.03] p-7 transition-colors duration-200 hover:border-t-rl-accent"
+                className="group relative flex flex-col gap-3 overflow-hidden border border-white/10 border-t-2 border-t-transparent bg-white/[0.03] p-7 transition-colors duration-200 hover:border-t-rl-accent-ink"
               >
                 <span
                   className="pointer-events-none absolute -right-2 -top-4 select-none tabular-nums leading-none text-white/[0.05]"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "8rem" }}
+                  style={{ fontFamily: "var(--font-display)", fontSize: "8rem" }}
                   aria-hidden="true"
                 >
                   {pillar.number}
                 </span>
-                <Icon size={26} style={{ color: ACCENT }} aria-hidden="true" />
+                <Icon size={26} style={{ color: ACCENT_INK }} aria-hidden="true" />
                 <h3
                   className="text-2xl uppercase leading-none tracking-wide text-white"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   {pillar.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-white/60">{pillar.description}</p>
+                <p className="text-sm leading-relaxed text-white/70">{pillar.description}</p>
               </m.div>
             );
           })}

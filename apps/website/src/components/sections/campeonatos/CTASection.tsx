@@ -1,10 +1,10 @@
 import { m } from "framer-motion";
-import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { ACCENT, EASE } from "@/lib/theme";
-import { SEASON_NAME } from "@/data/season";
 
-export function CTASection() {
+import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
+
+export function CTASection({ seasonName }: { seasonName: string }) {
   return (
     <section
       className="relative w-full overflow-hidden py-24"
@@ -16,7 +16,10 @@ export function CTASection() {
       <div
         aria-hidden="true"
         className="animate-blob pointer-events-none absolute left-1/2 top-0 h-120 w-120 -translate-x-1/2 rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(212,255,0,0.09), transparent 70%)" }}
+        style={{
+          background:
+            "radial-gradient(circle, rgb(var(--color-rl-accent-rgb) / 0.09), transparent 70%)",
+        }}
       />
       <m.div
         initial={{ opacity: 0, y: 24 }}
@@ -27,29 +30,29 @@ export function CTASection() {
       >
         <h2
           className="text-balance text-5xl uppercase leading-none tracking-wide text-white sm:text-6xl md:text-7xl"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
-          Tu primera vuelta <span style={{ color: ACCENT }}>comienza aquí</span>
+          Tu primera vuelta <span style={{ color: ACCENT_INK }}>comienza aquí</span>
         </h2>
-        <p className="max-w-md text-base leading-relaxed text-white/55">
-          La {SEASON_NAME.toLowerCase()} es solo el inicio. Elige tu desafío, entrena, compite y
+        <p className="max-w-md text-base leading-relaxed text-white/70">
+          La {seasonName.toLowerCase()} es solo el inicio. Elige tu desafío, entrena, compite y
           forma parte de la comunidad runluv®.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
-          <Link
+          <PageLink
             to="/eventos"
-            className="inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-160 ease-out-strong hover:brightness-95 active:scale-[0.96]"
-            style={{ background: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.25)" }}
+            className="glow-accent inline-flex items-center gap-2 px-8 py-4 rl-label text-black transition-[transform,filter] duration-160 ease-out-strong hover:brightness-95 active:scale-[0.96]"
+            style={{ background: ACCENT }}
           >
             Ver eventos
             <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link
+          </PageLink>
+          <PageLink
             to="/tu-nivel"
-            className="inline-flex items-center px-8 py-4 text-sm font-bold uppercase tracking-widest text-white border border-white/40 transition-[border-color,background-color] duration-160 hover:border-white hover:bg-white/8 active:scale-[0.96]"
+            className="inline-flex items-center px-8 py-4 rl-label text-white border border-white/40 transition-[border-color,background-color] duration-160 hover:border-white hover:bg-white/8 active:scale-[0.96]"
           >
             Encuentra tu desafío
-          </Link>
+          </PageLink>
         </div>
       </m.div>
     </section>

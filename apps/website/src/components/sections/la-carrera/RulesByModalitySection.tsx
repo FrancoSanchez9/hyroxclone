@@ -1,6 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
-import { ACCENT } from "@/lib/theme";
+import { ACCENT_INK } from "@/lib/theme";
 
 interface ModalityRules {
   name: string;
@@ -78,13 +78,13 @@ const MODALITIES: ModalityRules[] = [
 function RuleList({ title, items }: { title: string; items: string[] }) {
   return (
     <div>
-      <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/45">{title}</p>
+      <p className="rl-label text-white/65">{title}</p>
       <ul className="mt-2 flex flex-col gap-2">
         {items.map((item) => (
           <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-white/70">
             <span
               className="mt-2 h-1 w-1 shrink-0 rounded-full"
-              style={{ background: ACCENT }}
+              style={{ background: ACCENT_INK }}
               aria-hidden="true"
             />
             {item}
@@ -97,13 +97,10 @@ function RuleList({ title, items }: { title: string; items: string[] }) {
 
 export function RulesByModalitySection() {
   return (
-    <section className="w-full bg-rl-dark py-20 md:py-28">
+    <section className="rl-deferred-section w-full bg-rl-dark py-20 md:py-28">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 max-w-2xl">
-          <p
-            className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT }}
-          >
+          <p className="mb-4 rl-label" style={{ color: ACCENT_INK }}>
             Reglamento
           </p>
           <AnimatedTitle
@@ -111,7 +108,7 @@ export function RulesByModalitySection() {
             accent={["MODALIDAD"]}
             className="text-5xl text-white sm:text-6xl md:text-7xl"
           />
-          <p className="mt-4 text-sm leading-relaxed text-white/55 sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-white/70 sm:text-base">
             Cada desafío tiene sus propias reglas. Conócelas antes de elegir tu modalidad.
           </p>
         </div>
@@ -126,13 +123,13 @@ export function RulesByModalitySection() {
               <summary className="flex cursor-pointer list-none items-center gap-4 p-5 marker:content-none [&::-webkit-details-marker]:hidden">
                 <span
                   className="text-3xl leading-none tracking-wide"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT }}
+                  style={{ fontFamily: "var(--font-display)", color: ACCENT_INK }}
                 >
                   {m.short}
                 </span>
                 <h3
                   className="flex-1 text-2xl uppercase leading-none tracking-wide text-white"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   {m.name}
                 </h3>
@@ -145,10 +142,8 @@ export function RulesByModalitySection() {
               <div className="flex flex-col gap-6 border-t border-white/10 p-5 pt-6">
                 <RuleList title="Cómo funciona" items={m.rules} />
 
-                <div className="border-l-2 pl-4" style={{ borderColor: ACCENT }}>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/45">
-                    Criterio de victoria
-                  </p>
+                <div className="border-l-2 pl-4" style={{ borderColor: ACCENT_INK }}>
+                  <p className="rl-label text-white/65">Criterio de victoria</p>
                   <p className="mt-1.5 text-sm leading-relaxed text-white">{m.criterio}</p>
                 </div>
 

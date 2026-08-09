@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { guardPage } from "@/lib/site-pages";
 import { useEffect, useMemo, useState } from "react";
-import { faqData, type FAQCategory } from "@/data/faq";
+import { type FAQCategory } from "@/data/faq";
+import { getFaq } from "@/lib/content";
 import { FaqSearchHeader } from "@/components/sections/faq/FaqSearchHeader";
 import { FaqMobileCategoryNav } from "@/components/sections/faq/FaqMobileCategoryNav";
 import { FaqDesktopCategoryNav } from "@/components/sections/faq/FaqDesktopCategoryNav";
@@ -18,9 +20,8 @@ const slug = (title: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 
-const TOTAL_QUESTIONS = faqData.reduce((total, category) => total + category.items.length, 0);
-
 function FAQPage() {
+  const faqData = Route.useLoaderData();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
 
@@ -40,7 +41,7 @@ function FAQPage() {
       if (items.length > 0) acc.push({ ...category, items });
       return acc;
     }, []);
-  }, [searchTerm]);
+  }, [faqData, searchTerm]);
 
   const resultCount = filtered.reduce((total, category) => total + category.items.length, 0);
   const visibleSections = filtered.map((category) => slug(category.title)).join("|");
@@ -99,7 +100,7 @@ function FAQPage() {
         <FaqSearchHeader
           query={query}
           onQueryChange={setQuery}
-          totalQuestions={TOTAL_QUESTIONS}
+          totalQuestions={faqData.reduce((total, c) => total + c.items.length, 0)}
           topicCount={faqData.length}
           searchTerm={searchTerm}
           resultCount={resultCount}
@@ -121,7 +122,12 @@ function FAQPage() {
             {filtered.length === 0 ? (
               <FaqEmptyState query={query} onClearQuery={() => setQuery("")} />
             ) : (
-              <FaqCategoryList categories={filtered} searchTerm={searchTerm} slug={slug} />
+              <FaqCategoryList
+                categories={filtered}
+                allCategories={faqData}
+                searchTerm={searchTerm}
+                slug={slug}
+              />
             )}
           </div>
         </div>
@@ -131,6 +137,10 @@ function FAQPage() {
 }
 
 export const Route = createFileRoute("/faq")({
+  // Guard de página: si el admin la apaga, la URL responde 404 de verdad en vez de
+  // seguir viva e indexada. Falla abierta: sin lectura de la base, se muestra.
+  beforeLoad: () => guardPage("faq"),
+  loader: () => getFaq(),
   head: () => ({
     meta: [
       { title: "Preguntas frecuentes | runluv®" },

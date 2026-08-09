@@ -15,12 +15,12 @@ export function Select({
 }) {
   return (
     <label className="flex flex-col gap-1">
-      <span className="text-xs font-bold uppercase tracking-widest text-white/70">{label}</span>
+      <span className="rl-label text-white/70">{label}</span>
       <div className="relative">
         <select
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="min-h-11 w-full appearance-none border border-white/20 bg-rl-card px-3 py-2.5 pr-10 text-sm text-white transition-[border-color] duration-150 focus:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent"
+          className="min-h-11 w-full appearance-none border border-white/20 bg-rl-card px-3 py-2.5 pr-10 text-sm text-white transition-[border-color] duration-150 focus:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
         >
           {options.map((option) => {
             const optionValue = typeof option === "string" ? option : option.value;

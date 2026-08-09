@@ -30,13 +30,11 @@ const FAQ = [
 export function EventFaqSection() {
   return (
     <section aria-labelledby="faq-heading">
-      <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.25em] text-rl-accent">
-        ¿Dudas?
-      </p>
+      <p className="mb-2 rl-label text-rl-accent-ink">¿Dudas?</p>
       <h2
         id="faq-heading"
         className="text-4xl md:text-5xl leading-none tracking-wider text-white uppercase mb-8"
-        style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+        style={{ fontFamily: "var(--font-display)" }}
       >
         Preguntas Frecuentes
       </h2>

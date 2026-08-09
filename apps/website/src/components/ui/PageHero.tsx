@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
+import { cn } from "@/lib/utils";
 
 interface PageHeroProps {
   title: string;
@@ -9,16 +10,19 @@ interface PageHeroProps {
   children?: ReactNode;
 }
 
-function highlightRunluv(title: string, inverted: boolean) {
+function highlightRunluv(title: string) {
   const parts = title.split(/(RUNLUV)/i);
   if (parts.length === 1) return title;
-  return parts.map((part) =>
+  // La clave es el índice y no el texto: un título con dos "RUNLUV" (o con un
+  // "runluv" y un "RUNLUV") generaba dos claves idénticas y React descartaba
+  // el segundo fragmento.
+  return parts.map((part, index) =>
     /^RUNLUV$/i.test(part) ? (
       <span
-        key={part.toUpperCase()}
+        key={index}
         style={{
-          background: inverted ? "#000000" : "var(--color-rl-text-primary)",
-          color: inverted ? "#ffffff" : "var(--color-rl-surface-canvas)",
+          background: "var(--color-rl-text-primary)",
+          color: "var(--color-rl-surface-canvas)",
           padding: "0 10px",
           display: "inline-block",
         }}
@@ -38,22 +42,30 @@ function highlightRunluv(title: string, inverted: boolean) {
  * hydration runs the JS animation, which reads as a broken/undesigned hero.
  */
 export function PageHero({ title, subtitle, badge, inverted = false, children }: PageHeroProps) {
-  const bg = inverted
-    ? `repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(0,0,0,0.018) 40px, rgba(0,0,0,0.018) 41px), #ffffff`
-    : `repeating-linear-gradient(-45deg, transparent, transparent 40px, color-mix(in srgb, var(--color-white) 1.5%, transparent) 40px, color-mix(in srgb, var(--color-white) 1.5%, transparent) 41px), var(--color-rl-surface-subtle)`;
+  // `inverted` fijaba #ffffff y #000000 a mano. Eso pintaba el fondo pero no
+  // abría scope de tokens: cualquier hijo con `text-rl-text-primary` seguía
+  // resolviendo a blanco y desaparecía sobre el papel. `.stay-light` redeclara
+  // los quince tokens dentro del hero, así que el mismo marcado sirve para las
+  // dos variantes y los hijos heredan una superficie coherente.
+  const surface = inverted ? "var(--color-rl-surface-raised)" : "var(--color-rl-surface-subtle)";
+  const hairline = "color-mix(in srgb, var(--color-white) 1.5%, transparent)";
+  const bg = `repeating-linear-gradient(-45deg, transparent, transparent 40px, ${hairline} 40px, ${hairline} 41px), ${surface}`;
 
   return (
-    <section style={{ background: bg }} className="relative w-full pt-32 pb-16 overflow-hidden">
+    <section
+      style={{ background: bg }}
+      className={cn("relative w-full pt-32 pb-16 overflow-hidden", inverted && "stay-light")}
+    >
       {/* Aurora atmosphere — dark heroes only; the inverted (white) variant keeps its clean field */}
       {!inverted && <AuroraBackground intensity="subtle" className="opacity-45" />}
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         {badge && (
           <span
-            className="hero-rise mb-4 inline-block px-3 py-1 text-xs font-bold uppercase tracking-widest"
+            className="hero-rise mb-4 inline-block px-3 py-1 rl-label"
             style={{
               animationDelay: "0s",
-              background: inverted ? "#000000" : "var(--color-rl-text-primary)",
-              color: inverted ? "#ffffff" : "var(--color-rl-surface-canvas)",
+              background: "var(--color-rl-text-primary)",
+              color: "var(--color-rl-surface-canvas)",
             }}
           >
             {badge}
@@ -63,25 +75,19 @@ export function PageHero({ title, subtitle, badge, inverted = false, children }:
         <h1
           style={{
             animationDelay: badge ? "0.08s" : "0s",
-            fontFamily: "'Bebas Neue', sans-serif",
+            fontFamily: "var(--font-display)",
             fontSize: "clamp(3rem, 10vw, 7rem)",
             lineHeight: 1,
           }}
-          className={
-            inverted ? "hero-rise text-balance text-black" : "hero-rise text-balance text-white"
-          }
+          className="hero-rise text-balance text-rl-text-primary"
         >
-          {highlightRunluv(title, inverted)}
+          {highlightRunluv(title)}
         </h1>
 
         {subtitle && (
           <p
             style={{ animationDelay: badge ? "0.18s" : "0.1s", fontFamily: "'Inter', sans-serif" }}
-            className={
-              inverted
-                ? "hero-rise mt-4 max-w-2xl text-lg text-pretty text-black/60"
-                : "hero-rise mt-4 max-w-2xl text-lg text-pretty text-white/70"
-            }
+            className="hero-rise mt-4 max-w-2xl text-lg text-pretty text-rl-text-secondary"
           >
             {subtitle}
           </p>

@@ -1,5 +1,5 @@
 import { m } from "framer-motion";
-import { ACCENT, EASE } from "@/lib/theme";
+
 import {
   Timer,
   Route,
@@ -10,6 +10,7 @@ import {
   Smartphone,
   Award,
 } from "lucide-react";
+import { ACCENT_INK, EASE } from "@/lib/theme";
 
 const rules = [
   {
@@ -43,16 +44,13 @@ export function EventRulesSection() {
     <div className="flex flex-col gap-16">
       {/* Rules */}
       <section aria-labelledby="rules-heading">
-        <p
-          className="mb-2 text-[10px] font-bold uppercase tracking-[0.25em]"
-          style={{ color: ACCENT }}
-        >
+        <p className="mb-2 rl-label" style={{ color: ACCENT_INK }}>
           Reglamento
         </p>
         <h2
           id="rules-heading"
           className="mb-8 text-4xl leading-none tracking-wider text-white uppercase"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
           Las reglas
         </h2>
@@ -64,12 +62,12 @@ export function EventRulesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.45, delay: i * 0.1, ease: EASE }}
-              className="flex h-full flex-col gap-3 border border-white/10 border-t-2 border-t-transparent bg-white/3 p-5 transition-colors duration-200 hover:border-t-rl-accent"
+              className="flex h-full flex-col gap-3 border border-white/10 border-t-2 border-t-transparent bg-white/3 p-5 transition-colors duration-200 hover:border-t-rl-accent-ink"
             >
-              <rule.Icon className="h-6 w-6" style={{ color: ACCENT }} aria-hidden="true" />
+              <rule.Icon className="h-6 w-6" style={{ color: ACCENT_INK }} aria-hidden="true" />
               <h3
                 className="text-lg uppercase leading-none tracking-wide text-white"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 {rule.title}
               </h3>
@@ -81,16 +79,13 @@ export function EventRulesSection() {
 
       {/* What's included */}
       <section aria-labelledby="includes-heading">
-        <p
-          className="mb-2 text-[10px] font-bold uppercase tracking-[0.25em]"
-          style={{ color: ACCENT }}
-        >
+        <p className="mb-2 rl-label" style={{ color: ACCENT_INK }}>
           Tu inscripción
         </p>
         <h2
           id="includes-heading"
           className="mb-8 text-4xl leading-none tracking-wider text-white uppercase"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
           Qué incluye
         </h2>
@@ -106,7 +101,7 @@ export function EventRulesSection() {
             >
               <item.Icon
                 className="h-5 w-5 shrink-0"
-                style={{ color: ACCENT }}
+                style={{ color: ACCENT_INK }}
                 aria-hidden="true"
               />
               <span className="text-sm text-white/75">{item.label}</span>

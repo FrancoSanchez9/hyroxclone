@@ -37,9 +37,9 @@ export function FaqAccordionItem({
     <details className="group border-b border-rl-border-subtle last:border-b-0 open:bg-white/[0.025]">
       <summary className="grid min-h-20 cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-4 py-5 text-left transition-[color,background-color] duration-160 marker:hidden hover:bg-white/[0.025] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-focus sm:grid-cols-[3rem_1fr_auto] sm:px-2 [&::-webkit-details-marker]:hidden">
         <span
-          className="hidden text-2xl leading-none tabular-nums text-rl-text-muted transition-[color] duration-160 group-open:text-rl-accent sm:block"
+          className="hidden text-2xl leading-none tabular-nums text-rl-text-muted transition-[color] duration-160 group-open:text-rl-accent-ink sm:block"
           aria-hidden="true"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
           {String(index + 1).padStart(2, "0")}
         </span>
@@ -50,13 +50,13 @@ export function FaqAccordionItem({
           </span>
           {excerpt && (
             <span className="mt-2 block text-pretty text-sm leading-relaxed text-rl-text-muted">
-              <span className="font-semibold text-rl-accent">Coincidencia:</span> {excerpt}
+              <span className="font-semibold text-rl-accent-ink">Coincidencia:</span> {excerpt}
             </span>
           )}
         </span>
 
         <span
-          className="flex h-11 w-11 shrink-0 items-center justify-center text-rl-text-muted transition-[color,transform] duration-160 group-open:rotate-180 group-open:text-rl-accent group-hover:text-white"
+          className="flex h-11 w-11 shrink-0 items-center justify-center text-rl-text-muted transition-[color,transform] duration-160 group-open:rotate-180 group-open:text-rl-accent-ink group-hover:text-white"
           aria-hidden="true"
         >
           <ChevronDown className="h-5 w-5" strokeWidth={1.75} />
@@ -64,7 +64,7 @@ export function FaqAccordionItem({
       </summary>
 
       <div className="pb-7 pr-2 sm:pl-16 sm:pr-8">
-        <p className="max-w-3xl text-pretty text-base leading-7 text-rl-text-secondary">{answer}</p>
+        <p className="rl-prose text-pretty text-rl-text-secondary">{answer}</p>
       </div>
     </details>
   );

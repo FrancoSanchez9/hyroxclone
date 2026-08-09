@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { getSupabase } from "@/lib/supabase";
-import { ACCENT } from "@/lib/theme";
+import { ACCENT_INK } from "@/lib/theme";
 
 /**
  * Aterrizaje del OAuth de Google. Con flowType 'pkce' Supabase vuelve aquí con
@@ -71,21 +71,21 @@ function AuthCallbackPage() {
         <>
           <h1
             className="text-4xl uppercase tracking-tight text-white sm:text-5xl"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            style={{ fontFamily: "var(--font-display)" }}
           >
             Algo salió mal
           </h1>
           <p className="max-w-sm text-sm text-white/55">{error}</p>
           <Link
             to="/auth/login"
-            className="text-xs font-bold uppercase tracking-widest text-white/60 underline transition-colors hover:text-white"
+            className="rl-label text-white/60 underline transition-colors hover:text-white"
           >
             ← Volver a iniciar sesión
           </Link>
         </>
       ) : (
         <>
-          <Loader2 className="h-8 w-8 animate-spin" style={{ color: ACCENT }} />
+          <Loader2 className="h-8 w-8 animate-spin" style={{ color: ACCENT_INK }} />
           <p className="text-sm text-white/55">Completando tu inicio de sesión…</p>
         </>
       )}

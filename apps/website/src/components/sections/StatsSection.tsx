@@ -1,7 +1,14 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
-import { ACCENT } from "@/lib/theme";
+
 import { useInViewOnce } from "@/lib/useInViewOnce";
+import { ACCENT } from "@/lib/theme";
+import {
+  GRAND_FINAL_STOPS,
+  QUALIFYING_STOPS,
+  RACE_FORMAT_COUNT_HEADLINE,
+  SEASON_CITIES,
+} from "@/data/season-facts";
 
 interface Stat {
   prefix?: string;
@@ -10,11 +17,17 @@ interface Stat {
   label: string;
 }
 
+/** Un sitio en es-MX no formatea números con `en-US`. */
+const formatNumber = (n: number) => n.toLocaleString("es-MX");
+
+// Las cuatro cifras salen de `data/season-facts.ts`, no de literales. Cuando
+// estaban escritas a mano esta sección anunciaba "3 Modalidades" mientras otras
+// tres pantallas del sitio decían 6, 4 y 5.
 const stats: Stat[] = [
-  { value: 5, suffix: "", label: "Ciudades" },
-  { value: 3, suffix: "", label: "Modalidades" },
-  { value: 4, suffix: "", label: "Sedes clasificatorias" },
-  { value: 1, suffix: "", label: "Gran Final" },
+  { value: SEASON_CITIES, suffix: "", label: "Ciudades" },
+  { value: RACE_FORMAT_COUNT_HEADLINE, suffix: "", label: "Modalidades" },
+  { value: QUALIFYING_STOPS, suffix: "", label: "Sedes clasificatorias" },
+  { value: GRAND_FINAL_STOPS, suffix: "", label: "Gran Final" },
 ];
 
 function AnimatedNumber({
@@ -31,10 +44,17 @@ function AnimatedNumber({
 
   useEffect(() => {
     const element = ref.current;
-    if (!inView || !element) return;
+    if (!element) return;
+
+    if (!inView) {
+      // Sólo se llega aquí en el cliente y con la cifra fuera de pantalla: ponerla
+      // en cero para que la cuenta tenga de dónde subir no lo ve nadie.
+      element.textContent = "0";
+      return;
+    }
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      element.textContent = value.toLocaleString("en-US");
+      element.textContent = formatNumber(value);
       return;
     }
 
@@ -44,22 +64,30 @@ function AnimatedNumber({
     const update = (now: number) => {
       const progress = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 4);
-      element.textContent = Math.round(value * eased).toLocaleString("en-US");
+      element.textContent = formatNumber(Math.round(value * eased));
       if (progress < 1) frame = requestAnimationFrame(update);
     };
 
     frame = requestAnimationFrame(update);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      // Si el efecto se interrumpe a media cuenta, la cifra se queda en su valor
+      // real y no en un número intermedio inventado.
+      element.textContent = formatNumber(value);
+    };
   }, [inView, value]);
 
   return (
     <span
-      aria-label={`${prefix ?? ""}${value.toLocaleString("en-US")}${suffix}`}
-      className="font-display text-[clamp(3rem,6vw,5rem)] leading-none tracking-wide text-black"
+      aria-label={`${prefix ?? ""}${formatNumber(value)}${suffix}`}
+      className="font-display rl-display-page tracking-wide tabular-nums text-black"
     >
       {prefix}
+      {/* El HTML servido lleva la cifra REAL. Antes servía "0" y sólo llegaba a 5 si
+          el JS corría: durante ese hueco la página anunciaba "0 Ciudades", que es
+          información falsa. La animación cuenta encima del valor verdadero. */}
       <span ref={ref} aria-hidden="true">
-        0
+        {formatNumber(value)}
       </span>
       {suffix}
     </span>

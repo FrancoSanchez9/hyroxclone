@@ -1,15 +1,39 @@
 @import "tailwindcss";
 
-/* Self-hosted fonts — preloaded in index.html, so they're ready at first paint (no FOUT). */
+/* Self-hosted fonts — precargadas en __root.tsx, así llegan en el primer paint.
+   Precargar adelanta la petición pero NO garantiza ausencia de FOUT: con `swap`
+   el navegador pinta el fallback si la cara no llegó. Por eso cada familia
+   declara abajo un fallback con métricas ajustadas. */
+
+/* Display. Variable 100–900: la jerarquía de encabezados sale del PESO, no de
+   inventar un tamaño nuevo por pantalla. Medido sobre este archivo (upm 2000):
+   cap-height 0.80em, x-height 0.60em, avance medio de caja alta 0.3799em @600.
+   El acento de caja alta (Á) llega a 0.939em y la cola de Q baja a −0.077em:
+   1.016em de tinta total, y de ahí sale el piso de interlineado de --leading-display. */
 @font-face {
-  font-family: "Bebas Neue";
+  font-family: "Big Shoulders Display";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("/fonts/bebas-neue-latin.woff2") format("woff2");
+  src: url("/fonts/big-shoulders-display-latin.woff2") format("woff2");
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* El fallback de una condensada es el peor caso de CLS del sitio: Arial mide
+   ~0.687em de avance medio en caja alta contra los 0.3799em de la display, o sea
+   un 81% más ancha. Sin corregir, el hero colapsa a la mitad cuando entra la cara
+   real. size-adjust iguala el avance; los overrides verticales igualan la caja. */
+@font-face {
+  font-family: "Big Shoulders Fallback";
+  font-style: normal;
+  font-weight: 100 900;
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 55%;
+  ascent-override: 179%;
+  descent-override: 39%;
+  line-gap-override: 0%;
 }
 @font-face {
   font-family: "Inter";
@@ -28,6 +52,17 @@
    invierte a tinta. */
 :root {
   --rl-invertible-white: #ffffff;
+
+  /* Canales sueltos del acento, para componer alfas sin repetir el literal:
+     `rgb(var(--color-rl-accent-rgb) / 0.25)`. Se declaran FUERA de `@theme` a
+     propósito: dentro, Tailwind generaría utilidades basura (`bg-rl-accent-rgb`)
+     a partir de un valor que no es un color.
+     - `-accent-rgb` es RELLENO: constante en ambos temas, igual que
+       `--color-rl-accent`. Úsalo para halos, washes y gradientes lima.
+     - `-accent-ink-rgb` es TINTA: sigue a `--color-rl-accent-ink` y se oscurece
+       en light. Úsalo cuando el alfa pinta texto, bordes o rings. */
+  --color-rl-accent-rgb: 212 255 0;
+  --color-rl-accent-ink-rgb: 212 255 0;
 }
 
 @theme {
@@ -37,7 +72,15 @@
   --color-rl-card: #111111;
   --color-rl-card2: #1a1a1a;
   --color-rl-white: #ffffff;
+  /* El acento cumple dos trabajos distintos y sólo uno sobrevive al tema light:
+     - `rl-accent` es RELLENO: fondos sólidos con tinta oscura encima (CTAs,
+       badges, chips activos). Funciona igual en ambos temas.
+     - `rl-accent-ink` es TINTA: texto, iconos, bordes finos, rings, washes.
+       Lima puro sobre papel da 1.04:1 — invisible. En light se oscurece.
+     Regla: si el lima es el fondo → `rl-accent`; si es la marca sobre otra
+     superficie → `rl-accent-ink`. */
   --color-rl-accent: #d4ff00;
+  --color-rl-accent-ink: #d4ff00;
   --color-rl-muted: #666666;
 
   /* Aurora range — the accent stretched into a gradient family for atmospheric
@@ -59,8 +102,81 @@
   --color-rl-border-strong: rgba(255, 255, 255, 0.28);
   --color-rl-focus: rgba(255, 255, 255, 0.92);
 
-  --font-display: "Bebas Neue", sans-serif;
+  /* ── ESTADOS ────────────────────────────────────────────────────────────────
+     Tres roles, no tres colores sueltos. Cada estado tiene dos tokens:
+
+     - `rl-danger` / `rl-warning` / `rl-success` son TINTA: texto de error,
+       iconos, bordes, rings. Requisito: ≥4.5:1 sobre las CUATRO superficies del
+       tema oscuro (canvas #000, subtle #0a0a0a, raised #111, overlay #1a1a1a) y
+       sobre las tres del claro. Los `red-400`/`red-300` de Tailwind que había
+       suelto daban 2.47:1 y 1.70:1 sobre papel — por eso existen estos.
+     - `…-surface` es FONDO SUAVE para bloques de aviso en formularios. Es un
+       alfa del propio estado, así que se compone sobre cualquier superficie sin
+       hardcodear el fondo de debajo.
+
+     Para un relleno sólido (badge destructivo) no hace falta token nuevo:
+     `bg-rl-danger text-rl-surface-canvas` da 8.65:1 en oscuro y 5.85:1 en claro,
+     porque el canvas es lo que se invierte y el estado también.
+
+     Ratios del tema oscuro (canvas / subtle / raised / overlay):
+       danger  #ff8080 → 8.65 / 8.16 / 7.78 / 7.17
+       warning #ffc94d → 13.71 / 12.93 / 12.33 / 11.37
+       success #3ddc97 → 11.88 / 11.20 / 10.68 / 9.85
+     La tinta sobre su propia `…-surface` (el peor caso, sobre overlay):
+       danger 5.70 · warning 8.23 · success 7.40. */
+  --color-rl-danger: #ff8080;
+  --color-rl-danger-surface: rgba(255, 128, 128, 0.14);
+  --color-rl-warning: #ffc94d;
+  --color-rl-warning-surface: rgba(255, 201, 77, 0.14);
+  --color-rl-success: #3ddc97;
+  --color-rl-success-surface: rgba(61, 220, 151, 0.14);
+
+  --font-display: "Big Shoulders Display", "Big Shoulders Fallback", sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
+  /* Existían 4 usos de font-mono sin token: caían al stack del sistema, o sea una
+     tercera familia distinta en cada SO pintando el folio de pedido del checkout. */
+  --font-mono: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
+
+  /* ── RAMPA DE ROLES ──
+     Nueve roles, cada uno con un trabajo. Antes había 42 clamps con 34 valores
+     únicos y 90 tamaños arbitrarios: una decisión por pantalla en vez de un
+     sistema. Regla: dos roles vecinos se separan por DOS ejes como mínimo
+     (tamaño + peso, o familia + caja), nunca por tamaño solo.
+     Los máximos bajaron ~10% respecto a los clamps viejos porque la display
+     nueva tiene cap-height 0.80em contra 0.70em de la anterior: al mismo
+     font-size se ve un 14% más alta. */
+  --text-display-hero: clamp(3rem, 11vw, 8rem);
+  --text-display-page: clamp(2.5rem, 7.5vw, 5.5rem);
+  --text-display-section: clamp(2rem, 5vw, 3.5rem);
+  --text-display-sub: clamp(1.5rem, 3vw, 2.25rem);
+  --text-card-title: 1.25rem;
+  --text-body: 1rem;
+  --text-body-lg: 1.125rem;
+  --text-label: 0.75rem;
+  --text-meta: 0.75rem;
+
+  /* Interlineado atado a la cara, no a un ratio universal. Extremos medidos
+     sobre este archivo a peso 700: alto +0.966em (acento de caja alta), bajo
+     −0.209em (descendente de p/y/g). Tinta = 1.043em en caja alta y 1.175em en
+     caja mixta. Por eso el 0.88 que había en los heros recortaba la Á de MÉXICO
+     contra la línea de arriba.
+     Que 1.05 no se lea flojo es consecuencia de la cara: su cap-height es
+     0.80em contra 0.70em de la anterior, así que a igual interlineado el hueco
+     óptico entre líneas de caja alta es menor. Se gana holgura sin perder
+     compacidad. */
+  --leading-display: 1.05;
+  --leading-display-multiline: 1.2;
+  --leading-body: 1.65;
+
+  /* Tracking declarado una vez por rol. Había 17 valores distintos, nueve de
+     ellos entre 0.15em y 0.30em para el mismo trabajo. */
+  --tracking-display: 0.01em;
+  --tracking-label: 0.16em;
+
+  /* Medida de prosa. max-w-prose (65ch) ya existía en el proyecto y se usaba 2
+     veces contra 32 max-w-2xl; los documentos legales rendían ~102 caracteres. */
+  --measure-prose: 66ch;
+  --measure-lead: 54ch;
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
@@ -86,16 +202,43 @@
   --color-rl-muted: #7c8172;
   --color-rl-border: rgba(16, 18, 4, 0.12);
 
+  /* Mismo hue que #d4ff00 (70°), bajado en luminancia hasta pasar AA:
+     5.09:1 sobre el canvas papel, 5.87:1 sobre las cards blancas.
+     Se lee como el lima de la marca en versión tinta, no como otro color.
+     `--color-rl-accent` NO se toca: el CTA lima sigue siendo lima. */
+  --color-rl-accent-ink: #5a6b00;
+  /* Los canales sueltos siguen a su token: el relleno no se mueve, la tinta sí. */
+  --color-rl-accent-ink-rgb: 90 107 0;
+
   --color-rl-surface-canvas: #f2f3ea;
   --color-rl-surface-subtle: #e9ebdf;
   --color-rl-surface-raised: #ffffff;
   --color-rl-surface-overlay: #ffffff;
   --color-rl-text-primary: #101204;
   --color-rl-text-secondary: rgba(16, 18, 4, 0.72);
-  --color-rl-text-muted: rgba(16, 18, 4, 0.54);
+  /* El alfa 0.54 que había aquí daba 3.93:1 sobre canvas, 3.85:1 sobre subtle y
+     4.05:1 sobre raised: el token que se llama "muted" no llegaba al mínimo AA,
+     con 30 usos repartidos en 15 archivos. A 0.62 pasa con margen en las tres:
+     5.11:1 canvas · 4.97:1 subtle · 5.31:1 raised. El token oscuro (0.56 sobre
+     negro) ya cumplía y se deja intacto. */
+  --color-rl-text-muted: rgba(16, 18, 4, 0.62);
   --color-rl-border-subtle: rgba(16, 18, 4, 0.13);
   --color-rl-border-strong: rgba(16, 18, 4, 0.3);
   --color-rl-focus: rgba(16, 18, 4, 0.92);
+
+  /* Estados en tinta oscura: mismo criterio, ≥4.5:1 sobre las tres superficies
+     del papel (canvas #f2f3ea / subtle #e9ebdf / raised #ffffff).
+       danger  #a3261d → 6.59 / 6.11 / 7.36
+       warning #7a4a00 → 6.69 / 6.20 / 7.48
+       success #0f6b3f → 5.88 / 5.45 / 6.57
+     La tinta sobre su propia `…-surface` (peor caso, sobre canvas):
+       danger 5.60 · warning 5.77 · success 5.09. */
+  --color-rl-danger: #a3261d;
+  --color-rl-danger-surface: rgba(163, 38, 29, 0.1);
+  --color-rl-warning: #7a4a00;
+  --color-rl-warning-surface: rgba(122, 74, 0, 0.1);
+  --color-rl-success: #0f6b3f;
+  --color-rl-success-surface: rgba(15, 107, 63, 0.1);
 
   /* Layered elevation shadows — warm-tinted, soft, physically plausible.
      Referenced by the light overrides below so every raised surface lifts
@@ -120,6 +263,8 @@
   --color-rl-card2: #1a1a1a;
   --color-rl-white: #ffffff;
   --color-rl-muted: #666666;
+  --color-rl-accent-ink: #d4ff00;
+  --color-rl-accent-ink-rgb: 212 255 0;
   --color-rl-border: rgba(255, 255, 255, 0.08);
   --color-rl-surface-canvas: #000000;
   --color-rl-surface-subtle: #0a0a0a;
@@ -131,13 +276,70 @@
   --color-rl-border-subtle: rgba(255, 255, 255, 0.12);
   --color-rl-border-strong: rgba(255, 255, 255, 0.28);
   --color-rl-focus: rgba(255, 255, 255, 0.92);
+  --color-rl-danger: #ff8080;
+  --color-rl-danger-surface: rgba(255, 128, 128, 0.14);
+  --color-rl-warning: #ffc94d;
+  --color-rl-warning-surface: rgba(255, 201, 77, 0.14);
+  --color-rl-success: #3ddc97;
+  --color-rl-success-surface: rgba(61, 220, 151, 0.14);
 }
 
-/* Texturas y superficies con blancos literales — variante light. */
-[data-theme="light"] .texture-dots {
+/* Simétrico de `.stay-dark`: superficies que deben leerse como papel aunque el
+   tema ambiente sea oscuro (heros invertidos, hojas de impresión, tarjetas de
+   producto sobre blanco). No se prefija con `[data-theme="dark"]` porque el tema
+   oscuro es el default y no estampa atributo: la regla vale siempre y en tema
+   claro simplemente reafirma los mismos valores.
+   Antes esto se resolvía fijando `#ffffff` en un style inline, que pinta el
+   fondo pero NO abre scope de tokens: cualquier hijo con `text-rl-text-primary`
+   seguía renderizando blanco sobre blanco. Redeclarar los 15 tokens lo arregla
+   de raíz, incluido `--color-white` (misma sutileza que en `.stay-dark`: se
+   resuelve una sola vez en :root y se hereda ya sustituido, así que mover
+   `--rl-invertible-white` no basta). */
+.stay-light {
+  --rl-invertible-white: #101204;
+  --color-white: #101204;
+  --color-rl-black: #ffffff;
+  --color-rl-dark: #f2f3ea;
+  --color-rl-card: #ffffff;
+  --color-rl-card2: #fbfcf7;
+  --color-rl-white: #101204;
+  --color-rl-muted: #7c8172;
+  --color-rl-accent-ink: #5a6b00;
+  --color-rl-accent-ink-rgb: 90 107 0;
+  --color-rl-border: rgba(16, 18, 4, 0.12);
+  --color-rl-surface-canvas: #f2f3ea;
+  --color-rl-surface-subtle: #e9ebdf;
+  --color-rl-surface-raised: #ffffff;
+  --color-rl-surface-overlay: #ffffff;
+  --color-rl-text-primary: #101204;
+  --color-rl-text-secondary: rgba(16, 18, 4, 0.72);
+  --color-rl-text-muted: rgba(16, 18, 4, 0.62);
+  --color-rl-border-subtle: rgba(16, 18, 4, 0.13);
+  --color-rl-border-strong: rgba(16, 18, 4, 0.3);
+  --color-rl-focus: rgba(16, 18, 4, 0.92);
+  --color-rl-danger: #a3261d;
+  --color-rl-danger-surface: rgba(163, 38, 29, 0.1);
+  --color-rl-warning: #7a4a00;
+  --color-rl-warning-surface: rgba(122, 74, 0, 0.1);
+  --color-rl-success: #0f6b3f;
+  --color-rl-success-surface: rgba(15, 107, 63, 0.1);
+
+  /* La elevación del papel también entra al scope: sin esto, una card dentro de
+     un `.stay-light` en tema oscuro flotaría sin sombra. */
+  --rl-shadow-sm: 0 1px 2px rgba(16, 18, 4, 0.04), 0 2px 8px rgba(16, 18, 4, 0.05);
+  --rl-shadow-md: 0 1px 2px rgba(16, 18, 4, 0.04), 0 10px 30px rgba(16, 18, 4, 0.08);
+  --rl-shadow-lg: 0 2px 4px rgba(16, 18, 4, 0.05), 0 24px 60px rgba(16, 18, 4, 0.1);
+}
+
+/* Texturas y superficies con blancos literales — variante light. Cada regla
+   lista también su forma `.stay-light …` para que un subárbol forzado a papel
+   dentro del tema oscuro reciba exactamente el mismo tratamiento. */
+[data-theme="light"] .texture-dots,
+.stay-light .texture-dots {
   background-image: radial-gradient(circle, rgba(16, 18, 4, 0.14) 1px, transparent 1px);
 }
-[data-theme="light"] .texture-lines {
+[data-theme="light"] .texture-lines,
+.stay-light .texture-lines {
   background-image: repeating-linear-gradient(
     0deg,
     transparent,
@@ -146,7 +348,8 @@
     rgba(16, 18, 4, 0.06) 40px
   );
 }
-[data-theme="light"] .texture-cross {
+[data-theme="light"] .texture-cross,
+.stay-light .texture-cross {
   background-image:
     repeating-linear-gradient(
       0deg,
@@ -163,7 +366,8 @@
       rgba(16, 18, 4, 0.05) 32px
     );
 }
-[data-theme="light"] .texture-diagonal {
+[data-theme="light"] .texture-diagonal,
+.stay-light .texture-diagonal {
   background-image: repeating-linear-gradient(
     45deg,
     transparent,
@@ -172,37 +376,54 @@
     rgba(16, 18, 4, 0.04) 7px
   );
 }
-[data-theme="light"] .texture-border-grid {
-  background-image:
-    linear-gradient(rgba(16, 18, 4, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(16, 18, 4, 0.06) 1px, transparent 1px);
-  background-size: 80px 80px;
-}
 /* In light mode a "glow" makes no physical sense — a lifted surface casts a
    shadow, it doesn't emit light. Remap the glow utilities to soft elevation. */
-[data-theme="light"] .glow-white {
+[data-theme="light"] .glow-white,
+.stay-light .glow-white {
   box-shadow: var(--rl-shadow-md);
 }
-[data-theme="light"] .glow-white-sm {
+[data-theme="light"] .glow-white-sm,
+.stay-light .glow-white-sm {
   box-shadow: var(--rl-shadow-sm);
 }
 /* Lime ambient glow reads as a dirty smudge on white — soften it to a faint
-   tinted lift so accent cards still feel special without the halo. */
-[data-theme="light"] .glow-accent {
+   tinted lift so accent cards still feel special without the halo. Las cuatro
+   intensidades colapsan a dos niveles de elevación: sobre papel la diferencia
+   entre un halo de 24px y uno de 60px no existe, sólo el tamaño de la sombra. */
+[data-theme="light"] .glow-accent,
+[data-theme="light"] .glow-accent-md,
+.stay-light .glow-accent,
+.stay-light .glow-accent-md {
   box-shadow:
     0 10px 30px rgba(16, 18, 4, 0.08),
     0 0 0 1px rgba(120, 140, 0, 0.14);
 }
-[data-theme="light"] .glow-accent-sm {
+[data-theme="light"] .glow-accent-sm,
+[data-theme="light"] .glow-accent-strong,
+.stay-light .glow-accent-sm,
+.stay-light .glow-accent-strong {
   box-shadow:
     0 4px 16px rgba(16, 18, 4, 0.07),
     0 0 0 1px rgba(120, 140, 0, 0.16);
 }
+/* El CTA lima sobre papel casi no define su silueta (#d4ff00 vs #f2f3ea ≈ 1.04:1
+   de contraste de borde). Un hairline de la misma familia le devuelve el filo.
+   El par `.bg-rl-accent.text-black` selecciona sólo las superficies lima que
+   llevan tinta encima — botones, badges, chips activos — y deja fuera los
+   adornos sin texto (puntos de 2px, la barra de progreso de scroll), donde un
+   anillo inset se vería como un borde sucio. */
+[data-theme="light"] .bg-rl-accent.text-black,
+.stay-light .bg-rl-accent.text-black {
+  box-shadow: inset 0 0 0 1px rgba(90, 107, 0, 0.35);
+}
+
 /* Every <Card> (and any surface opting in) lifts off the warm paper canvas. */
-[data-theme="light"] .rl-surface-card {
+[data-theme="light"] .rl-surface-card,
+.stay-light .rl-surface-card {
   box-shadow: var(--rl-shadow-sm);
 }
-[data-theme="light"] .glass-panel {
+[data-theme="light"] .glass-panel,
+.stay-light .glass-panel {
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(16, 18, 4, 0.1);
   box-shadow:
@@ -210,7 +431,8 @@
     var(--rl-shadow-lg);
 }
 /* Logo mark ships white for the dark theme; flip it to ink on the light nav. */
-[data-theme="light"] .rl-logo {
+[data-theme="light"] .rl-logo,
+.stay-light .rl-logo {
   filter: brightness(0) saturate(100%) invert(6%) sepia(18%) saturate(1200%) hue-rotate(30deg)
     brightness(96%);
 }
@@ -240,16 +462,31 @@
 
   html {
     scroll-behavior: smooth;
-    /* Reserve space for the fixed navbar (h-20 = 80px + 8px buffer) */
-    scroll-padding-top: 88px;
+    /* Reserva el alto de la navbar fija (h-20 = 5rem + 0.5rem de holgura).
+       En rem y no en px: la navbar crece con el zoom del navegador y con 88px
+       fijos los anclas del FAQ y de los legales aterrizaban debajo de la barra. */
+    scroll-padding-top: 5.5rem;
   }
 
   body {
     background-color: var(--color-rl-surface-canvas);
     color: var(--color-rl-text-primary);
     font-family: var(--font-sans);
+    line-height: var(--leading-body);
+  }
+
+  /* El suavizado adelgaza el trazo. Sobre fondo oscuro eso CORRIGE el bloom del
+     texto claro; sobre papel adelgaza tinta que ya era fina, o sea la
+     compensación al revés. Estaba en `body`, global a los dos temas. */
+  :root:not([data-theme="light"]) body,
+  .stay-dark {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+  [data-theme="light"] body,
+  .stay-light {
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
   }
 
   /* Remove 300ms tap delay on mobile */
@@ -269,7 +506,14 @@
     outline-offset: 2px;
   }
 
-  /* Respect user's motion preferences */
+  /* Respect user's motion preferences.
+     La regla global sigue siendo la red de seguridad para cualquier animación
+     nueva: colapsa las de entrada a su estado final, que es lo correcto para
+     algo que sólo corre una vez. Pero aplicada a una animación INFINITA no la
+     detiene: la congela en el keyframe donde la sorprendió el corte, que puede
+     ser cualquiera (el marquee a mitad de desplazamiento, el blob a 60px de su
+     sitio, el hero-glow a opacidad 0.4). Por eso las de bucle se apagan una por
+     una con `animation: none`, que sí las devuelve a su estado declarado. */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -279,15 +523,30 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+
+    .aurora-a,
+    .aurora-b,
+    .aurora-c,
+    .animate-marquee,
+    .animate-blob,
+    .animate-blob-slow,
+    .animate-line-sweep,
+    .animate-scroll-cue,
+    .hero-glow {
+      animation: none !important;
+    }
   }
 
   p {
     text-wrap: pretty;
   }
 
+  /* El fondo lima es constante en ambos temas, así que la tinta también debe
+     serlo: `--color-rl-surface-canvas` se invierte a papel en light y dejaba el
+     texto seleccionado en 1.04:1. Negro fijo — el mismo trato que los CTAs. */
   ::selection {
     background: var(--color-rl-accent);
-    color: var(--color-rl-surface-canvas);
+    color: #101204;
   }
 
   h1,
@@ -296,7 +555,13 @@
   h4,
   h5 {
     font-family: var(--font-display);
-    letter-spacing: 0.02em;
+    /* La display es variable: el peso es el eje que separa display-hero de
+       display-section, así que los encabezados parten de 600 y no dependen de
+       un `font-bold` que sobre la cara anterior —de un solo peso— solo producía
+       negrita sintética del navegador. */
+    font-weight: 600;
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-display);
     text-wrap: balance;
   }
 
@@ -313,8 +578,100 @@
 @layer utilities {
   .text-display {
     font-family: var(--font-display);
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.02em;
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-display);
+  }
+
+  /* ── ROLES DE DISPLAY ──
+     Se separan por peso además de por tamaño, que es lo que la cara anterior
+     —un solo peso— no permitía. */
+  .rl-display-hero {
+    font-family: var(--font-display);
+    font-size: var(--text-display-hero);
+    font-weight: 700;
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-display);
+    text-wrap: balance;
+  }
+  .rl-display-page {
+    font-family: var(--font-display);
+    font-size: var(--text-display-page);
+    font-weight: 700;
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-display);
+    text-wrap: balance;
+  }
+  .rl-display-section {
+    font-family: var(--font-display);
+    font-size: var(--text-display-section);
+    font-weight: 600;
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-display);
+    text-wrap: balance;
+  }
+  .rl-display-sub {
+    font-family: var(--font-display);
+    font-size: var(--text-display-sub);
+    font-weight: 600;
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-display);
+    text-wrap: balance;
+  }
+  /* Un titular de varias líneas necesita más aire que uno de una: con acento de
+     caja alta en la segunda línea, 0.95 todavía roza. */
+  .rl-display-multiline {
+    line-height: var(--leading-display-multiline);
+  }
+
+  /* ── ETIQUETA ──
+     El rol más repetido del sitio (265 instancias) y el único que no tenía casa:
+     4 tamaños × 10 valores de tracking para el mismo objeto. Un tamaño, un
+     tracking, un peso. Nunca por debajo de 12px. */
+  .rl-label {
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+  }
+
+  /* Metadato: mismo tamaño que la etiqueta, pero caja mixta y peso normal. Ese
+     doble contraste es lo que permite mantener el piso de 12px sin que etiqueta
+     y metadato se confundan — antes se distinguían bajando a 10px. */
+  .rl-meta {
+    font-size: var(--text-meta);
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  /* ── PROSA ──
+     Medida en ch, que es la única unidad que sigue al tamaño de la fuente. */
+  .rl-prose {
+    max-width: var(--measure-prose);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+  }
+  .rl-prose p + p {
+    /* El ritmo de párrafo tiene que superar la altura de línea o los párrafos se
+       apelmazan. Antes era space-y-4 (16px) contra 24.4px de línea = 0.65×. */
+    margin-top: 1.15em;
+  }
+  .rl-lead {
+    max-width: var(--measure-lead);
+    font-size: var(--text-body-lg);
+    line-height: 1.5;
+  }
+
+  /* Texto claro sobre fondo oscuro engorda por bloom óptico: hay que compensar en
+     interlineado y tracking, no solo en color. El bloque de tema claro
+     redefinía 15 tokens de color y cero propiedades tipográficas. */
+  .stay-dark .rl-prose,
+  :root:not([data-theme="light"]) .rl-prose {
+    line-height: 1.7;
+    letter-spacing: 0.006em;
   }
 
   /* ── GRAIN TEXTURE ── */
@@ -331,42 +688,6 @@
     opacity: 0.03;
     pointer-events: none;
     z-index: 1;
-  }
-
-  /* ── DOT GRID TEXTURE ── */
-  .texture-dots {
-    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
-
-  /* ── LINE GRID TEXTURE ── */
-  .texture-lines {
-    background-image: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 39px,
-      rgba(255, 255, 255, 0.04) 39px,
-      rgba(255, 255, 255, 0.04) 40px
-    );
-  }
-
-  /* ── CROSS HATCH ── */
-  .texture-cross {
-    background-image:
-      repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 31px,
-        rgba(255, 255, 255, 0.03) 31px,
-        rgba(255, 255, 255, 0.03) 32px
-      ),
-      repeating-linear-gradient(
-        90deg,
-        transparent,
-        transparent 31px,
-        rgba(255, 255, 255, 0.03) 31px,
-        rgba(255, 255, 255, 0.03) 32px
-      );
   }
 
   /* ── DIAGONAL LINES ── */
@@ -389,14 +710,6 @@
       transparent 1px,
       transparent 3px
     );
-  }
-
-  /* ── BORDER GRID (structural texture via box) ── */
-  .texture-border-grid {
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-    background-size: 80px 80px;
   }
 
   /* ── WHITE GLOW ── */
@@ -455,10 +768,13 @@
     border-radius: 9999px;
     filter: blur(80px);
     pointer-events: none;
-    will-change: transform, opacity;
+    /* Sin `will-change`: animar transform/opacity ya promueve la capa mientras
+       dura la animación. Declararlo en reposo mantenía las doce capas de
+       blur(80px) del home promovidas al compositor indefinidamente (~100 MB de
+       GPU estables sin que nada se mueva). */
   }
   .aurora-a {
-    background: radial-gradient(circle, rgba(212, 255, 0, 0.32), transparent 65%);
+    background: radial-gradient(circle, rgb(var(--color-rl-accent-rgb) / 0.32), transparent 65%);
     animation: aurora-drift-a 18s ease-in-out infinite;
   }
   .aurora-b {
@@ -485,12 +801,27 @@
     }
   }
 
-  /* ── ACCENT GLOWS ── */
+  /* ── ACCENT GLOWS ──────────────────────────────────────────────────────────
+     Cuatro intensidades, una por cada halo que existía como `boxShadow` inline
+     repartido por la app. Ordenadas de más difusa a más concentrada:
+       .glow-accent         60px / 0.14 — atmósfera detrás de una card grande
+       .glow-accent-md      40px / 0.25 — el halo del CTA lima (el más usado)
+       .glow-accent-sm      28px / 0.22 — botón secundario, chip, badge
+       .glow-accent-strong  24px / 0.55 — punto o pastilla lima de pocos px, que
+                                          necesita el halo casi sólido para leerse
+     El alfa se compone sobre `--color-rl-accent-rgb`, no sobre el literal, para
+     que el halo siga al token si el acento cambia. */
   .glow-accent {
-    box-shadow: 0 0 60px rgba(212, 255, 0, 0.14);
+    box-shadow: 0 0 60px rgb(var(--color-rl-accent-rgb) / 0.14);
+  }
+  .glow-accent-md {
+    box-shadow: 0 0 40px rgb(var(--color-rl-accent-rgb) / 0.25);
   }
   .glow-accent-sm {
-    box-shadow: 0 0 28px rgba(212, 255, 0, 0.22);
+    box-shadow: 0 0 28px rgb(var(--color-rl-accent-rgb) / 0.22);
+  }
+  .glow-accent-strong {
+    box-shadow: 0 0 24px rgb(var(--color-rl-accent-rgb) / 0.55);
   }
 
   /* ── BUTTON SHEEN — a light streak crosses the CTA on hover ── */
@@ -530,7 +861,7 @@
     z-index: 2;
     background: radial-gradient(
       420px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(212, 255, 0, 0.14),
+      rgb(var(--color-rl-accent-rgb) / 0.14),
       transparent 55%
     );
     opacity: 0;

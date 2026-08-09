@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { ACCENT } from "@/lib/theme";
+import { ACCENT, ACCENT_INK } from "@/lib/theme";
 
 export interface QuizLead {
   name: string;
@@ -13,50 +13,57 @@ const fieldCls =
  * Lightweight gate before the result reveal: just the name to personalise the
  * result and the shareable story image ("unlock your ADN" pattern).
  */
+/**
+ * Este nombre se imprime en el resultado y en la imagen que la persona
+ * comparte, así que tiene que ser algo pronunciable: antes bastaba con una
+ * letra suelta o un puñado de signos para pasar el muro.
+ */
+function validateNickname(value: string): string | undefined {
+  const clean = value.trim();
+  if (!clean) return "Escribe cómo quieres que te llamemos.";
+  if (clean.length < 2) return "Usa al menos 2 caracteres.";
+  if (!/\p{L}/u.test(clean)) return "Usa letras: así aparecerá en tu resultado.";
+  return undefined;
+}
+
 export function QuizLeadForm({ onSubmit }: { onSubmit: (lead: QuizLead) => void }) {
   const [name, setName] = useState("");
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<string | undefined>(undefined);
 
   function handleSubmit(ev: React.FormEvent) {
     ev.preventDefault();
-    const clean = name.trim();
-    if (!clean) {
-      setError(true);
+    const problem = validateNickname(name);
+    if (problem) {
+      setError(problem);
       document.getElementById("ql-name")?.focus();
       return;
     }
-    onSubmit({ name: clean });
+    onSubmit({ name: name.trim() });
   }
 
   return (
     <div className="mx-auto max-w-md">
-      <p
-        className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.3em]"
-        style={{ color: ACCENT }}
-      >
+      <p className="mb-3 inline-flex items-center gap-2 rl-label" style={{ color: ACCENT_INK }}>
         <span
           className="h-2 w-2 animate-pulse rounded-full"
-          style={{ background: ACCENT }}
+          style={{ background: ACCENT_INK }}
           aria-hidden="true"
         />
         Casi en la meta
       </p>
       <h2
         className="text-balance text-4xl leading-[0.95] tracking-wide text-white uppercase sm:text-5xl"
-        style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+        style={{ fontFamily: "var(--font-display)" }}
       >
-        Desbloquea tu <span style={{ color: ACCENT }}>ADN runluv®</span>
+        Desbloquea tu <span style={{ color: ACCENT_INK }}>ADN runluv®</span>
       </h2>
       <p className="mt-4 text-sm leading-relaxed text-white/60">
         Terminaste el recorrido. Dinos cómo quieres que te llamemos y revela tu resultado.
       </p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-8 flex flex-col gap-2">
-        <label
-          htmlFor="ql-name"
-          className="text-[11px] font-bold uppercase tracking-widest text-white/50"
-        >
-          ¿Cómo te gustaría que te llamen? <span style={{ color: ACCENT }}>*</span>
+        <label htmlFor="ql-name" className="rl-label text-white/60">
+          ¿Cómo te gustaría que te llamen? <span style={{ color: ACCENT_INK }}>*</span>
         </label>
         <input
           id="ql-name"
@@ -66,33 +73,34 @@ export function QuizLeadForm({ onSubmit }: { onSubmit: (lead: QuizLead) => void 
           value={name}
           onChange={(e) => {
             setName(e.target.value);
-            if (error) setError(false);
+            if (error) setError(undefined);
           }}
+          aria-required="true"
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? "ql-name-err" : "ql-name-hint"}
-          className={fieldCls}
+          className={`${fieldCls} ${error ? "border-rl-danger" : ""}`}
           style={{
             borderColor: error
-              ? "#f87171"
+              ? undefined
               : "color-mix(in srgb, var(--color-white) 15%, transparent)",
-            outlineColor: ACCENT,
+            outlineColor: ACCENT_INK,
           }}
           placeholder="Tu nombre o apodo"
         />
         {error ? (
-          <p id="ql-name-err" role="alert" className="text-xs text-red-400">
-            Escribe cómo quieres que te llamemos.
+          <p id="ql-name-err" role="alert" className="text-xs text-rl-danger">
+            {error}
           </p>
         ) : (
-          <p id="ql-name-hint" className="text-[11px] leading-relaxed text-white/40">
+          <p id="ql-name-hint" className="text-xs leading-relaxed text-white/60">
             Este nombre aparecerá en tu resultado y en la imagen que compartas.
           </p>
         )}
 
         <button
           type="submit"
-          className="mt-6 inline-flex items-center justify-center gap-2 px-9 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          style={{ background: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.3)" }}
+          className="glow-accent-md mt-6 inline-flex items-center justify-center gap-2 px-9 py-4 rl-label text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          style={{ background: ACCENT }}
         >
           Ver mi resultado
           <ArrowRight className="h-4 w-4" />

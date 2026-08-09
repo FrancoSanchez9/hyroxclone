@@ -1,6 +1,6 @@
 import { m } from "framer-motion";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
-import { ACCENT, EASE } from "@/lib/theme";
+import { ACCENT_INK, EASE } from "@/lib/theme";
 
 const tips = [
   {
@@ -31,10 +31,7 @@ export function StationTipsSection() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 max-w-2xl">
-          <p
-            className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT }}
-          >
+          <p className="mb-4 rl-label" style={{ color: ACCENT_INK }}>
             Estrategia
           </p>
           <AnimatedTitle
@@ -42,7 +39,7 @@ export function StationTipsSection() {
             accent={["DESAFÍO"]}
             className="text-5xl text-white sm:text-6xl md:text-7xl"
           />
-          <p className="mt-4 text-sm leading-relaxed text-white/55 sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-white/70 sm:text-base">
             Cada modalidad se corre distinto. Así se prepara cada una.
           </p>
         </div>
@@ -56,23 +53,23 @@ export function StationTipsSection() {
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.45, delay: idx * 0.1, ease: EASE }}
               whileHover={{ y: -4 }}
-              className="flex h-full flex-col gap-3 border border-white/10 border-t-2 border-t-transparent bg-white/[0.04] p-6 backdrop-blur-sm transition-colors duration-200 hover:border-t-rl-accent"
+              className="flex h-full flex-col gap-3 border border-white/10 border-t-2 border-t-transparent bg-white/[0.04] p-6 backdrop-blur-sm transition-colors duration-200 hover:border-t-rl-accent-ink"
             >
               <div className="flex items-center justify-between gap-2">
                 <h3
                   className="text-2xl uppercase leading-none tracking-wide text-white"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   {t.name}
                 </h3>
               </div>
               <span
-                className="w-fit border px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest"
-                style={{ borderColor: "rgba(212,255,0,0.4)", color: ACCENT }}
+                className="w-fit border px-2 py-0.5 rl-label"
+                style={{ borderColor: "rgb(var(--color-rl-accent-rgb) / 0.4)", color: ACCENT_INK }}
               >
                 {t.badge}
               </span>
-              <p className="text-sm leading-relaxed text-white/60">{t.tip}</p>
+              <p className="text-sm leading-relaxed text-white/70">{t.tip}</p>
             </m.div>
           ))}
         </div>

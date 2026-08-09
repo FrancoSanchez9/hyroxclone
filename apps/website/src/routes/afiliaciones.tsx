@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { guardPage } from "@/lib/site-pages";
 import { ArrowRight, MapPin, Megaphone, Users } from "lucide-react";
 import { BenefitsSection } from "@/components/sections/afiliaciones/BenefitsSection";
 import { PlansTableSection } from "@/components/sections/afiliaciones/PlansTableSection";
@@ -34,38 +35,39 @@ function AffiliationsHero() {
       />
 
       <div
-        className="absolute top-25 right-6 z-10 hidden items-center gap-3 text-[10px] font-bold uppercase tracking-[0.22em] text-white/55 sm:flex lg:right-8"
+        className="absolute top-25 right-6 z-10 hidden items-center gap-3 rl-label text-white/60 sm:flex lg:right-8"
         aria-hidden="true"
       >
         <span>Pista</span>
         <span className="h-px w-14 bg-white/35" />
-        <span className="text-rl-accent">Kilómetro 01</span>
+        <span className="text-rl-accent-ink">Kilómetro 01</span>
       </div>
 
       <div className="relative z-10 mx-auto flex min-h-[calc(100svh-5rem)] max-w-7xl flex-col justify-end px-6 pb-7 pt-24 sm:min-h-[calc(46rem-5rem)] sm:pb-14 lg:px-8">
         <div className="max-w-4xl">
-          <p className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-rl-accent">
+          <p className="mb-5 flex items-center gap-3 rl-label text-rl-accent-ink">
             <span className="h-2 w-2 bg-rl-accent" aria-hidden="true" />
             Afiliaciones runluv®
           </p>
-          <h1 className="max-w-4xl text-[clamp(3.35rem,9vw,7.75rem)] leading-[0.88] tracking-[0.01em] text-white">
-            Convierte tu comunidad en el <span className="text-rl-accent">punto de partida</span>
+          <h1 className="max-w-4xl rl-display-hero rl-display-multiline text-white">
+            Convierte tu comunidad en el{" "}
+            <span className="text-rl-accent-ink">punto de partida</span>
           </h1>
-          <p className="mt-7 max-w-2xl text-base leading-relaxed text-rl-text-secondary sm:text-lg">
+          <p className="mt-7 rl-lead text-rl-text-secondary">
             Haz de tu sede una base para corredores: entrenamiento, experiencias y una comunidad
             conectada con la pista.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
               href="#afiliacion"
-              className="inline-flex min-h-12 items-center justify-center gap-2 bg-rl-accent px-7 text-sm font-bold uppercase tracking-widest text-black transition-[filter,transform] duration-160 ease-out-strong hover:brightness-95 active:scale-[0.96]"
+              className="inline-flex min-h-12 items-center justify-center gap-2 bg-rl-accent px-7 rl-label text-black transition-[filter,transform] duration-160 ease-out-strong hover:brightness-95 active:scale-[0.96]"
             >
               Solicitar afiliación
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
               href="#modelo"
-              className="inline-flex min-h-12 items-center justify-center border border-white/35 bg-black/35 px-7 text-sm font-bold uppercase tracking-widest text-white backdrop-blur-sm transition-[background-color,border-color,transform] duration-160 hover:border-white/60 hover:bg-white/8 active:scale-[0.96]"
+              className="inline-flex min-h-12 items-center justify-center border border-white/35 bg-black/35 px-7 rl-label text-white backdrop-blur-sm transition-[background-color,border-color,transform] duration-160 hover:border-white/60 hover:bg-white/8 active:scale-[0.96]"
             >
               Conocer el modelo
             </a>
@@ -78,11 +80,9 @@ function AffiliationsHero() {
               key={item.value}
               className="flex min-h-20 flex-col items-start justify-center gap-2 border-l border-white/20 px-3 py-3 first:border-l-0 sm:flex-row sm:items-center sm:gap-3 sm:px-4 sm:py-4"
             >
-              <item.icon className="h-5 w-5 shrink-0 text-rl-accent" aria-hidden="true" />
+              <item.icon className="h-5 w-5 shrink-0 text-rl-accent-ink" aria-hidden="true" />
               <p>
-                <span className="block text-[11px] font-bold uppercase tracking-wider text-white sm:text-sm">
-                  {item.value}
-                </span>
+                <span className="block rl-label text-white sm:text-sm">{item.value}</span>
                 <span className="mt-0.5 hidden text-xs text-rl-text-secondary sm:block">
                   {item.label}
                 </span>
@@ -108,6 +108,9 @@ function AfiliacionesPage() {
 }
 
 export const Route = createFileRoute("/afiliaciones")({
+  // Guard de página: si el admin la apaga, la URL responde 404 de verdad en vez de
+  // seguir viva e indexada. Falla abierta: sin lectura de la base, se muestra.
+  beforeLoad: () => guardPage("afiliaciones"),
   head: () => ({
     meta: [
       { title: "Afiliaciones | runluv® — Solicita información para tu gimnasio" },

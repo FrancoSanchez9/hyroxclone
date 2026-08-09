@@ -33,12 +33,8 @@ export function VolunteerFaqSection() {
     <section className="bg-rl-surface-canvas px-6 py-20 sm:py-24 lg:px-8">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
         <div>
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.26em] text-rl-accent">
-            Antes de registrarte
-          </p>
-          <h2 className="text-[clamp(3rem,6vw,5rem)] leading-[0.9] text-white">
-            Preguntas rápidas
-          </h2>
+          <p className="mb-4 rl-label text-rl-accent-ink">Antes de registrarte</p>
+          <h2 className="rl-display-page text-white">Preguntas rápidas</h2>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-rl-text-secondary sm:text-base">
             Lo esencial para llegar preparado, conocer el proceso y disfrutar tu experiencia con el
             equipo.
@@ -48,11 +44,11 @@ export function VolunteerFaqSection() {
         <div className="border-t border-rl-border-strong">
           {faqs.map((faq, index) => (
             <details key={faq.question} className="group border-b border-rl-border-strong">
-              <summary className="flex min-h-20 cursor-pointer list-none items-center gap-4 py-5 text-left transition-[color] duration-160 marker:hidden hover:text-rl-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rl-accent [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-20 cursor-pointer list-none items-center gap-4 py-5 text-left transition-[color] duration-160 marker:hidden hover:text-rl-accent-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rl-accent-ink [&::-webkit-details-marker]:hidden">
                 <span className="w-8 shrink-0 text-xs font-bold tabular-nums text-rl-text-muted">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="flex-1 text-base font-semibold text-white group-hover:text-rl-accent sm:text-lg">
+                <span className="flex-1 text-base font-semibold text-white group-hover:text-rl-accent-ink sm:text-lg">
                   {faq.question}
                 </span>
                 <ChevronDown

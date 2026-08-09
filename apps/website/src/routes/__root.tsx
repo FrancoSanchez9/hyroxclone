@@ -1,6 +1,20 @@
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { RootLayout } from "@/components/layout/RootLayout";
+import { getPageVisibility } from "@/lib/site-pages";
+// Único lugar que se queda con la constante en vez de derivar la temporada de la base:
+// la ruta raíz no tiene loader y su head se evalúa en cada request de cada ruta, así que
+// una lectura a Supabase aquí quedaría en el camino crítico del SSR de todo el sitio
+// para un texto de meta/JSON-LD que cambia una vez por temporada.
 import { SEASON_NAME, SEASON_START_YEAR } from "@/data/season";
+// Las cifras de temporada (paradas, modalidades) salen de un solo lugar. El módulo
+// no importa nada, justamente para poder consumirse desde aquí sin arrastrar
+// `packages/content` a un ciclo de chunks ni trabajo al SSR de todas las rutas.
+import {
+  QUALIFYING_STOPS,
+  RACE_FORMAT_COUNT,
+  RACE_FORMATS_SENTENCE,
+  SEASON_STOPS,
+} from "@/data/season-facts";
 import "@/globals.css";
 
 // JSON-LD structured data — moved here from the old index.html so it ships in the
@@ -8,17 +22,16 @@ import "@/globals.css";
 const ORGANIZATION_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "https://runluv.mx/#organization",
+  "@id": "https://www.runluv.run/#organization",
   name: "runluv",
   legalName: "runluv®",
-  url: "https://runluv.mx",
-  description:
-    "Experiencia mexicana de running que transforma los autódromos en pistas para corredores de todos los niveles. Modalidades La Última Vuelta, Cada Paso Cuenta, 5K y 10K en Puebla, Guadalajara, León, Monterrey y Ciudad de México.",
+  url: "https://www.runluv.run",
+  description: `Experiencia mexicana de running que transforma los autódromos en pistas para corredores de todos los niveles. Modalidades ${RACE_FORMATS_SENTENCE} en Puebla, Guadalajara, León, Monterrey y Ciudad de México.`,
   slogan: "Resiste hasta el final",
   address: { "@type": "PostalAddress", addressCountry: "MX" },
   contactPoint: {
     "@type": "ContactPoint",
-    email: "contacto@runluv.mx",
+    email: "contacto@runluv.run",
     contactType: "sales",
     areaServed: "MX",
     availableLanguage: "Spanish",
@@ -31,28 +44,35 @@ const ORGANIZATION_SCHEMA = {
     "desarrollo económico urbano mediante eventos",
     "colaboración público-privada en eventos deportivos",
   ],
-  sameAs: [
-    "https://www.linkedin.com/company/runluv",
-    "https://www.instagram.com/runluv.mx",
-    "https://twitter.com/runluvmx",
-    "https://www.youtube.com/@runluv",
-  ],
+  // sameAs es como los buscadores vinculan identidades: declarar aquí un perfil
+  // ajeno le dice a Google que ese contenido pertenece a la marca. Se retiraron dos:
+  // youtube.com/@runluv es el canal de otra persona (RENNIE ROSE) y
+  // twitter.com/runluvmx devuelve 404. Volver a agregarlos SOLO cuando existan y se
+  // haya verificado que son de runluv.
+  sameAs: ["https://www.instagram.com/runluv.mx"],
 };
 
 const WEBSITE_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://runluv.mx/#website",
+  "@id": "https://www.runluv.run/#website",
   name: "runluv®",
-  url: "https://runluv.mx",
-  publisher: { "@id": "https://runluv.mx/#organization" },
+  url: "https://www.runluv.run",
+  publisher: { "@id": "https://www.runluv.run/#organization" },
   inLanguage: "es-MX",
 };
 
-const FAQ_SCHEMA = {
+/**
+ * Función y no constante: evaluarlo al cargar el módulo rompía el build de
+ * producción. Rolldown parte este archivo y packages/content en dos chunks que se
+ * importan mutuamente, y al construir la plantilla `SEASON_NAME` todavía era
+ * undefined — `.toLowerCase()` sobre undefined tumbaba el servidor entero con un
+ * 500 en TODAS las rutas. Diferir la evaluación al render lo evita.
+ */
+const faqSchema = () => ({
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "@id": "https://runluv.mx/#faq",
+  "@id": "https://www.runluv.run/#faq",
   mainEntity: [
     {
       "@type": "Question",
@@ -75,7 +95,7 @@ const FAQ_SCHEMA = {
       name: "¿Qué modalidades existen en runluv®?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "La Última Vuelta (resistencia con eliminación progresiva: completa cada vuelta antes del tiempo límite o quedas eliminado), Cada Paso Cuenta (máxima distancia acumulada en 4 horas) y carreras tradicionales de 5K y 10K. Hay categorías individuales Open y Pro, Doubles, Teams y Corporate Teams.",
+        text: `En cada parada hay ${RACE_FORMAT_COUNT} modalidades: La Última Vuelta (resistencia con eliminación progresiva: completa cada vuelta antes del tiempo límite o quedas eliminado), Cada Paso Cuenta (máxima distancia acumulada en 4 horas) y las carreras tradicionales de 5K y 10K. La Gran Final suma una quinta, LUV Pro, para corredores de nivel competitivo. Dentro de cada modalidad se compite en categorías: Individual Open, Individual Pro, Doubles y Teams en las de resistencia, y por rango de edad en 5K y 10K.`,
       },
     },
     {
@@ -91,7 +111,7 @@ const FAQ_SCHEMA = {
       name: "¿Cuándo y dónde son los eventos runluv®?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: `La ${SEASON_NAME.toLowerCase()} de runluv® inicia en ${SEASON_START_YEAR} con sedes clasificatorias en los autódromos de Puebla, Guadalajara, León y Monterrey, y la Gran Final en el Autódromo Hermanos Rodríguez de la Ciudad de México.`,
+        text: `La ${SEASON_NAME.toLowerCase()} de runluv® son ${SEASON_STOPS} paradas e inicia en ${SEASON_START_YEAR}: ${QUALIFYING_STOPS} sedes clasificatorias en los autódromos de Puebla, Guadalajara, León y Monterrey, y la Gran Final en el Autódromo Hermanos Rodríguez de la Ciudad de México.`,
       },
     },
     {
@@ -103,16 +123,16 @@ const FAQ_SCHEMA = {
       },
     },
   ],
-};
+});
 
 const WEBPAGE_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "@id": "https://runluv.mx/#webpage",
+  "@id": "https://www.runluv.run/#webpage",
   name: "runluv® — Corre los autódromos de México y descubre tu límite",
-  url: "https://runluv.mx",
-  isPartOf: { "@id": "https://runluv.mx/#website" },
-  about: { "@id": "https://runluv.mx/#organization" },
+  url: "https://www.runluv.run",
+  isPartOf: { "@id": "https://www.runluv.run/#website" },
+  about: { "@id": "https://www.runluv.run/#organization" },
   inLanguage: "es-MX",
 };
 
@@ -122,10 +142,21 @@ function RootDocument() {
     <html lang="es" suppressHydrationWarning>
       <head>
         <HeadContent />
-        {/* Aplica el tema light antes del primer paint para evitar parpadeo */}
+        {/*
+          Resuelve el tema antes del primer paint: es lo único que evita el parpadeo,
+          por eso va inline y síncrono en el head y no en un módulo. Tres estados de
+          preferencia, no dos:
+            "light" / "dark" → se estampa el valor guardado tal cual;
+            "system"         → se consulta prefers-color-scheme aquí mismo, en el
+                               mismo tick, así que tampoco parpadea;
+            ausente          → no se estampa nada y manda el dark-first del CSS,
+                               que es el comportamiento que el sitio ya tenía.
+          Los valores desconocidos caen en "ausente" a propósito: un localStorage
+          corrupto no debe poder pintar el sitio de un tema inexistente.
+        */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("rl-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`,
+            __html: `try{var t=localStorage.getItem("rl-theme");if(t==="system")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`,
           }}
         />
         <script
@@ -138,7 +169,7 @@ function RootDocument() {
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema()) }}
         />
         <script
           type="application/ld+json"
@@ -154,6 +185,11 @@ function RootDocument() {
 }
 
 export const Route = createRootRoute({
+  // La visibilidad de páginas se lee aquí y no en cada ruta porque la Navbar y el
+  // Footer viven en RootLayout, fuera de cualquier ruta, y no tienen loader propio.
+  // Además los datos del loader del root se serializan al cliente: al hidratar, la
+  // navegación ya se pinta filtrada sin una segunda consulta desde el navegador.
+  loader: async () => ({ pages: await getPageVisibility() }),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -161,14 +197,12 @@ export const Route = createRootRoute({
       { title: "runluv® — Corre los autódromos de México y descubre tu límite" },
       {
         name: "description",
-        content: `runluv® transforma los autódromos de México en pistas para corredores. Elige tu reto — La Última Vuelta, Cada Paso Cuenta, 5K o 10K — y vive la ${SEASON_NAME.toLowerCase()}: Puebla, Guadalajara, León, Monterrey y la Gran Final en CDMX.`,
+        content: `runluv® transforma los autódromos de México en pistas para corredores. Elige tu reto — ${RACE_FORMATS_SENTENCE} — y vive la ${SEASON_NAME.toLowerCase()} en ${SEASON_STOPS} paradas: Puebla, Guadalajara, León, Monterrey y la Gran Final en CDMX.`,
       },
       { name: "robots", content: "index, follow, max-snippet:-1, max-image-preview:large" },
       // Open Graph — og:url / og:image / twitter:image apuntan temporalmente a
-      // runluv.vercel.app (runluv.mx aún no resuelve). Cambiar de vuelta a
-      // runluv.mx cuando el dominio esté conectado.
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://runluv.vercel.app/" },
+      { property: "og:url", content: "https://www.runluv.run/" },
       { property: "og:site_name", content: "runluv®" },
       { property: "og:locale", content: "es_MX" },
       {
@@ -177,9 +211,9 @@ export const Route = createRootRoute({
       },
       {
         property: "og:description",
-        content: `Running sobre los autódromos de México. Elige tu reto — La Última Vuelta, Cada Paso Cuenta, 5K o 10K — y vive la ${SEASON_NAME.toLowerCase()} con la Gran Final en el Autódromo Hermanos Rodríguez.`,
+        content: `Running sobre los autódromos de México. Elige tu reto — ${RACE_FORMATS_SENTENCE} — y vive la ${SEASON_NAME.toLowerCase()} con la Gran Final en el Autódromo Hermanos Rodríguez.`,
       },
-      { property: "og:image", content: "https://runluv.vercel.app/og-image.jpg" },
+      { property: "og:image", content: "https://www.runluv.run/og-image.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "runluv® — Running sobre los autódromos de México" },
@@ -194,15 +228,16 @@ export const Route = createRootRoute({
         name: "twitter:description",
         content: `Running sobre los autódromos de México. Elige tu reto y vive la ${SEASON_NAME.toLowerCase()}. Resiste hasta el final.`,
       },
-      { name: "twitter:image", content: "https://runluv.vercel.app/og-image.jpg" },
+      { name: "twitter:image", content: "https://www.runluv.run/og-image.jpg" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-      { rel: "canonical", href: "https://runluv.mx/" },
-      // Fonts — self-hosted, preloaded so they're ready before first paint (no FOUT).
+      { rel: "canonical", href: "https://www.runluv.run/" },
+      // Fonts — self-hosted. El preload adelanta la petición; la ausencia de salto
+      // la garantizan las métricas de fallback declaradas en globals.css.
       {
         rel: "preload",
-        href: "/fonts/bebas-neue-latin.woff2",
+        href: "/fonts/big-shoulders-display-latin.woff2",
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",

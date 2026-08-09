@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
-import { Link } from "@tanstack/react-router";
-import { ACCENT } from "@/lib/theme";
+import { ACCENT, ACCENT_INK } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 const bullets = [
   "Sin clasificación previa — todos pueden participar",
@@ -15,8 +15,8 @@ export function WhatIsRunluvSection() {
         <div className="flex flex-col gap-12 lg:flex-row lg:items-stretch lg:gap-16">
           <div className="flex flex-1 flex-col justify-center">
             <h2
-              className="text-[clamp(3.5rem,9vw,7.5rem)] font-normal leading-none tracking-wide text-white uppercase text-balance"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              className="rl-display-hero font-normal tracking-wide text-white uppercase text-balance"
+              style={{ fontFamily: "var(--font-display)" }}
             >
               ¿QUÉ ES{" "}
               <span
@@ -51,9 +51,7 @@ export function WhatIsRunluvSection() {
             />
             <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
             <div className="absolute bottom-4 left-4 right-4">
-              <p className="text-xs font-bold uppercase tracking-widest text-rl-accent">
-                LA EXPERIENCIA RUNLUV®
-              </p>
+              <p className="rl-label text-rl-accent-ink">LA EXPERIENCIA RUNLUV®</p>
             </div>
           </div>
         </div>
@@ -64,14 +62,14 @@ export function WhatIsRunluvSection() {
               runluv® es una experiencia de running que transforma los autódromos en escenarios
               donde corredores de todos los niveles descubren hasta dónde son capaces de llegar.
             </p>
-            <p className="text-base leading-relaxed text-white/55 text-pretty">
+            <p className="text-base leading-relaxed text-white/70 text-pretty">
               A lo largo de la temporada, los participantes eligen el desafío que mejor se adapta a
               su nivel, recorren el circuito y reciben un resultado oficial que marca el inicio del
               siguiente desafío.
             </p>
             <p
-              className="text-lg font-bold uppercase tracking-wide text-rl-accent text-pretty"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              className="text-lg font-bold uppercase tracking-wide text-rl-accent-ink text-pretty"
+              style={{ fontFamily: "var(--font-display)" }}
             >
               Bienvenido a la comunidad runluv®
             </p>
@@ -79,8 +77,11 @@ export function WhatIsRunluvSection() {
             <ul className="flex flex-col gap-3">
               {bullets.map((bullet) => (
                 <li key={bullet} className="flex items-start gap-3">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-rl-accent" aria-hidden="true" />
-                  <span className="text-sm leading-relaxed text-white/70 sm:text-base">
+                  <Check
+                    className="mt-0.5 h-4 w-4 shrink-0 text-rl-accent-ink"
+                    aria-hidden="true"
+                  />
+                  <span className="text-sm leading-relaxed text-white/75 sm:text-base">
                     {bullet}
                   </span>
                 </li>
@@ -88,18 +89,18 @@ export function WhatIsRunluvSection() {
             </ul>
 
             <div className="flex flex-wrap gap-3 pt-2">
-              <Link
+              <PageLink
                 to="/la-carrera"
-                className="inline-flex items-center justify-center h-12 px-7 text-sm font-bold uppercase tracking-widest text-rl-surface-canvas bg-rl-text-primary hover:bg-rl-text-primary/90 transition-[transform,background-color] duration-[160ms] ease-out-strong active:scale-[0.96]"
+                className="inline-flex items-center justify-center h-12 px-7 rl-label text-rl-surface-canvas bg-rl-text-primary hover:bg-rl-text-primary/90 transition-[transform,background-color] duration-[160ms] ease-out-strong active:scale-[0.96]"
               >
                 Descubre la carrera
-              </Link>
-              <Link
+              </PageLink>
+              <PageLink
                 to="/tu-nivel"
-                className="inline-flex items-center justify-center h-12 px-7 text-sm font-bold uppercase tracking-widest text-rl-accent border border-rl-accent/50 hover:border-rl-accent hover:bg-rl-accent/10 transition-[border-color,background-color] duration-[160ms] active:scale-[0.96]"
+                className="inline-flex items-center justify-center h-12 px-7 rl-label text-rl-accent-ink border border-rl-accent-ink/50 hover:border-rl-accent-ink hover:bg-rl-accent-ink/10 transition-[border-color,background-color] duration-[160ms] active:scale-[0.96]"
               >
                 Encuentra tu desafío
-              </Link>
+              </PageLink>
             </div>
           </div>
         </div>
@@ -115,9 +116,9 @@ export function WhatIsRunluvSection() {
                       className="text-5xl uppercase leading-none md:text-6xl"
                       style={
                         word === "RUNLUV®"
-                          ? { fontFamily: "'Bebas Neue', sans-serif", color: ACCENT }
+                          ? { fontFamily: "var(--font-display)", color: ACCENT_INK }
                           : {
-                              fontFamily: "'Bebas Neue', sans-serif",
+                              fontFamily: "var(--font-display)",
                               color: "transparent",
                               WebkitTextStroke:
                                 "1.5px color-mix(in srgb, var(--color-white) 50%, transparent)",

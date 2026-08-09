@@ -1,4 +1,13 @@
+/**
+ * Catálogo de respaldo.
+ *
+ * La fuente de verdad son la tabla `events` de Supabase y `lib/events.ts`; esto
+ * es lo que se muestra si la base no responde, y lo que sembró la migración
+ * 0006. Editar este archivo ya NO cambia el sitio: el catálogo se administra
+ * desde /admin. Sirve para que una caída de la base no deje la home vacía.
+ */
 import { SEASON_EVENT_DATES } from "./season";
+import { SEASON_STOPS, stopsLabel } from "./season-facts";
 
 export interface PriceTier {
   label: string;
@@ -175,42 +184,28 @@ export const upcomingEvents: RunluvEvent[] = [
   },
 ];
 
-export function getNextEvent(now = new Date()): RunluvEvent {
-  const today = now.toISOString().slice(0, 10);
-  return upcomingEvents.find((e) => e.date >= today) ?? upcomingEvents[upcomingEvents.length - 1];
-}
-
 // Season pass — the retention product. Modelled as a RunluvEvent so the existing
 // checkout flow works unchanged (event lookup falls back to this by id).
-// ponytail: price = the 5 early-bird tickets minus a season discount, hardcoded.
 export const seasonPass: RunluvEvent = {
   id: "pase-temporada-2026",
   name: "Pase de Temporada runluv®",
-  city: "5 ciudades",
-  venue: "Las 5 paradas de la temporada",
+  city: `${SEASON_STOPS} ciudades`,
+  venue: `Las ${stopsLabel()} de la temporada`,
   date: upcomingEvents[0].date,
   country: "México",
   categories: [],
   registrationUrl: "/checkout",
   currency: "MXN",
-  tagline: "Una inscripción. Los 5 autódromos. Un ranking.",
+  tagline: `Una inscripción. Los ${SEASON_STOPS} autódromos. Un ranking.`,
   prices: [
     {
       label: "Pase de Temporada",
       price: 3799,
-      note: "Ahorra vs. 5 inscripciones",
+      note: `Ahorra vs. ${SEASON_STOPS} inscripciones`,
       available: true,
     },
   ],
 };
-
-// The 5 circuits of the season, in order — used by the dashboard passport ("5 Circuitos").
-export const seasonCircuits = upcomingEvents.map((e) => ({
-  id: e.id,
-  city: e.city,
-  venue: e.venue,
-  date: e.date,
-}));
 
 export const divisions = [
   {

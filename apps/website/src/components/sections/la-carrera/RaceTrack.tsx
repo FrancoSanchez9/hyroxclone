@@ -25,11 +25,26 @@ function ring(outer: number, inner: number): string {
 }
 
 // Three lanes, outer → inner, brightening toward the center for depth.
+// La rampa deriva del token de relleno en vez de tres hex privados: el lima de
+// relleno es constante en ambos temas, así que las calles se ven igual, pero si
+// el acento de marca cambia la pista lo sigue en lugar de quedarse descolgada.
 const LANES = [
-  { d: ring(184, 154), fill: "#a6cc00" },
-  { d: ring(142, 112), fill: "#c8ee1a" },
-  { d: ring(100, 70), fill: "#e6ff66" },
+  { key: "outer", d: ring(184, 154), fill: "color-mix(in srgb, var(--color-rl-accent) 78%, #000)" },
+  {
+    key: "middle",
+    d: ring(142, 112),
+    fill: "color-mix(in srgb, var(--color-rl-accent) 82%, #919191)",
+  },
+  { key: "inner", d: ring(100, 70), fill: "color-mix(in srgb, var(--color-rl-accent) 58%, #fff)" },
 ];
+
+/**
+ * Tinta constante del gráfico. El corredor, su estela y la bandera de meta
+ * viven ENCIMA de las calles lima, que no se invierten: aquí una tinta oscura
+ * fija es lo correcto, igual que el texto negro sobre un CTA lima. Antes eran
+ * `#0a0a0a` y `#111` sueltos, que se leían como una paleta privada olvidada.
+ */
+const TRACK_INK = "#101204";
 
 const RUNNER_PATH = stadium(127); // center line of the middle lane
 
@@ -76,9 +91,9 @@ export function RaceTrack({ className }: { className?: string }) {
             <feDisplacementMap in="SourceGraphic" in2="n" scale="5" />
           </filter>
           <radialGradient id="rt-runner">
-            <stop offset="0" stopColor="#fff" />
-            <stop offset="0.5" stopColor="#111" />
-            <stop offset="1" stopColor="#111" stopOpacity="0" />
+            <stop offset="0" stopColor="#ffffff" />
+            <stop offset="0.5" stopColor={TRACK_INK} />
+            <stop offset="1" stopColor={TRACK_INK} stopOpacity="0" />
           </radialGradient>
           <filter id="rt-glow" x="-60%" y="-60%" width="220%" height="220%">
             <feGaussianBlur stdDeviation="3" result="b" />
@@ -103,7 +118,7 @@ export function RaceTrack({ className }: { className?: string }) {
         {/* Lanes with rough edge */}
         <g filter="url(#rt-rough)">
           {LANES.map((lane) => (
-            <path key={lane.fill} d={lane.d} fill={lane.fill} fillRule="evenodd" />
+            <path key={lane.key} d={lane.d} fill={lane.fill} fillRule="evenodd" />
           ))}
         </g>
 
@@ -113,7 +128,7 @@ export function RaceTrack({ className }: { className?: string }) {
 
         {/* Checkered start / finish */}
         {FLAG.map((c) => (
-          <rect key={`${c.x}-${c.y}`} x={c.x} y={c.y} width={CELL} height={CELL} fill="#0a0a0a" />
+          <rect key={`${c.x}-${c.y}`} x={c.x} y={c.y} width={CELL} height={CELL} fill={TRACK_INK} />
         ))}
 
         {/* Runner comet */}
@@ -121,7 +136,7 @@ export function RaceTrack({ className }: { className?: string }) {
           <circle
             key={i}
             r={dot.r}
-            fill={i === 0 ? "url(#rt-runner)" : "#111"}
+            fill={i === 0 ? "url(#rt-runner)" : TRACK_INK}
             opacity={dot.opacity}
             filter={i === 0 ? "url(#rt-glow)" : undefined}
             style={reduce ? { transform: `translate(${CX - L}px, ${CY - 127}px)` } : undefined}
@@ -141,13 +156,16 @@ export function RaceTrack({ className }: { className?: string }) {
 
       {/* Crisp HTML label in the hollow center */}
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
+        {/* El hueco central deja ver la página, no la pista: aquí el texto SÍ
+            depende del tema. Con `text-white` fijo el rótulo desaparecía sobre
+            el papel del tema claro y todo el circuito se leía en negativo. */}
         <span
-          className="text-[clamp(1.6rem,4vw,2.8rem)] leading-none tracking-wide text-white uppercase"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          className="rl-display-sub tracking-wide text-rl-text-primary uppercase"
+          style={{ fontFamily: "var(--font-display)" }}
         >
           El circuito
         </span>
-        <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.28em] text-rl-accent sm:text-[10px]">
+        <span className="mt-1 rl-label text-rl-accent-ink sm:text-xs">
           Autódromo · Clase mundial
         </span>
       </div>
