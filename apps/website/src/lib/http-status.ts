@@ -7,19 +7,24 @@
  * Y una página apagada que responde 200 sigue indexada en Google, que es justo lo
  * que apagarla debía evitar.
  *
- * La rama del servidor va detrás de `import.meta.env.SSR`, que Vite reemplaza por
- * una constante: el `import()` de '@tanstack/react-start/server' desaparece del
- * bundle del navegador en vez de arrastrarlo. El try/catch cubre el caso de que no
- * haya contexto de petición (por ejemplo un preload disparado fuera del render).
+ * Se usa `createIsomorphicFn` y no un `import()` detrás de `import.meta.env.SSR`.
+ * Aquel funcionaba —el módulo del servidor no llegaba a ningún chunk del
+ * navegador— pero el especificador seguía apareciendo en el grafo del cliente y la
+ * protección de imports lo marcaba en cada arranque. Con esta forma el plugin de
+ * Start elimina la rama del servidor, y su import con ella, en vez de que dependa
+ * de que la constante se propague bien.
  */
-export async function setNotFoundStatus(): Promise<void> {
-  if (!import.meta.env.SSR) return;
+import { createIsomorphicFn } from "@tanstack/react-start";
+import { setResponseStatus } from "@tanstack/react-start/server";
 
-  try {
-    const { setResponseStatus } = await import("@tanstack/react-start/server");
-    setResponseStatus(404);
-  } catch {
-    // Sin contexto de petición no hay respuesta que marcar; el componente 404 se
-    // pinta igual y no vale la pena romper la navegación por esto.
-  }
-}
+export const setNotFoundStatus = createIsomorphicFn()
+  // En el navegador no hay respuesta HTTP que marcar: la navegación ya ocurrió.
+  .client(() => {})
+  .server(() => {
+    try {
+      setResponseStatus(404);
+    } catch {
+      // Sin contexto de petición no hay respuesta que marcar; el componente 404 se
+      // pinta igual y no vale la pena romper la navegación por esto.
+    }
+  });

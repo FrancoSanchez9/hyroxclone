@@ -134,7 +134,7 @@ export async function guardPage(id: string): Promise<void> {
   const visibility = await getPageVisibility();
   if (isPageVisible(visibility, id)) return;
 
-  await setNotFoundStatus();
+  setNotFoundStatus();
   throw notFound();
 }
 
