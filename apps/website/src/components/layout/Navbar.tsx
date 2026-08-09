@@ -1,16 +1,38 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useLoaderData } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, LogIn, Menu, User, X } from "lucide-react";
 import { navItems, topRightLinks } from "@/data/navigation";
+import { useSession } from "@/lib/auth";
 import { isPageVisible } from "@/lib/site-pages";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/Button";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import logoSrc from "@/assets/logo-mark.webp";
 
+/**
+ * La barra exponía once destinos para un sitio con una sola conversión. Estos
+ * tres son el camino a esa conversión (qué carreras hay, en qué consisten, cómo
+ * llegar listo); el resto se agrupa bajo "Explora" sin perder alcance.
+ */
+const PRIMARY_PAGE_IDS = ["eventos", "la-carrera", "preparacion"];
+/** El CTA de inscripción se identifica por pageId, no por posición. */
+const CTA_PAGE_ID = "eventos";
+
 export function Navbar() {
+  // La sesión arranca en null tanto en SSR como en el primer render del cliente, así
+  // que pintar "Iniciar sesión" y cambiar a "Mi panel" cuando resuelve no produce
+  // mismatch al hidratar. Mientras carga se muestra la opción de entrar, que es la
+  // correcta para quien todavía no tiene cuenta — la mayoría de las visitas.
+  const { session } = useSession();
+  const cuenta = session
+    ? { href: "/dashboard", label: "Mi panel", Icon: User }
+    : { href: "/auth/login", label: "Iniciar sesión", Icon: LogIn };
+
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [exploreOpen, setExploreOpen] = useState(false);
   const mobileDialogRef = useRef<HTMLDialogElement>(null);
+  const exploreRef = useRef<HTMLDivElement>(null);
   const { pathname: currentPath } = useLocation();
 
   // La visibilidad se lee del loader del root porque la Navbar vive fuera de toda
@@ -21,14 +43,53 @@ export function Navbar() {
   const visibleNavItems = navItems.filter((item) => showPage(item.pageId));
   const visibleTopRightLinks = topRightLinks.filter((link) => showPage(link.pageId));
 
+  const primaryNavItems = visibleNavItems.filter(
+    (item) => item.pageId && PRIMARY_PAGE_IDS.includes(item.pageId),
+  );
+  // Secundarios = todo lo que no es primario ni el CTA, en un solo menú. Se
+  // deduplica por href porque "Tu Nivel" del menú y "Tu reto" del cluster
+  // derecho son la misma página con dos nombres.
+  const secondaryNavItems = [
+    ...visibleNavItems.filter((item) => !item.pageId || !PRIMARY_PAGE_IDS.includes(item.pageId)),
+    ...visibleTopRightLinks.filter((link) => link.pageId !== CTA_PAGE_ID),
+  ].filter(
+    (item, i, all) => all.findIndex((other) => (other.href ?? "/") === (item.href ?? "/")) === i,
+  );
+  const ctaLink = visibleTopRightLinks.find((link) => link.pageId === CTA_PAGE_ID);
+
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 8);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // El menú "Explora" se cierra al navegar, con Escape y al salir el foco o el
+  // puntero del grupo: un panel que sobrevive al cambio de ruta se siente roto.
+  useEffect(() => setExploreOpen(false), [currentPath]);
+
+  useEffect(() => {
+    if (!exploreOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setExploreOpen(false);
+      exploreRef.current?.querySelector("button")?.focus();
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (!exploreRef.current?.contains(e.target as Node)) setExploreOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [exploreOpen]);
+
   // Action buttons hide only at the very top of the home hero; visible everywhere else.
   const hideActions = currentPath === "/" && !scrolled;
+
+  const isCurrent = (href?: string) =>
+    !!href && (currentPath === href || currentPath.startsWith(href + "/"));
 
   // On the home page, clicking the logo while scrolled returns to top instead of
   // reloading the route.
@@ -61,7 +122,7 @@ export function Navbar() {
       />
       <header
         className={cn(
-          "fixed top-0 left-0 right-0 z-40 transition-[background-color,box-shadow,border-color] duration-200",
+          "fixed top-0 left-0 right-0 z-40 transition-[background-color,box-shadow,border-color] duration-150",
           scrolled && "shadow-lg shadow-rl-black/60",
         )}
         style={
@@ -95,68 +156,105 @@ export function Navbar() {
           </Link>
 
           <div className="hidden md:flex items-center gap-0.5">
-            {visibleNavItems.map((item) => {
-              const isActive = item.href
-                ? currentPath === item.href || currentPath.startsWith(item.href + "/")
-                : false;
-              return (
-                <Link
-                  key={item.label}
-                  to={item.href ?? "/"}
-                  aria-current={isActive ? "page" : undefined}
+            {primaryNavItems.map((item) => (
+              <Link
+                key={item.label}
+                to={item.href ?? "/"}
+                aria-current={isCurrent(item.href) ? "page" : undefined}
+                className={cn(
+                  "relative px-3 py-2 text-sm transition-colors duration-150 uppercase tracking-wide font-semibold focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2",
+                  isCurrent(item.href)
+                    ? "text-white after:absolute after:bottom-0 after:left-3 after:right-3 after:h-px after:bg-white"
+                    : "text-white/60 hover:text-white",
+                )}
+              >
+                {item.label}
+              </Link>
+            ))}
+
+            {secondaryNavItems.length > 0 && (
+              <div ref={exploreRef} className="relative">
+                <button
+                  type="button"
+                  aria-expanded={exploreOpen}
+                  aria-controls="nav-explore-menu"
+                  onClick={() => setExploreOpen((open) => !open)}
                   className={cn(
-                    "relative px-3 py-2 text-sm transition-colors duration-150 uppercase tracking-wide font-semibold focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2",
-                    isActive
-                      ? "text-white after:absolute after:bottom-0 after:left-3 after:right-3 after:h-px after:bg-white"
+                    "relative inline-flex min-h-11 items-center gap-1.5 px-3 py-2 text-sm uppercase tracking-wide font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2",
+                    exploreOpen || secondaryNavItems.some((item) => isCurrent(item.href))
+                      ? "text-white"
                       : "text-white/60 hover:text-white",
                   )}
                 >
-                  {item.label}
-                </Link>
-              );
-            })}
+                  Explora
+                  <ChevronDown
+                    size={14}
+                    aria-hidden="true"
+                    className={cn(
+                      "transition-transform duration-150 ease-out-strong",
+                      exploreOpen && "rotate-180",
+                    )}
+                  />
+                </button>
+
+                {exploreOpen && (
+                  <div
+                    id="nav-explore-menu"
+                    className="absolute left-0 top-full z-50 mt-2 flex w-56 flex-col border border-rl-border-subtle bg-rl-surface-overlay py-1 shadow-lg"
+                  >
+                    {secondaryNavItems.map((item) => (
+                      <Link
+                        key={item.href ?? item.label}
+                        to={item.href ?? "/"}
+                        aria-current={isCurrent(item.href) ? "page" : undefined}
+                        onClick={() => setExploreOpen(false)}
+                        className={cn(
+                          "px-4 py-2.5 text-sm font-semibold uppercase tracking-wide transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white",
+                          isCurrent(item.href)
+                            ? "text-rl-accent-ink"
+                            : "text-white/70 hover:bg-white/5 hover:text-white",
+                        )}
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+
+                    {/* Separado del resto: no es un destino de contenido, es la
+                        puerta a la cuenta. Antes no existía en ninguna parte de la
+                        barra, así que quien se registraba no tenía forma de llegar
+                        a su panel desde la navegación. */}
+                    <Link
+                      to={cuenta.href}
+                      onClick={() => setExploreOpen(false)}
+                      className="mt-1 flex items-center gap-2 border-t border-rl-border-subtle px-4 py-2.5 text-sm font-semibold uppercase tracking-wide text-white/70 transition-colors duration-150 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
+                    >
+                      <cuenta.Icon size={14} aria-hidden="true" />
+                      {cuenta.label}
+                    </Link>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Right cluster: acciones + toggle de tema + menú móvil */}
           <div className="flex shrink-0 items-center gap-2">
-            {/* Action buttons — hidden only at the top of the home hero */}
-            <div
-              className={cn(
-                "hidden items-center gap-2 transition-[opacity,transform] duration-220 ease-out-strong md:flex",
-                hideActions
-                  ? "pointer-events-none -translate-y-2 opacity-0"
-                  : "translate-y-0 opacity-100",
-              )}
-              inert={hideActions}
-            >
-              {/* Estos tres van sueltos en el JSX (estilos distintos), así que se
-                  condicionan uno a uno: si no, se escaparían del filtro. */}
-              {showPage("tu-nivel") && (
-                <Link
-                  to="/tu-nivel"
-                  className="px-4 py-2 text-xs font-bold uppercase tracking-widest text-rl-accent-ink border border-rl-accent-ink/50 transition-[background-color,border-color,transform] duration-[160ms] ease-out-strong hover:bg-rl-accent-ink/10 hover:border-rl-accent-ink active:scale-[0.96]"
-                >
-                  Tu reto
-                </Link>
-              )}
-              {showPage("ranking") && (
-                <Link
-                  to="/ranking"
-                  className="px-4 py-2 text-xs font-bold uppercase tracking-widest text-white/80 border border-white/25 transition-[background-color,border-color,color,transform] duration-[160ms] ease-out-strong hover:border-white hover:text-white active:scale-[0.96]"
-                >
-                  Ranking
-                </Link>
-              )}
-              {showPage("eventos") && (
-                <Link
-                  to="/eventos"
-                  className="btn-sheen px-5 py-2 text-xs font-bold uppercase tracking-widest text-black bg-rl-accent transition-[filter,transform] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
-                  style={{ boxShadow: "0 0 24px rgba(212,255,0,0.25)" }}
-                >
-                  Inscripciones
-                </Link>
-              )}
-            </div>
+            {/* Única acción de la barra: la conversión. Lo demás vive en "Explora". */}
+            {ctaLink && (
+              <div
+                className={cn(
+                  "hidden transition-[opacity,transform] duration-150 ease-out-strong md:block",
+                  hideActions
+                    ? "pointer-events-none -translate-y-2 opacity-0"
+                    : "translate-y-0 opacity-100",
+                )}
+                inert={hideActions}
+              >
+                <Button as={Link} to={ctaLink.href} variant="accent" size="md" className="text-xs">
+                  {ctaLink.label}
+                </Button>
+              </div>
+            )}
 
             <ThemeToggle />
             <button
@@ -231,23 +329,30 @@ export function Navbar() {
                   </Link>
                 ))}
 
+                <Link
+                  to={cuenta.href}
+                  onClick={closeMobileMenu}
+                  className="flex min-h-14 items-center gap-2.5 border-b border-white/10 px-6 py-4 text-base font-semibold uppercase tracking-wide text-white/70 transition-colors duration-150 hover:text-white"
+                >
+                  <cuenta.Icon size={18} aria-hidden="true" />
+                  {cuenta.label}
+                </Link>
+
                 <div className="px-6 pt-6 pb-8 flex flex-col gap-3">
                   {visibleTopRightLinks.map((link) => (
-                    <Link
+                    <Button
                       key={link.label}
+                      as={Link}
                       to={link.href}
                       onClick={closeMobileMenu}
-                      className={cn(
-                        "min-h-12 px-5 py-3 text-center text-sm font-bold uppercase tracking-widest transition-[filter,background-color,border-color,transform] duration-[160ms] active:scale-[0.96]",
-                        // El botón sólido es "Inscripciones"; se identifica por su
-                        // pageId y no por su posición, que cambia al filtrar.
-                        link.pageId === "eventos"
-                          ? "bg-rl-accent text-black hover:brightness-95"
-                          : "border border-rl-accent-ink/50 text-rl-accent-ink hover:bg-rl-accent-ink/10",
-                      )}
+                      size="lg"
+                      // El botón sólido es "Inscripciones"; se identifica por su
+                      // pageId y no por su posición, que cambia al filtrar.
+                      variant={link.pageId === CTA_PAGE_ID ? "accent" : "accent-outline"}
+                      className="w-full text-sm"
                     >
                       {link.label}
-                    </Link>
+                    </Button>
                   ))}
                 </div>
               </div>
