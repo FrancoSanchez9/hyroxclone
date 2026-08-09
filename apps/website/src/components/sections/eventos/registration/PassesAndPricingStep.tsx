@@ -4,7 +4,7 @@ import { type RunluvEvent } from "@/data/events";
 import { cn } from "@/lib/utils";
 
 import { MAX_PASSES } from "@/components/sections/eventos/registration/shared";
-import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
+import { ACCENT_INK, EASE } from "@/lib/theme";
 
 export function PassesAndPricingStep({
   event,
@@ -22,7 +22,7 @@ export function PassesAndPricingStep({
   return (
     <>
       <div>
-        <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-white/50">
+        <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-white/60">
           Paso 3 — ¿Cuántos pases?
         </p>
         <div className="inline-flex items-center border border-white/15 bg-white/3">
@@ -67,13 +67,13 @@ export function PassesAndPricingStep({
             <Plus size={20} />
           </m.button>
         </div>
-        <p className="mt-2 text-[11px] text-white/50">Máximo {MAX_PASSES} pases por compra.</p>
+        <p className="mt-2 text-xs text-white/60">Máximo {MAX_PASSES} pases por compra.</p>
       </div>
 
       {/* Precios — solo al final del flujo */}
       {event.prices && (
         <div>
-          <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-white/50">
+          <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-white/60">
             Precios
           </p>
           <div className="flex flex-col gap-2">
@@ -96,14 +96,13 @@ export function PassesAndPricingStep({
               >
                 {tier.available && (
                   <span
-                    className="pointer-events-none absolute inset-y-0 left-0 w-1"
-                    style={{ background: ACCENT_INK }}
+                    className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-rl-accent-ink"
                     aria-hidden="true"
                   />
                 )}
                 <div>
                   <p className="text-sm font-bold text-white">{tier.label}</p>
-                  {tier.note && <p className="mt-0.5 text-[11px] text-white/50">{tier.note}</p>}
+                  {tier.note && <p className="mt-0.5 text-xs text-white/60">{tier.note}</p>}
                 </div>
                 <div className="text-right">
                   <p
@@ -115,13 +114,13 @@ export function PassesAndPricingStep({
                   {tier.available ? (
                     <p className="mt-0.5 flex items-center justify-end gap-1 text-[10px] font-bold uppercase tracking-wider text-rl-accent-ink">
                       <span
-                        className="h-1.5 w-1.5 animate-pulse rounded-full"
-                        style={{ background: ACCENT }}
+                        className="h-1.5 w-1.5 animate-pulse rounded-full bg-rl-accent"
+                        aria-hidden="true"
                       />
                       Disponible
                     </p>
                   ) : (
-                    <p className="mt-0.5 text-[10px] uppercase tracking-wider text-white/50">
+                    <p className="mt-0.5 text-xs uppercase tracking-wider text-white/60">
                       No disponible
                     </p>
                   )}
@@ -146,7 +145,7 @@ export function PassesAndPricingStep({
             style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT_INK }}
           >
             ${(activeTier.price * quantity).toLocaleString("es-MX")}
-            <span className="ml-1 text-sm text-white/50">{event.currency}</span>
+            <span className="ml-1 text-sm text-white/60">{event.currency}</span>
           </span>
         </div>
       )}

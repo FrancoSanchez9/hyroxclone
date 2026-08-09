@@ -24,7 +24,7 @@ const rules = [
 export function RulesSection() {
   return (
     <section
-      className="w-full py-20 md:py-28"
+      className="rl-deferred-section w-full py-20 md:py-28"
       style={{
         background: "var(--color-rl-surface-subtle)",
         backgroundImage:
@@ -59,7 +59,7 @@ export function RulesSection() {
             >
               <div
                 className="flex h-11 w-11 items-center justify-center"
-                style={{ background: "rgba(212,255,0,0.12)" }}
+                style={{ background: "rgb(var(--color-rl-accent-rgb) / 0.12)" }}
               >
                 <rule.Icon className="h-5 w-5" style={{ color: ACCENT_INK }} aria-hidden="true" />
               </div>
@@ -69,7 +69,7 @@ export function RulesSection() {
               >
                 {rule.title}
               </h3>
-              <p className="text-sm leading-relaxed text-white/55">{rule.body}</p>
+              <p className="text-sm leading-relaxed text-white/70">{rule.body}</p>
             </m.div>
           ))}
         </div>

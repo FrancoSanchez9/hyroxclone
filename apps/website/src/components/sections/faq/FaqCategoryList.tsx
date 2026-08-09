@@ -41,7 +41,9 @@ export function FaqCategoryList({
                   style={{
                     fontFamily: "'Bebas Neue', sans-serif",
                     color: "transparent",
-                    WebkitTextStroke: "1.5px rgba(212,255,0,0.65)",
+                    // El numeral es tinta, no relleno: sigue a `accent-ink-rgb`
+                    // para que se oscurezca sobre papel en vez de desaparecer.
+                    WebkitTextStroke: "1.5px rgb(var(--color-rl-accent-ink-rgb) / 0.65)",
                   }}
                 >
                   {String(categoryIndex + 1).padStart(2, "0")}

@@ -28,6 +28,17 @@
    invierte a tinta. */
 :root {
   --rl-invertible-white: #ffffff;
+
+  /* Canales sueltos del acento, para componer alfas sin repetir el literal:
+     `rgb(var(--color-rl-accent-rgb) / 0.25)`. Se declaran FUERA de `@theme` a
+     propósito: dentro, Tailwind generaría utilidades basura (`bg-rl-accent-rgb`)
+     a partir de un valor que no es un color.
+     - `-accent-rgb` es RELLENO: constante en ambos temas, igual que
+       `--color-rl-accent`. Úsalo para halos, washes y gradientes lima.
+     - `-accent-ink-rgb` es TINTA: sigue a `--color-rl-accent-ink` y se oscurece
+       en light. Úsalo cuando el alfa pinta texto, bordes o rings. */
+  --color-rl-accent-rgb: 212 255 0;
+  --color-rl-accent-ink-rgb: 212 255 0;
 }
 
 @theme {
@@ -67,6 +78,35 @@
   --color-rl-border-strong: rgba(255, 255, 255, 0.28);
   --color-rl-focus: rgba(255, 255, 255, 0.92);
 
+  /* ── ESTADOS ────────────────────────────────────────────────────────────────
+     Tres roles, no tres colores sueltos. Cada estado tiene dos tokens:
+
+     - `rl-danger` / `rl-warning` / `rl-success` son TINTA: texto de error,
+       iconos, bordes, rings. Requisito: ≥4.5:1 sobre las CUATRO superficies del
+       tema oscuro (canvas #000, subtle #0a0a0a, raised #111, overlay #1a1a1a) y
+       sobre las tres del claro. Los `red-400`/`red-300` de Tailwind que había
+       suelto daban 2.47:1 y 1.70:1 sobre papel — por eso existen estos.
+     - `…-surface` es FONDO SUAVE para bloques de aviso en formularios. Es un
+       alfa del propio estado, así que se compone sobre cualquier superficie sin
+       hardcodear el fondo de debajo.
+
+     Para un relleno sólido (badge destructivo) no hace falta token nuevo:
+     `bg-rl-danger text-rl-surface-canvas` da 8.65:1 en oscuro y 5.85:1 en claro,
+     porque el canvas es lo que se invierte y el estado también.
+
+     Ratios del tema oscuro (canvas / subtle / raised / overlay):
+       danger  #ff8080 → 8.65 / 8.16 / 7.78 / 7.17
+       warning #ffc94d → 13.71 / 12.93 / 12.33 / 11.37
+       success #3ddc97 → 11.88 / 11.20 / 10.68 / 9.85
+     La tinta sobre su propia `…-surface` (el peor caso, sobre overlay):
+       danger 5.70 · warning 8.23 · success 7.40. */
+  --color-rl-danger: #ff8080;
+  --color-rl-danger-surface: rgba(255, 128, 128, 0.14);
+  --color-rl-warning: #ffc94d;
+  --color-rl-warning-surface: rgba(255, 201, 77, 0.14);
+  --color-rl-success: #3ddc97;
+  --color-rl-success-surface: rgba(61, 220, 151, 0.14);
+
   --font-display: "Bebas Neue", sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
 
@@ -99,6 +139,8 @@
      Se lee como el lima de la marca en versión tinta, no como otro color.
      `--color-rl-accent` NO se toca: el CTA lima sigue siendo lima. */
   --color-rl-accent-ink: #5a6b00;
+  /* Los canales sueltos siguen a su token: el relleno no se mueve, la tinta sí. */
+  --color-rl-accent-ink-rgb: 90 107 0;
 
   --color-rl-surface-canvas: #f2f3ea;
   --color-rl-surface-subtle: #e9ebdf;
@@ -106,10 +148,29 @@
   --color-rl-surface-overlay: #ffffff;
   --color-rl-text-primary: #101204;
   --color-rl-text-secondary: rgba(16, 18, 4, 0.72);
-  --color-rl-text-muted: rgba(16, 18, 4, 0.54);
+  /* El alfa 0.54 que había aquí daba 3.93:1 sobre canvas, 3.85:1 sobre subtle y
+     4.05:1 sobre raised: el token que se llama "muted" no llegaba al mínimo AA,
+     con 30 usos repartidos en 15 archivos. A 0.62 pasa con margen en las tres:
+     5.11:1 canvas · 4.97:1 subtle · 5.31:1 raised. El token oscuro (0.56 sobre
+     negro) ya cumplía y se deja intacto. */
+  --color-rl-text-muted: rgba(16, 18, 4, 0.62);
   --color-rl-border-subtle: rgba(16, 18, 4, 0.13);
   --color-rl-border-strong: rgba(16, 18, 4, 0.3);
   --color-rl-focus: rgba(16, 18, 4, 0.92);
+
+  /* Estados en tinta oscura: mismo criterio, ≥4.5:1 sobre las tres superficies
+     del papel (canvas #f2f3ea / subtle #e9ebdf / raised #ffffff).
+       danger  #a3261d → 6.59 / 6.11 / 7.36
+       warning #7a4a00 → 6.69 / 6.20 / 7.48
+       success #0f6b3f → 5.88 / 5.45 / 6.57
+     La tinta sobre su propia `…-surface` (peor caso, sobre canvas):
+       danger 5.60 · warning 5.77 · success 5.09. */
+  --color-rl-danger: #a3261d;
+  --color-rl-danger-surface: rgba(163, 38, 29, 0.1);
+  --color-rl-warning: #7a4a00;
+  --color-rl-warning-surface: rgba(122, 74, 0, 0.1);
+  --color-rl-success: #0f6b3f;
+  --color-rl-success-surface: rgba(15, 107, 63, 0.1);
 
   /* Layered elevation shadows — warm-tinted, soft, physically plausible.
      Referenced by the light overrides below so every raised surface lifts
@@ -135,6 +196,7 @@
   --color-rl-white: #ffffff;
   --color-rl-muted: #666666;
   --color-rl-accent-ink: #d4ff00;
+  --color-rl-accent-ink-rgb: 212 255 0;
   --color-rl-border: rgba(255, 255, 255, 0.08);
   --color-rl-surface-canvas: #000000;
   --color-rl-surface-subtle: #0a0a0a;
@@ -146,13 +208,70 @@
   --color-rl-border-subtle: rgba(255, 255, 255, 0.12);
   --color-rl-border-strong: rgba(255, 255, 255, 0.28);
   --color-rl-focus: rgba(255, 255, 255, 0.92);
+  --color-rl-danger: #ff8080;
+  --color-rl-danger-surface: rgba(255, 128, 128, 0.14);
+  --color-rl-warning: #ffc94d;
+  --color-rl-warning-surface: rgba(255, 201, 77, 0.14);
+  --color-rl-success: #3ddc97;
+  --color-rl-success-surface: rgba(61, 220, 151, 0.14);
 }
 
-/* Texturas y superficies con blancos literales — variante light. */
-[data-theme="light"] .texture-dots {
+/* Simétrico de `.stay-dark`: superficies que deben leerse como papel aunque el
+   tema ambiente sea oscuro (heros invertidos, hojas de impresión, tarjetas de
+   producto sobre blanco). No se prefija con `[data-theme="dark"]` porque el tema
+   oscuro es el default y no estampa atributo: la regla vale siempre y en tema
+   claro simplemente reafirma los mismos valores.
+   Antes esto se resolvía fijando `#ffffff` en un style inline, que pinta el
+   fondo pero NO abre scope de tokens: cualquier hijo con `text-rl-text-primary`
+   seguía renderizando blanco sobre blanco. Redeclarar los 15 tokens lo arregla
+   de raíz, incluido `--color-white` (misma sutileza que en `.stay-dark`: se
+   resuelve una sola vez en :root y se hereda ya sustituido, así que mover
+   `--rl-invertible-white` no basta). */
+.stay-light {
+  --rl-invertible-white: #101204;
+  --color-white: #101204;
+  --color-rl-black: #ffffff;
+  --color-rl-dark: #f2f3ea;
+  --color-rl-card: #ffffff;
+  --color-rl-card2: #fbfcf7;
+  --color-rl-white: #101204;
+  --color-rl-muted: #7c8172;
+  --color-rl-accent-ink: #5a6b00;
+  --color-rl-accent-ink-rgb: 90 107 0;
+  --color-rl-border: rgba(16, 18, 4, 0.12);
+  --color-rl-surface-canvas: #f2f3ea;
+  --color-rl-surface-subtle: #e9ebdf;
+  --color-rl-surface-raised: #ffffff;
+  --color-rl-surface-overlay: #ffffff;
+  --color-rl-text-primary: #101204;
+  --color-rl-text-secondary: rgba(16, 18, 4, 0.72);
+  --color-rl-text-muted: rgba(16, 18, 4, 0.62);
+  --color-rl-border-subtle: rgba(16, 18, 4, 0.13);
+  --color-rl-border-strong: rgba(16, 18, 4, 0.3);
+  --color-rl-focus: rgba(16, 18, 4, 0.92);
+  --color-rl-danger: #a3261d;
+  --color-rl-danger-surface: rgba(163, 38, 29, 0.1);
+  --color-rl-warning: #7a4a00;
+  --color-rl-warning-surface: rgba(122, 74, 0, 0.1);
+  --color-rl-success: #0f6b3f;
+  --color-rl-success-surface: rgba(15, 107, 63, 0.1);
+
+  /* La elevación del papel también entra al scope: sin esto, una card dentro de
+     un `.stay-light` en tema oscuro flotaría sin sombra. */
+  --rl-shadow-sm: 0 1px 2px rgba(16, 18, 4, 0.04), 0 2px 8px rgba(16, 18, 4, 0.05);
+  --rl-shadow-md: 0 1px 2px rgba(16, 18, 4, 0.04), 0 10px 30px rgba(16, 18, 4, 0.08);
+  --rl-shadow-lg: 0 2px 4px rgba(16, 18, 4, 0.05), 0 24px 60px rgba(16, 18, 4, 0.1);
+}
+
+/* Texturas y superficies con blancos literales — variante light. Cada regla
+   lista también su forma `.stay-light …` para que un subárbol forzado a papel
+   dentro del tema oscuro reciba exactamente el mismo tratamiento. */
+[data-theme="light"] .texture-dots,
+.stay-light .texture-dots {
   background-image: radial-gradient(circle, rgba(16, 18, 4, 0.14) 1px, transparent 1px);
 }
-[data-theme="light"] .texture-lines {
+[data-theme="light"] .texture-lines,
+.stay-light .texture-lines {
   background-image: repeating-linear-gradient(
     0deg,
     transparent,
@@ -161,7 +280,8 @@
     rgba(16, 18, 4, 0.06) 40px
   );
 }
-[data-theme="light"] .texture-cross {
+[data-theme="light"] .texture-cross,
+.stay-light .texture-cross {
   background-image:
     repeating-linear-gradient(
       0deg,
@@ -178,7 +298,8 @@
       rgba(16, 18, 4, 0.05) 32px
     );
 }
-[data-theme="light"] .texture-diagonal {
+[data-theme="light"] .texture-diagonal,
+.stay-light .texture-diagonal {
   background-image: repeating-linear-gradient(
     45deg,
     transparent,
@@ -187,28 +308,32 @@
     rgba(16, 18, 4, 0.04) 7px
   );
 }
-[data-theme="light"] .texture-border-grid {
-  background-image:
-    linear-gradient(rgba(16, 18, 4, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(16, 18, 4, 0.06) 1px, transparent 1px);
-  background-size: 80px 80px;
-}
 /* In light mode a "glow" makes no physical sense — a lifted surface casts a
    shadow, it doesn't emit light. Remap the glow utilities to soft elevation. */
-[data-theme="light"] .glow-white {
+[data-theme="light"] .glow-white,
+.stay-light .glow-white {
   box-shadow: var(--rl-shadow-md);
 }
-[data-theme="light"] .glow-white-sm {
+[data-theme="light"] .glow-white-sm,
+.stay-light .glow-white-sm {
   box-shadow: var(--rl-shadow-sm);
 }
 /* Lime ambient glow reads as a dirty smudge on white — soften it to a faint
-   tinted lift so accent cards still feel special without the halo. */
-[data-theme="light"] .glow-accent {
+   tinted lift so accent cards still feel special without the halo. Las cuatro
+   intensidades colapsan a dos niveles de elevación: sobre papel la diferencia
+   entre un halo de 24px y uno de 60px no existe, sólo el tamaño de la sombra. */
+[data-theme="light"] .glow-accent,
+[data-theme="light"] .glow-accent-md,
+.stay-light .glow-accent,
+.stay-light .glow-accent-md {
   box-shadow:
     0 10px 30px rgba(16, 18, 4, 0.08),
     0 0 0 1px rgba(120, 140, 0, 0.14);
 }
-[data-theme="light"] .glow-accent-sm {
+[data-theme="light"] .glow-accent-sm,
+[data-theme="light"] .glow-accent-strong,
+.stay-light .glow-accent-sm,
+.stay-light .glow-accent-strong {
   box-shadow:
     0 4px 16px rgba(16, 18, 4, 0.07),
     0 0 0 1px rgba(120, 140, 0, 0.16);
@@ -219,15 +344,18 @@
    llevan tinta encima — botones, badges, chips activos — y deja fuera los
    adornos sin texto (puntos de 2px, la barra de progreso de scroll), donde un
    anillo inset se vería como un borde sucio. */
-[data-theme="light"] .bg-rl-accent.text-black {
+[data-theme="light"] .bg-rl-accent.text-black,
+.stay-light .bg-rl-accent.text-black {
   box-shadow: inset 0 0 0 1px rgba(90, 107, 0, 0.35);
 }
 
 /* Every <Card> (and any surface opting in) lifts off the warm paper canvas. */
-[data-theme="light"] .rl-surface-card {
+[data-theme="light"] .rl-surface-card,
+.stay-light .rl-surface-card {
   box-shadow: var(--rl-shadow-sm);
 }
-[data-theme="light"] .glass-panel {
+[data-theme="light"] .glass-panel,
+.stay-light .glass-panel {
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(16, 18, 4, 0.1);
   box-shadow:
@@ -235,7 +363,8 @@
     var(--rl-shadow-lg);
 }
 /* Logo mark ships white for the dark theme; flip it to ink on the light nav. */
-[data-theme="light"] .rl-logo {
+[data-theme="light"] .rl-logo,
+.stay-light .rl-logo {
   filter: brightness(0) saturate(100%) invert(6%) sepia(18%) saturate(1200%) hue-rotate(30deg)
     brightness(96%);
 }
@@ -294,7 +423,14 @@
     outline-offset: 2px;
   }
 
-  /* Respect user's motion preferences */
+  /* Respect user's motion preferences.
+     La regla global sigue siendo la red de seguridad para cualquier animación
+     nueva: colapsa las de entrada a su estado final, que es lo correcto para
+     algo que sólo corre una vez. Pero aplicada a una animación INFINITA no la
+     detiene: la congela en el keyframe donde la sorprendió el corte, que puede
+     ser cualquiera (el marquee a mitad de desplazamiento, el blob a 60px de su
+     sitio, el hero-glow a opacidad 0.4). Por eso las de bucle se apagan una por
+     una con `animation: none`, que sí las devuelve a su estado declarado. */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -303,6 +439,18 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
+    }
+
+    .aurora-a,
+    .aurora-b,
+    .aurora-c,
+    .animate-marquee,
+    .animate-blob,
+    .animate-blob-slow,
+    .animate-line-sweep,
+    .animate-scroll-cue,
+    .hero-glow {
+      animation: none !important;
     }
   }
 
@@ -361,42 +509,6 @@
     z-index: 1;
   }
 
-  /* ── DOT GRID TEXTURE ── */
-  .texture-dots {
-    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
-
-  /* ── LINE GRID TEXTURE ── */
-  .texture-lines {
-    background-image: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 39px,
-      rgba(255, 255, 255, 0.04) 39px,
-      rgba(255, 255, 255, 0.04) 40px
-    );
-  }
-
-  /* ── CROSS HATCH ── */
-  .texture-cross {
-    background-image:
-      repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 31px,
-        rgba(255, 255, 255, 0.03) 31px,
-        rgba(255, 255, 255, 0.03) 32px
-      ),
-      repeating-linear-gradient(
-        90deg,
-        transparent,
-        transparent 31px,
-        rgba(255, 255, 255, 0.03) 31px,
-        rgba(255, 255, 255, 0.03) 32px
-      );
-  }
-
   /* ── DIAGONAL LINES ── */
   .texture-diagonal {
     background-image: repeating-linear-gradient(
@@ -417,14 +529,6 @@
       transparent 1px,
       transparent 3px
     );
-  }
-
-  /* ── BORDER GRID (structural texture via box) ── */
-  .texture-border-grid {
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-    background-size: 80px 80px;
   }
 
   /* ── WHITE GLOW ── */
@@ -483,10 +587,13 @@
     border-radius: 9999px;
     filter: blur(80px);
     pointer-events: none;
-    will-change: transform, opacity;
+    /* Sin `will-change`: animar transform/opacity ya promueve la capa mientras
+       dura la animación. Declararlo en reposo mantenía las doce capas de
+       blur(80px) del home promovidas al compositor indefinidamente (~100 MB de
+       GPU estables sin que nada se mueva). */
   }
   .aurora-a {
-    background: radial-gradient(circle, rgba(212, 255, 0, 0.32), transparent 65%);
+    background: radial-gradient(circle, rgb(var(--color-rl-accent-rgb) / 0.32), transparent 65%);
     animation: aurora-drift-a 18s ease-in-out infinite;
   }
   .aurora-b {
@@ -513,12 +620,27 @@
     }
   }
 
-  /* ── ACCENT GLOWS ── */
+  /* ── ACCENT GLOWS ──────────────────────────────────────────────────────────
+     Cuatro intensidades, una por cada halo que existía como `boxShadow` inline
+     repartido por la app. Ordenadas de más difusa a más concentrada:
+       .glow-accent         60px / 0.14 — atmósfera detrás de una card grande
+       .glow-accent-md      40px / 0.25 — el halo del CTA lima (el más usado)
+       .glow-accent-sm      28px / 0.22 — botón secundario, chip, badge
+       .glow-accent-strong  24px / 0.55 — punto o pastilla lima de pocos px, que
+                                          necesita el halo casi sólido para leerse
+     El alfa se compone sobre `--color-rl-accent-rgb`, no sobre el literal, para
+     que el halo siga al token si el acento cambia. */
   .glow-accent {
-    box-shadow: 0 0 60px rgba(212, 255, 0, 0.14);
+    box-shadow: 0 0 60px rgb(var(--color-rl-accent-rgb) / 0.14);
+  }
+  .glow-accent-md {
+    box-shadow: 0 0 40px rgb(var(--color-rl-accent-rgb) / 0.25);
   }
   .glow-accent-sm {
-    box-shadow: 0 0 28px rgba(212, 255, 0, 0.22);
+    box-shadow: 0 0 28px rgb(var(--color-rl-accent-rgb) / 0.22);
+  }
+  .glow-accent-strong {
+    box-shadow: 0 0 24px rgb(var(--color-rl-accent-rgb) / 0.55);
   }
 
   /* ── BUTTON SHEEN — a light streak crosses the CTA on hover ── */
@@ -558,7 +680,7 @@
     z-index: 2;
     background: radial-gradient(
       420px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(212, 255, 0, 0.14),
+      rgb(var(--color-rl-accent-rgb) / 0.14),
       transparent 55%
     );
     opacity: 0;

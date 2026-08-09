@@ -18,6 +18,11 @@
  * otro modo el interruptor se sentiría roto durante el viaje de red. Si la
  * escritura falla, se revierte y se avisa: el estado visible siempre termina
  * coincidiendo con lo que guardó la base.
+ *
+ * DECISIÓN PENDIENTE DEL CLIENTE: sin breakpoints propios. Falta decidir si el
+ * panel es sólo de escritorio; esta pantalla es una columna de interruptores
+ * (`max-w-2xl`), así que no desborda el documento en móvil. No rediseñar hasta
+ * tener esa decisión.
  */
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -38,8 +43,13 @@ function Switch({ on }: { on: boolean }) {
       aria-hidden="true"
     >
       <span
-        className="absolute top-0.5 h-5 w-5 rounded-full bg-black transition-transform duration-200 ease-out-strong"
-        style={{ transform: on ? "translateX(1.45rem)" : "translateX(0.125rem)" }}
+        // Sobre el relleno lima el pomo va en tinta oscura; apagado, sobre el
+        // riel translúcido, tiene que seguir el lienzo del tema.
+        className="absolute top-0.5 h-5 w-5 rounded-full transition-transform duration-200 ease-out-strong"
+        style={{
+          transform: on ? "translateX(1.45rem)" : "translateX(0.125rem)",
+          background: on ? "var(--color-black)" : "var(--color-rl-surface-canvas)",
+        }}
       />
     </span>
   );
@@ -131,17 +141,17 @@ export function SectionsPanel() {
 
   if (error) {
     return (
-      <div className="flex flex-col items-start gap-4 border border-red-500/30 bg-red-500/5 p-6">
-        <p className="flex items-center gap-2 text-sm text-red-300">
-          <AlertTriangle className="h-4 w-4 shrink-0" />
+      <div className="flex flex-col items-start gap-4 border border-rl-danger/40 bg-rl-danger/10 p-6">
+        <p role="alert" className="flex items-center gap-2 text-sm text-rl-danger">
+          <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
           {error}
         </p>
         <button
           type="button"
           onClick={() => void load()}
-          className="inline-flex items-center gap-2 border border-white/20 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-white/60 transition-colors duration-150 hover:border-white/50 hover:text-white"
+          className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white"
         >
-          <RefreshCw className="h-3.5 w-3.5" />
+          <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
           Reintentar
         </button>
       </div>
@@ -150,8 +160,8 @@ export function SectionsPanel() {
 
   if (loading) {
     return (
-      <div className="flex items-center gap-3 border border-white/10 p-8 text-sm text-white/50">
-        <Loader2 className="h-4 w-4 animate-spin" />
+      <div className="flex items-center gap-3 border border-white/10 p-8 text-sm text-white/60">
+        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
         Cargando secciones…
       </div>
     );
@@ -169,7 +179,7 @@ export function SectionsPanel() {
   return (
     <div className="flex max-w-2xl flex-col gap-10">
       <div className="flex flex-col gap-4 border border-white/15 bg-white/[0.04] p-5">
-        <p className="text-sm text-white/60">
+        <p className="text-sm text-white/70">
           Aquí hay dos niveles distintos y conviene no confundirlos. El cambio se aplica de
           inmediato para todos los visitantes.
         </p>
@@ -178,7 +188,7 @@ export function SectionsPanel() {
             <span className="text-xs font-bold uppercase tracking-widest text-white">
               Interruptor de página
             </span>
-            <span className="text-white/50">
+            <span className="text-white/70">
               Saca la página del menú y del pie, y su dirección responde «página no encontrada».
             </span>
           </li>
@@ -186,7 +196,7 @@ export function SectionsPanel() {
             <span className="text-xs font-bold uppercase tracking-widest text-white/70">
               Interruptores de bloque
             </span>
-            <span className="text-white/50">
+            <span className="text-white/70">
               Sólo quitan ese trozo de contenido dentro de la página. El menú no cambia — salvo que
               apagues todos los bloques de una página: sin nada que mostrar, la página se oculta
               también.
@@ -216,39 +226,41 @@ export function SectionsPanel() {
                 className="flex items-center justify-between border border-white/15 bg-white/[0.06] px-5 py-4 text-left transition-colors duration-150 hover:border-white/30 active:scale-[0.99] disabled:opacity-60"
               >
                 <span className="flex flex-col gap-1">
-                  <span className="text-[0.625rem] font-bold uppercase tracking-[0.2em] text-white/35">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/60">
                     Página · sale del menú
                   </span>
                   <span
                     className={cn(
                       "text-sm font-bold uppercase tracking-widest",
-                      page.visible ? "text-white" : "text-white/45",
+                      page.visible ? "text-white" : "text-white/60",
                     )}
                   >
                     {page.label}
                   </span>
-                  <span className="text-xs text-white/40">{page.path}</span>
+                  <span className="text-xs text-white/60">{page.path}</span>
                 </span>
                 <Switch on={page.visible} />
               </button>
             ) : (
               <div className="flex items-center justify-between border border-white/15 bg-white/[0.06] px-5 py-4">
                 <span className="flex flex-col gap-1">
-                  <span className="text-[0.625rem] font-bold uppercase tracking-[0.2em] text-white/35">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/60">
                     Página
                   </span>
                   <span className="text-sm font-bold uppercase tracking-widest text-white">
                     {page.label}
                   </span>
-                  <span className="text-xs text-white/40">{page.path}</span>
+                  <span className="text-xs text-white/60">{page.path}</span>
                 </span>
-                <span className="text-xs uppercase tracking-widest text-white/35">Siempre</span>
+                <span className="text-xs font-bold uppercase tracking-widest text-white/60">
+                  Siempre
+                </span>
               </div>
             )}
 
             {blank && (
-              <p className="flex items-start gap-2 border border-amber-400/30 bg-amber-400/5 px-5 py-3 text-xs text-amber-200/90">
-                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+              <p className="flex items-start gap-2 border border-rl-warning/40 bg-rl-warning/10 px-5 py-3 text-xs text-rl-warning">
+                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 {page.canHide
                   ? "Todos sus bloques están apagados, así que no queda nada que mostrar: la página está fuera del menú y su dirección responde «página no encontrada». Enciende un bloque para devolverla."
                   : "Todos sus bloques están apagados. El inicio no se puede ocultar, así que la portada se ve vacía. Enciende al menos un bloque."}
@@ -259,7 +271,7 @@ export function SectionsPanel() {
               <div className={cn("flex flex-col gap-2 pl-5", !page.visible && "opacity-40")}>
                 {/* Rótulo explícito: sin él, un bloque llamado «Próximas carreras»
                     con id 'eventos' se confunde con la página «Eventos». */}
-                <p className="pt-1 text-[0.625rem] font-bold uppercase tracking-[0.2em] text-white/35">
+                <p className="pt-1 text-[11px] font-bold uppercase tracking-[0.2em] text-white/60">
                   Bloques dentro de {page.path} · el menú no cambia
                 </p>
                 {blocks.map((s) => (
@@ -278,12 +290,12 @@ export function SectionsPanel() {
                       <span
                         className={cn(
                           "text-sm font-semibold",
-                          s.visible ? "text-white" : "text-white/50",
+                          s.visible ? "text-white" : "text-white/60",
                         )}
                       >
                         {s.label}
                       </span>
-                      <span className="font-mono text-[0.65rem] text-white/30">{s.id}</span>
+                      <span className="font-mono text-xs text-white/60">{s.id}</span>
                     </span>
                     <Switch on={s.visible} />
                   </button>
@@ -295,7 +307,7 @@ export function SectionsPanel() {
       })}
 
       {hiddenPages > 0 && (
-        <p className="text-xs text-white/40">
+        <p className="text-xs text-white/60">
           {hiddenPages} {hiddenPages === 1 ? "página oculta" : "páginas ocultas"} en el sitio.
         </p>
       )}

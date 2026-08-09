@@ -31,9 +31,13 @@ export function FaqSearchHeader({
           {totalQuestions} preguntas · {topicCount} temas
         </span>
       </p>
-      <p className="mt-2 text-xs text-rl-text-muted">
-        Última actualización: <time dateTime="2026-06-23">23 de junio de 2026</time>
-      </p>
+      {/* Aquí vivía un “Última actualización: 23 de junio de 2026” escrito a mano.
+          El contenido del FAQ viene de Supabase y cambia sin tocar este archivo,
+          así que la fecha era un sello de frescura falso: podía envejecer o
+          rejuvenecer el catálogo sin ninguna relación con el dato real. Se
+          elimina en lugar de mentir. Para reponerlo hace falta que `getFaq()`
+          exponga el `updated_at` máximo de `faq_items` y que la ruta lo pase
+          como prop. */}
 
       <div className="mt-8 max-w-2xl">
         <label htmlFor="faq-search" className="sr-only">
@@ -50,7 +54,7 @@ export function FaqSearchHeader({
             value={query}
             onChange={(event) => onQueryChange(event.target.value)}
             placeholder={`Buscar en ${totalQuestions} preguntas…`}
-            className="min-h-13 w-full appearance-none border border-rl-border-strong bg-white/[0.045] py-3 pl-12 pr-14 text-base text-white placeholder:text-rl-text-muted transition-[border-color,background-color,box-shadow] duration-160 hover:border-white/40 focus:border-rl-accent-ink focus:bg-black/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-rl-accent-ink/30"
+            className="min-h-13 w-full appearance-none border border-rl-border-strong bg-white/[0.045] py-3 pl-12 pr-14 text-base text-white placeholder:text-rl-text-muted transition-[border-color,background-color,box-shadow] duration-160 hover:border-white/40 focus:border-rl-accent-ink focus:bg-rl-surface-canvas/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-rl-accent-ink/30"
           />
           {query && (
             <button

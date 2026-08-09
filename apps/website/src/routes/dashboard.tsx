@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { getSession, logout, useSession } from "@/lib/auth";
 import { getEvents, nextEvent as findNextEvent, seasonCircuits } from "@/lib/events";
+import { stopsLabel } from "@/data/season-facts";
 import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
 import { PageLink } from "@/components/ui/PageLink";
 
@@ -170,7 +171,7 @@ function DashboardPage() {
                   >
                     {s.label}
                   </h3>
-                  <p className="mt-1 text-xs text-white/50">{s.sub}</p>
+                  <p className="mt-1 text-xs text-white/60">{s.sub}</p>
                 </div>
               </Link>
             </m.div>
@@ -200,7 +201,7 @@ function DashboardPage() {
               </h2>
             </div>
             {/* ponytail: 0 sellado — enchufar al historial de inscripciones cuando exista backend. */}
-            <span className="text-sm font-bold uppercase tracking-widest text-white/50">
+            <span className="text-sm font-bold uppercase tracking-widest text-white/60">
               {stampedCircuits}/{circuits.length} sellados
             </span>
           </div>
@@ -217,8 +218,10 @@ function DashboardPage() {
               </div>
             ))}
           </div>
-          <p className="mt-5 text-sm text-white/50">
-            Corre las 5 paradas de la temporada y sella tu pasaporte.{" "}
+          <p className="mt-5 text-sm text-white/60">
+            {/* La cifra sale del calendario cargado, no tecleada: `circuits` es
+                exactamente lo que la rejilla de arriba acaba de pintar. */}
+            Corre las {stopsLabel(circuits.length)} de la temporada y sella tu pasaporte.{" "}
             <Link
               to="/checkout"
               search={{ event: "pase-temporada-2026", division: "", category: "", qty: 1 }}
@@ -238,16 +241,23 @@ function DashboardPage() {
           transition={{ duration: 0.5, delay: 0.5 }}
           className="mt-6 border border-dashed border-white/15 p-8 text-center"
         >
-          <p className="text-sm text-white/50">
-            Aún no tienes inscripciones activas.{" "}
+          {/* Coherencia con el checkout: ahí el lugar queda APARTADO y el equipo contacta
+              para completar el pago. Decir "aún no tienes inscripciones" a quien acaba de
+              apartar una leía como que su reserva se perdió. */}
+          <p className="text-sm text-white/60">
+            Aquí aparecerán tus inscripciones cuando el pago esté completo. Si acabas de apartar un
+            lugar, el equipo de runluv® te contacta para cerrarlo.
+          </p>
+          <p className="mt-2 text-sm text-white/60">
+            Mientras tanto,{" "}
             <PageLink
               to="/eventos"
               className="underline hover:text-white"
               style={{ color: ACCENT_INK }}
             >
-              Encuentra tu próxima carrera
-            </PageLink>{" "}
-            y aparecerá aquí.
+              encuentra tu próxima carrera
+            </PageLink>
+            .
           </p>
         </m.div>
       </div>

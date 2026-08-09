@@ -28,7 +28,10 @@ export function Elite15Section() {
       <div
         aria-hidden="true"
         className="animate-blob-slow pointer-events-none absolute -left-48 bottom-0 h-[32rem] w-[32rem] rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(212,255,0,0.06), transparent 70%)" }}
+        style={{
+          background:
+            "radial-gradient(circle, rgb(var(--color-rl-accent-rgb) / 0.06), transparent 70%)",
+        }}
       />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 max-w-2xl">
@@ -43,7 +46,7 @@ export function Elite15Section() {
             accent={["ALTO"]}
             className="text-5xl text-white sm:text-6xl md:text-7xl"
           />
-          <p className="mt-4 text-sm leading-relaxed text-white/55 sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-white/70 sm:text-base">
             Elite LUV es la línea competitiva más alta de runluv®. Los corredores con mejores
             resultados buscan colocarse en el ranking para acceder a la competencia elite de la Gran
             Final.
@@ -101,7 +104,7 @@ export function Elite15Section() {
                 >
                   {card.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-white/55">{card.body}</p>
+                <p className="text-sm leading-relaxed text-white/70">{card.body}</p>
               </m.div>
             ))}
           </div>

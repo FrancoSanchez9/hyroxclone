@@ -15,7 +15,10 @@ export function TrainingClubCTA() {
       <div
         aria-hidden="true"
         className="animate-blob pointer-events-none absolute left-1/2 top-0 h-[30rem] w-[30rem] -translate-x-1/2 rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(212,255,0,0.09), transparent 70%)" }}
+        style={{
+          background:
+            "radial-gradient(circle, rgb(var(--color-rl-accent-rgb) / 0.09), transparent 70%)",
+        }}
       />
       <m.div
         initial={{ opacity: 0, y: 24 }}
@@ -33,17 +36,17 @@ export function TrainingClubCTA() {
         >
           Entrena con tu <span style={{ color: ACCENT_INK }}>club</span>
         </h2>
-        <p className="max-w-prose text-base leading-relaxed text-white/55">
+        <p className="max-w-prose text-base leading-relaxed text-white/70">
           Encuentra un club de running o un coach cerca de ti y prepárate en comunidad para tu
           próximo desafío runluv®.
         </p>
         <PageLink
           to="/gimnasios"
-          className="inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
-          style={{ background: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.25)" }}
+          className="glow-accent inline-flex min-h-12 items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+          style={{ background: ACCENT }}
         >
           Encuentra tu club
-          <ArrowRight className="h-4 w-4" />
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </PageLink>
       </m.div>
     </section>

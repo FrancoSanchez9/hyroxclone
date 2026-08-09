@@ -24,13 +24,15 @@ export function LegalLayout({
   intro,
   sections,
 }: LegalLayoutProps) {
+  // `div`, no `main`: RootLayout ya aporta el landmark y este layout se
+  // renderiza dentro de él.
   return (
-    <main className="min-h-dvh bg-rl-dark text-white">
+    <div className="min-h-dvh bg-rl-dark text-white">
       <PageHero badge={badge} title={title} subtitle={subtitle} />
 
       <section className="px-6 py-16 border-t border-white/15">
         <div className="mx-auto max-w-3xl">
-          <p className="mb-12 text-xs uppercase tracking-widest text-white/50">
+          <p className="mb-12 text-xs uppercase tracking-widest text-white/70">
             Última actualización: {lastUpdated}
           </p>
 
@@ -66,6 +68,6 @@ export function LegalLayout({
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

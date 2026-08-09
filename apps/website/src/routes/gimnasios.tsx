@@ -4,7 +4,7 @@ import { getSectionVisibility, isVisible } from "@/lib/site-sections";
 import { getGyms, GYM_LEVEL_LABEL } from "@/lib/content";
 import { useState } from "react";
 import { m } from "framer-motion";
-import { Search, MapPin, Star, Trophy, Zap, ArrowRight } from "lucide-react";
+import { Search, MapPin, Star, Trophy, Zap, ArrowRight, RotateCcw } from "lucide-react";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
 import { cn } from "@/lib/utils";
 import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
@@ -79,7 +79,10 @@ function GimnasiasPage() {
           <div
             aria-hidden="true"
             className="animate-blob pointer-events-none absolute -right-40 top-0 h-[30rem] w-[30rem] rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(212,255,0,0.09), transparent 70%)" }}
+            style={{
+              background:
+                "radial-gradient(circle, rgb(var(--color-rl-accent-rgb) / 0.09), transparent 70%)",
+            }}
           />
           <div className="relative z-10 mx-auto max-w-7xl">
             <m.span
@@ -92,6 +95,7 @@ function GimnasiasPage() {
               Comunidad runluv®
             </m.span>
             <AnimatedTitle
+              as="h1"
               text="ENCUENTRA TU CLUB"
               accent={["CLUB"]}
               className="text-[clamp(2.6rem,8vw,6rem)] text-white"
@@ -100,7 +104,7 @@ function GimnasiasPage() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: EASE, delay: 0.4 }}
-              className="mt-6 max-w-2xl text-base leading-relaxed text-white/60 sm:text-lg"
+              className="mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg"
             >
               Clubes de running y coaches certificados con la metodología runluv® en toda la
               República. Entrena en comunidad y llega listo a tu próxima carrera.
@@ -143,7 +147,10 @@ function GimnasiasPage() {
                       <Icon size={28} style={{ color: ACCENT_INK }} aria-hidden="true" />
                       <span
                         className="border px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest"
-                        style={{ borderColor: "rgba(212,255,0,0.4)", color: ACCENT_INK }}
+                        style={{
+                          borderColor: "rgb(var(--color-rl-accent-rgb) / 0.4)",
+                          color: ACCENT_INK,
+                        }}
                       >
                         {tier.level}
                       </span>
@@ -154,7 +161,7 @@ function GimnasiasPage() {
                     >
                       {tier.name}
                     </h3>
-                    <p className="text-sm leading-relaxed text-white/55">{tier.description}</p>
+                    <p className="text-sm leading-relaxed text-white/70">{tier.description}</p>
                   </m.div>
                 );
               })}
@@ -185,7 +192,7 @@ function GimnasiasPage() {
             <div className="mb-8 flex flex-col gap-4">
               <div className="relative max-w-xl">
                 <Search
-                  className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/50"
+                  className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/60"
                   aria-hidden="true"
                 />
                 <input
@@ -194,7 +201,7 @@ function GimnasiasPage() {
                   placeholder="Busca por ciudad o nombre del club…"
                   value={searchValue}
                   onChange={(e) => setSearchValue(e.target.value)}
-                  className="w-full border border-white/15 bg-white/[0.04] py-3.5 pl-11 pr-4 text-sm text-white placeholder:text-white/50 transition-[border-color] duration-150 focus:border-rl-accent-ink focus:outline-none"
+                  className="min-h-11 w-full border border-white/15 bg-white/[0.04] py-3.5 pl-11 pr-4 text-sm text-white placeholder:text-white/60 transition-[border-color] duration-150 focus:border-rl-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
                 />
               </div>
               <div className="flex flex-wrap gap-2">
@@ -204,10 +211,11 @@ function GimnasiasPage() {
                     type="button"
                     onClick={() => setFilter(f)}
                     className={cn(
-                      "border px-4 py-2 text-xs font-semibold uppercase tracking-widest transition-[background-color,border-color,color] duration-150 active:scale-[0.96]",
+                      "inline-flex min-h-11 items-center border px-4 text-xs font-semibold uppercase tracking-widest transition-[background-color,border-color,color] duration-150 active:scale-[0.96]",
+                      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink",
                       filter === f
                         ? "border-rl-accent-ink bg-rl-accent text-black"
-                        : "border-white/15 text-white/50 hover:border-white/50 hover:text-white",
+                        : "border-white/15 text-white/70 hover:border-white/50 hover:text-white",
                     )}
                   >
                     {f}
@@ -217,11 +225,26 @@ function GimnasiasPage() {
             </div>
 
             {visible.length === 0 ? (
-              <p className="py-16 text-center text-sm uppercase tracking-widest text-white/50">
-                {clubs.length === 0
-                  ? "Todavía no hay clubes afiliados publicados"
-                  : `No encontramos clubes para "${searchValue}"`}
-              </p>
+              <div className="flex flex-col items-center gap-4 py-16 text-center">
+                <p className="text-sm uppercase tracking-widest text-white/70">
+                  {clubs.length === 0
+                    ? "Todavía no hay clubes afiliados publicados"
+                    : `No encontramos clubes para "${searchValue}"`}
+                </p>
+                {clubs.length > 0 && (searchValue !== "" || filter !== "Todos") && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchValue("");
+                      setFilter("Todos");
+                    }}
+                    className="inline-flex min-h-11 items-center gap-2 border border-white/25 px-5 text-xs font-bold uppercase tracking-widest text-white/80 transition-colors duration-150 hover:border-white/60 hover:text-white active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                    Limpiar búsqueda
+                  </button>
+                )}
+              </div>
             ) : (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {visible.map((club, i) => (
@@ -247,13 +270,13 @@ function GimnasiasPage() {
                           "shrink-0 border px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest",
                           club.level !== "running_club"
                             ? "border-transparent bg-rl-accent text-black"
-                            : "border-white/20 text-white/50",
+                            : "border-white/20 text-white/70",
                         )}
                       >
                         {GYM_LEVEL_LABEL[club.level]}
                       </span>
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-white/55">
+                    <div className="flex items-center gap-2 text-sm text-white/70">
                       <MapPin
                         className="h-3.5 w-3.5 shrink-0"
                         style={{ color: ACCENT_INK }}
@@ -267,16 +290,16 @@ function GimnasiasPage() {
             )}
 
             <div className="mt-8 flex flex-col items-center gap-4 border border-white/10 p-8 text-center sm:flex-row sm:justify-between sm:text-left">
-              <p className="text-sm text-white/60">
+              <p className="text-sm text-white/70">
                 ¿No encuentras tu ciudad? Ayúdanos a expandir la red runluv®.
               </p>
               <PageLink
                 to="/afiliaciones"
-                className="inline-flex shrink-0 items-center gap-2 px-6 py-3 text-xs font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] hover:brightness-95 active:scale-[0.96]"
+                className="inline-flex min-h-11 shrink-0 items-center gap-2 px-6 py-3 text-xs font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
                 style={{ background: ACCENT }}
               >
                 Afiliar mi club
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </PageLink>
             </div>
           </div>

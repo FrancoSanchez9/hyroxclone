@@ -78,7 +78,7 @@ const MODALITIES: ModalityRules[] = [
 function RuleList({ title, items }: { title: string; items: string[] }) {
   return (
     <div>
-      <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/45">{title}</p>
+      <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/65">{title}</p>
       <ul className="mt-2 flex flex-col gap-2">
         {items.map((item) => (
           <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-white/70">
@@ -97,7 +97,7 @@ function RuleList({ title, items }: { title: string; items: string[] }) {
 
 export function RulesByModalitySection() {
   return (
-    <section className="w-full bg-rl-dark py-20 md:py-28">
+    <section className="rl-deferred-section w-full bg-rl-dark py-20 md:py-28">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 max-w-2xl">
           <p
@@ -111,7 +111,7 @@ export function RulesByModalitySection() {
             accent={["MODALIDAD"]}
             className="text-5xl text-white sm:text-6xl md:text-7xl"
           />
-          <p className="mt-4 text-sm leading-relaxed text-white/55 sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-white/70 sm:text-base">
             Cada desafío tiene sus propias reglas. Conócelas antes de elegir tu modalidad.
           </p>
         </div>
@@ -146,7 +146,7 @@ export function RulesByModalitySection() {
                 <RuleList title="Cómo funciona" items={m.rules} />
 
                 <div className="border-l-2 pl-4" style={{ borderColor: ACCENT_INK }}>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/45">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/65">
                     Criterio de victoria
                   </p>
                   <p className="mt-1.5 text-sm leading-relaxed text-white">{m.criterio}</p>

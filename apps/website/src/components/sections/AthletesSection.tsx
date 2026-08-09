@@ -55,7 +55,12 @@ function AthleteCard({ athlete, index }: { athlete: (typeof athletes)[number]; i
       className="group relative overflow-hidden"
       style={{ background: "var(--color-rl-surface-raised)" }}
     >
-      <div className="relative h-72 overflow-hidden">
+      {/* El degradado `from-black` es un velo sobre la fotografía y no se
+          invierte: correcto, una foto no cambia de tema. Pero todo lo que va
+          encima seguía tomando los tokens del tema ambiente, así que en claro la
+          tinta se volvía oscura sobre el velo negro. `stay-dark` acota la foto y
+          su overlay a la paleta oscura, que es lo que el velo pide. */}
+      <div className="stay-dark relative h-72 overflow-hidden">
         <img
           src={athlete.imageUrl}
           width={400}
@@ -82,12 +87,12 @@ function AthleteCard({ athlete, index }: { athlete: (typeof athletes)[number]; i
         >
           {athlete.name}
         </h3>
-        <p className="mt-1 flex items-center gap-2 text-sm text-white/50">
+        <p className="mt-1 flex items-center gap-2 text-sm text-white/60">
           <Flag code={athlete.flagCode} />
           {athlete.country}
         </p>
         <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4">
-          <span className="text-xs uppercase tracking-widest text-white/50">Best Time</span>
+          <span className="text-xs uppercase tracking-widest text-white/60">Best Time</span>
           <span
             className="tabular-nums text-xl font-normal text-rl-accent-ink"
             style={{ fontFamily: "'Bebas Neue', sans-serif" }}
@@ -129,7 +134,7 @@ export function AthletesSection() {
           </div>
           <PageLink
             to="/athletes"
-            className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-white/50 hover:text-rl-accent-ink transition-colors duration-200 border-b border-transparent hover:border-rl-accent-ink pb-0.5 shrink-0"
+            className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-white/60 hover:text-rl-accent-ink transition-colors duration-200 border-b border-transparent hover:border-rl-accent-ink pb-0.5 shrink-0"
           >
             Meet All Athletes →
           </PageLink>

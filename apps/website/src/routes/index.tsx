@@ -18,28 +18,31 @@ function HomePage() {
   return (
     <>
       {show("hero") && <HeroSection event={nextEvent(events)} />}
+      {/* Todo lo que va debajo del pliegue se marca como diferido: `content-visibility:
+          auto` deja que el navegador se salte su layout y su pintado hasta que están
+          cerca del viewport. El hero queda fuera a propósito — es lo primero que se ve. */}
       {show("que-es") && (
-        <Reveal>
+        <Reveal className="rl-deferred-section">
           <WhatIsRunluvSection />
         </Reveal>
       )}
       {show("desafios") && (
-        <Reveal>
+        <Reveal className="rl-deferred-section">
           <RaceFormatSection />
         </Reveal>
       )}
       {show("stats") && (
-        <Reveal>
+        <Reveal className="rl-deferred-section">
           <StatsSection />
         </Reveal>
       )}
       {show("eventos") && (
-        <Reveal>
+        <Reveal className="rl-deferred-section">
           <UpcomingEventsSection events={events} />
         </Reveal>
       )}
       {show("pase") && (
-        <Reveal>
+        <Reveal className="rl-deferred-section">
           <SeasonPassSection seasonPass={seasonPass} events={events} />
         </Reveal>
       )}

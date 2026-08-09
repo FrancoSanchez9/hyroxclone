@@ -7,6 +7,7 @@
  * desde /admin. Sirve para que una caída de la base no deje la home vacía.
  */
 import { SEASON_EVENT_DATES } from "./season";
+import { SEASON_STOPS, stopsLabel } from "./season-facts";
 
 export interface PriceTier {
   label: string;
@@ -188,19 +189,19 @@ export const upcomingEvents: RunluvEvent[] = [
 export const seasonPass: RunluvEvent = {
   id: "pase-temporada-2026",
   name: "Pase de Temporada runluv®",
-  city: "5 ciudades",
-  venue: "Las 5 paradas de la temporada",
+  city: `${SEASON_STOPS} ciudades`,
+  venue: `Las ${stopsLabel()} de la temporada`,
   date: upcomingEvents[0].date,
   country: "México",
   categories: [],
   registrationUrl: "/checkout",
   currency: "MXN",
-  tagline: "Una inscripción. Los 5 autódromos. Un ranking.",
+  tagline: `Una inscripción. Los ${SEASON_STOPS} autódromos. Un ranking.`,
   prices: [
     {
       label: "Pase de Temporada",
       price: 3799,
-      note: "Ahorra vs. 5 inscripciones",
+      note: `Ahorra vs. ${SEASON_STOPS} inscripciones`,
       available: true,
     },
   ],

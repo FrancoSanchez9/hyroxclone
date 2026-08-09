@@ -9,20 +9,27 @@ interface AnimatedTitleProps {
   className?: string;
   /** Words rendered in the accent color (matched exactly, e.g. "RUNLUV®") */
   accent?: string[];
+  /**
+   * Nivel semántico del encabezado. Por defecto `h2` — el uso original, un
+   * título de sección. Las páginas que usan este componente como su título
+   * principal deben pasar `as="h1"`: sin él la ruta se queda sin h1.
+   */
+  as?: "h1" | "h2" | "h3";
 }
 
 /**
  * Section heading with a per-word mask reveal on scroll into view.
- * The observer lives on the h2 — the masked words are clipped at their
+ * The observer lives on the heading — the masked words are clipped at their
  * initial position, so observing them directly never fires.
  */
-export function AnimatedTitle({ text, className, accent = [] }: AnimatedTitleProps) {
+export function AnimatedTitle({ text, className, accent = [], as = "h2" }: AnimatedTitleProps) {
   const words = text.split(" ");
   const ref = useRef<HTMLHeadingElement>(null);
   const inView = useInViewOnce(ref, "0px 0px -60px");
+  const Heading = as;
 
   return (
-    <h2
+    <Heading
       ref={ref}
       aria-label={text}
       className={cn("uppercase leading-none tracking-wide", className)}
@@ -49,6 +56,6 @@ export function AnimatedTitle({ text, className, accent = [] }: AnimatedTitlePro
           {i < words.length - 1 ? " " : null}
         </span>
       ))}
-    </h2>
+    </Heading>
   );
 }

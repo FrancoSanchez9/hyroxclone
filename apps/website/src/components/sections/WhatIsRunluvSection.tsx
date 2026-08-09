@@ -64,7 +64,7 @@ export function WhatIsRunluvSection() {
               runluv® es una experiencia de running que transforma los autódromos en escenarios
               donde corredores de todos los niveles descubren hasta dónde son capaces de llegar.
             </p>
-            <p className="text-base leading-relaxed text-white/55 text-pretty">
+            <p className="text-base leading-relaxed text-white/70 text-pretty">
               A lo largo de la temporada, los participantes eligen el desafío que mejor se adapta a
               su nivel, recorren el circuito y reciben un resultado oficial que marca el inicio del
               siguiente desafío.
@@ -83,7 +83,7 @@ export function WhatIsRunluvSection() {
                     className="mt-0.5 h-4 w-4 shrink-0 text-rl-accent-ink"
                     aria-hidden="true"
                   />
-                  <span className="text-sm leading-relaxed text-white/70 sm:text-base">
+                  <span className="text-sm leading-relaxed text-white/75 sm:text-base">
                     {bullet}
                   </span>
                 </li>

@@ -16,6 +16,29 @@ export const DIVISION_HINTS: Record<string, string> = {
   "LUV Pro": "Élite",
 };
 
+/**
+ * Qué significa cada categoría, en una línea. Sin esto, un primerizo tiene que
+ * adivinar si "Open" quiere decir principiante o abierto a todos, y la decisión
+ * más consecuente del registro se toma a ciegas.
+ *
+ * Cada texto sale del reglamento que el propio sitio publica en
+ * `sections/la-carrera/RulesByModalitySection.tsx`; no se inventa ninguna regla
+ * deportiva que el sitio no declare. Las claves son sólo el nombre de la
+ * categoría porque el paso no recibe la división seleccionada.
+ */
+export const CATEGORY_HINTS: Record<string, string> = {
+  "Individual Open": "Corres solo · exigencia accesible",
+  "Individual Pro": "Corres solo · exigencia más alta",
+  Doubles: "En pareja · dos personas",
+  Teams: "Equipo de 3 a 5 · por relevos",
+  "18–29": "Se premia por rango de edad",
+  "30–39": "Se premia por rango de edad",
+  "40–49": "Se premia por rango de edad",
+  "50+": "Se premia por rango de edad",
+  Femenil: "Rama femenil",
+  Varonil: "Rama varonil",
+};
+
 export const MAX_PASSES = 8;
 export const STEP_LABELS = ["División", "Categoría", "Pases"];
 

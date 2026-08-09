@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate, redirect } from "@tanstack/react-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { m, AnimatePresence } from "framer-motion";
 import {
   LayoutDashboard,
@@ -70,6 +70,25 @@ function AdminPage() {
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [statsError, setStatsError] = useState<string | null>(null);
   const [pending, setPending] = useState(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  // Navegación por flechas del patrón APG: la lista de pestañas es UNA parada de
+  // tabulación (roving tabindex) y dentro se recorre con las flechas, en vez de
+  // obligar a pasar por siete botones para llegar al panel.
+  const onTabKeyDown = (event: React.KeyboardEvent, index: number) => {
+    const last = TABS.length - 1;
+    let next: number | null = null;
+
+    if (event.key === "ArrowRight") next = index === last ? 0 : index + 1;
+    else if (event.key === "ArrowLeft") next = index === 0 ? last : index - 1;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = last;
+    if (next === null) return;
+
+    event.preventDefault();
+    setTab(TABS[next].id);
+    tabRefs.current[next]?.focus();
+  };
 
   const loadEvents = useCallback(async () => {
     setEventsLoading(true);
@@ -130,7 +149,7 @@ function AdminPage() {
               className="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.3em]"
               style={{ color: ACCENT_INK }}
             >
-              <ShieldCheck className="h-4 w-4" />
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               Administración
             </p>
             <h1
@@ -141,64 +160,98 @@ function AdminPage() {
             </h1>
             {/* Un admin puede haber entrado por teléfono: sin respaldo, aquí no se
                 veía con qué identidad se está administrando el sitio. */}
-            <p className="mt-2 text-xs text-white/50">
+            <p className="mt-2 text-xs text-white/60">
               {session?.email ?? maskPhone(session?.phone)}
             </p>
           </div>
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-2 border border-white/20 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-white/60 transition-[border-color,color] duration-150 hover:border-white/50 hover:text-white active:scale-[0.96]"
+            className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 transition-[border-color,color] duration-150 hover:border-white/50 hover:text-white active:scale-[0.96]"
           >
-            <LogOut className="h-3.5 w-3.5" />
+            <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
             Salir
           </button>
         </div>
 
-        {/* Tabs */}
-        <div className="mt-8 flex flex-wrap gap-2 border-b border-white/10 pb-4">
-          {TABS.map(({ id, label, Icon }) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setTab(id)}
-              className={cn(
-                "inline-flex items-center gap-2 border px-4 py-2.5 text-xs font-bold uppercase tracking-widest transition-[background-color,border-color,color] duration-150 active:scale-[0.96]",
-                tab === id
-                  ? "border-rl-accent-ink bg-rl-accent text-black"
-                  : "border-white/15 text-white/50 hover:border-white/40 hover:text-white",
-              )}
-            >
-              <Icon className="h-3.5 w-3.5" />
-              {label}
-              {id === "solicitudes" && pending > 0 && (
-                <span
-                  className={cn(
-                    "ml-0.5 min-w-5 px-1.5 py-0.5 text-[10px] font-bold tabular-nums",
-                    tab === id ? "bg-black/20 text-black" : "bg-rl-accent text-black",
-                  )}
-                >
-                  {pending}
-                </span>
-              )}
-            </button>
-          ))}
+        {/* Pestañas — patrón APG completo: tablist / tab / tabpanel, selección
+            expuesta con aria-selected (no sólo con color) y roving tabindex. */}
+        <div
+          role="tablist"
+          aria-label="Secciones del panel de administración"
+          className="mt-8 flex flex-wrap gap-2 border-b border-white/10 pb-4"
+        >
+          {TABS.map(({ id, label, Icon }, index) => {
+            const selected = tab === id;
+            return (
+              <button
+                key={id}
+                ref={(el) => {
+                  tabRefs.current[index] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`admin-tab-${id}`}
+                aria-selected={selected}
+                aria-controls={`admin-panel-${id}`}
+                tabIndex={selected ? 0 : -1}
+                onKeyDown={(event) => onTabKeyDown(event, index)}
+                onClick={() => setTab(id)}
+                className={cn(
+                  "inline-flex min-h-11 items-center gap-2 border px-4 text-xs font-bold uppercase tracking-widest transition-[background-color,border-color,color] duration-150 active:scale-[0.96]",
+                  selected
+                    ? "border-rl-accent-ink bg-rl-accent text-black"
+                    : "border-white/15 text-white/60 hover:border-white/40 hover:text-white",
+                )}
+              >
+                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                {label}
+                {id === "solicitudes" && pending > 0 && (
+                  <span
+                    className={cn(
+                      "ml-0.5 min-w-5 px-1.5 py-0.5 text-xs font-bold tabular-nums",
+                      // Sobre la pestaña activa (relleno lima) el contraste sale
+                      // del lienzo + tinta lima, que sí se invierten en tema claro.
+                      selected
+                        ? "bg-rl-surface-canvas text-rl-accent-ink"
+                        : "bg-rl-accent text-black",
+                    )}
+                  >
+                    {pending}
+                    {/* El número solo no dice nada fuera de la pantalla. */}
+                    <span className="sr-only">
+                      {pending === 1 ? " solicitud sin abrir" : " solicitudes sin abrir"}
+                    </span>
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
 
         {/* Panels */}
         <AnimatePresence mode="wait" initial={false}>
           <m.div
             key={tab}
+            role="tabpanel"
+            id={`admin-panel-${tab}`}
+            aria-labelledby={`admin-tab-${tab}`}
+            // El panel es enfocable para que, tras cambiar de pestaña, el
+            // teclado siga en el contenido recién intercambiado.
+            tabIndex={0}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2, ease: EASE }}
-            className="pt-8"
+            className="pt-8 outline-none"
           >
             {tab === "resumen" && (
               <>
                 {statsError && (
-                  <p className="mb-4 border border-red-500/30 bg-red-500/5 p-4 text-sm text-red-300">
+                  <p
+                    role="alert"
+                    className="mb-4 border border-rl-danger/40 bg-rl-danger/10 p-4 text-sm text-rl-danger"
+                  >
                     {statsError}
                   </p>
                 )}
@@ -211,13 +264,13 @@ function AdminPage() {
                       >
                         {s.value}
                       </p>
-                      <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-white/50">
+                      <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-white/60">
                         {s.label}
                       </p>
                     </div>
                   ))}
                 </div>
-                <p className="mt-4 text-xs text-white/35">
+                <p className="mt-4 text-xs text-white/60">
                   Inscripciones e ingresos cuentan solo órdenes pagadas; se llenarán cuando el
                   checkout cobre de verdad (Fase 4).
                 </p>

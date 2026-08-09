@@ -3,13 +3,47 @@ import { ArrowRight } from "lucide-react";
 import { type RunluvEvent } from "@/data/events";
 import { ACCENT, ACCENT_INK } from "@/lib/theme";
 import { PageLink } from "@/components/ui/PageLink";
+import { eventStartMs, formatDateShort } from "@/lib/formatDate";
 
+/**
+ * Cuenta regresiva a 1 Hz con dos frenos, porque esta franja es full-width y cada
+ * tick repinta toda la fila:
+ *  - si la carrera ya pasó el contador está clampeado a 0 y el intervalo no llega
+ *    ni a crearse: no tiene nada que contar;
+ *  - si la pestaña no está visible el intervalo se apaga y al volver se resincroniza
+ *    de un salto, en vez de gastar un render por segundo en segundo plano.
+ */
 function useCountdown(targetMs: number) {
   const [now, setNow] = useState(() => Date.now());
+  const finished = targetMs - now <= 0;
+
   useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, []);
+    if (finished) return;
+
+    let id: number | undefined;
+    const stop = () => {
+      if (id !== undefined) {
+        window.clearInterval(id);
+        id = undefined;
+      }
+    };
+    const sync = () => {
+      if (document.visibilityState !== "visible") {
+        stop();
+        return;
+      }
+      setNow(Date.now());
+      if (id === undefined) id = window.setInterval(() => setNow(Date.now()), 1000);
+    };
+
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      stop();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [finished]);
+
   const diff = Math.max(0, targetMs - now);
   return {
     days: Math.floor(diff / 86_400_000),
@@ -17,18 +51,6 @@ function useCountdown(targetMs: number) {
     minutes: Math.floor(diff / 60_000) % 60,
     seconds: Math.floor(diff / 1_000) % 60,
   };
-}
-
-function formatEventDate(dateStr: string): string {
-  return new Date(dateStr + "T00:00:00")
-    .toLocaleDateString("es-MX", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-      timeZone: "America/Mexico_City",
-    })
-    .replace(".", "")
-    .toUpperCase();
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -41,9 +63,7 @@ interface CountdownStripProps {
 
 /** Full-width lime countdown strip that slides in from the left. */
 export function CountdownStrip({ event, registerHref }: CountdownStripProps) {
-  const { days, hours, minutes, seconds } = useCountdown(
-    new Date(event.date + "T00:00:00").getTime(),
-  );
+  const { days, hours, minutes, seconds } = useCountdown(eventStartMs(event.date));
 
   const cells = [
     { value: days, label: "días" },
@@ -52,6 +72,9 @@ export function CountdownStrip({ event, registerHref }: CountdownStripProps) {
     { value: seconds, label: "seg" },
   ];
 
+  // El negro aquí es un bloque invertido DENTRO del relleno lima de la franja (lima
+  // sobre negro sobre lima): es el caso documentado en que `bg-black` es correcto en
+  // ambos temas, porque el fondo del que se recorta es lima fijo, no una superficie.
   const registerClass =
     "group flex items-center justify-center gap-2 bg-black px-10 py-4 text-sm font-bold uppercase tracking-widest transition-colors duration-[160ms] hover:bg-black/85 active:scale-[0.98] md:py-0";
 
@@ -63,14 +86,14 @@ export function CountdownStrip({ event, registerHref }: CountdownStripProps) {
       >
         {/* Next race label */}
         <div className="flex flex-col justify-center gap-0.5 px-6 py-4 md:py-6 md:pl-8">
-          <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-black/60">
+          <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-black/70">
             Próxima carrera
           </span>
           <span
             className="text-2xl leading-none text-black uppercase tracking-wide md:text-3xl"
             style={{ fontFamily: "'Bebas Neue', sans-serif" }}
           >
-            {event.name} — {formatEventDate(event.date)}
+            {event.name} — {formatDateShort(event.date)}
           </span>
         </div>
 
@@ -88,7 +111,7 @@ export function CountdownStrip({ event, registerHref }: CountdownStripProps) {
               >
                 {pad(cell.value)}
               </span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-black/55">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-black/70">
                 {cell.label}
               </span>
             </div>

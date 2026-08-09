@@ -57,7 +57,7 @@ export function TimelineSection() {
             accent={["SEMANAS"]}
             className="text-4xl text-white sm:text-5xl md:text-6xl"
           />
-          <p className="mt-4 text-sm leading-relaxed text-white/55 sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-white/70 sm:text-base">
             Tres fases progresivas para llevarte del entrenamiento base al pico de forma el día del
             evento.
           </p>
@@ -67,7 +67,8 @@ export function TimelineSection() {
           <div
             className="absolute left-6 top-8 hidden h-[calc(100%-4rem)] w-px sm:block"
             style={{
-              background: "linear-gradient(180deg, rgba(212,255,0,0.5), rgba(212,255,0,0.15))",
+              background:
+                "linear-gradient(180deg, rgb(var(--color-rl-accent-rgb) / 0.5), rgb(var(--color-rl-accent-rgb) / 0.15))",
             }}
             aria-hidden="true"
           />
@@ -107,7 +108,7 @@ export function TimelineSection() {
                         style={{ background: ACCENT_INK }}
                         aria-hidden="true"
                       />
-                      <span className="text-sm leading-relaxed text-white/65">{focus}</span>
+                      <span className="text-sm leading-relaxed text-white/70">{focus}</span>
                     </li>
                   ))}
                 </ul>

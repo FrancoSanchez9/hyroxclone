@@ -73,8 +73,8 @@ export function LaCarreraHeroSection() {
           <div className="hero-rise mt-8 flex flex-wrap gap-4" style={{ animationDelay: "0.5s" }}>
             <PageLink
               to="/eventos"
-              className="inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
-              style={{ background: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.25)" }}
+              className="glow-accent inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
+              style={{ background: ACCENT }}
             >
               Inscríbete
               <ArrowRight className="h-4 w-4" />

@@ -3,13 +3,14 @@ import { guardPage } from "@/lib/site-pages";
 import { getSectionVisibility, isVisible } from "@/lib/site-sections";
 import { useState } from "react";
 import { m, AnimatePresence } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, RotateCcw } from "lucide-react";
 import { divisions, type RunluvEvent } from "@/data/events";
 import { getEvents } from "@/lib/events";
 import { seasonName } from "@/lib/season";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
 import { cn } from "@/lib/utils";
 import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
+import { RACE_FORMAT_COUNT_HEADLINE, countSeasonStops } from "@/data/season-facts";
 
 const FILTERS = ["Todos", "La Última Vuelta", "Cada Paso Cuenta", "5K", "10K", "Teams"] as const;
 type Filter = (typeof FILTERS)[number];
@@ -34,7 +35,7 @@ function EventRow({ event, index }: { event: RunluvEvent; index: number }) {
     >
       <Link
         to={event.registrationUrl}
-        className="stay-dark group relative block h-[240px] overflow-hidden md:h-[280px]"
+        className="stay-dark group relative block h-[240px] overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink md:h-[280px]"
       >
         {/* Full-bleed autódromo photo — always visible, color on hover */}
         {event.imageUrl && (
@@ -65,7 +66,7 @@ function EventRow({ event, index }: { event: RunluvEvent; index: number }) {
             fontFamily: "'Bebas Neue', sans-serif",
             fontSize: "13rem",
             color: "transparent",
-            WebkitTextStroke: "2px rgba(212,255,0,0.18)",
+            WebkitTextStroke: "2px rgb(var(--color-rl-accent-rgb) / 0.18)",
           }}
           aria-hidden="true"
         >
@@ -87,7 +88,7 @@ function EventRow({ event, index }: { event: RunluvEvent; index: number }) {
             >
               {month}
             </span>
-            <span className="block text-xs tabular-nums text-white/45">{year}</span>
+            <span className="block text-xs tabular-nums text-white/70">{year}</span>
           </div>
 
           {/* Vertical divider */}
@@ -105,25 +106,25 @@ function EventRow({ event, index }: { event: RunluvEvent; index: number }) {
                 </span>
               )}
               {event.soldOut && (
-                <span className="border border-white/25 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-white/50">
+                <span className="border border-white/25 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-white/70">
                   Agotado
                 </span>
               )}
             </div>
-            <h2
+            <h3
               className="text-4xl leading-[0.9] tracking-wide text-white uppercase transition-colors duration-200 group-hover:text-rl-accent-ink md:text-6xl"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
               {event.name}
-            </h2>
-            <p className="mt-2 text-sm text-white/60">
+            </h3>
+            <p className="mt-2 text-sm text-white/70">
               {event.venue} — {event.city}
             </p>
             <div className="mt-3 hidden flex-wrap gap-1.5 sm:flex">
               {event.categories.slice(0, 6).map((cat) => (
                 <span
                   key={cat}
-                  className="border border-white/20 bg-black/30 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/60 backdrop-blur-sm"
+                  className="border border-white/20 bg-black/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-white/70 backdrop-blur-sm"
                 >
                   {cat}
                 </span>
@@ -136,7 +137,7 @@ function EventRow({ event, index }: { event: RunluvEvent; index: number }) {
             className={cn(
               "hidden shrink-0 items-center gap-2 self-center border px-6 py-3 text-xs font-bold uppercase tracking-widest transition-[background-color,border-color,color] duration-200 lg:inline-flex",
               event.soldOut
-                ? "border-white/15 text-white/50"
+                ? "border-white/15 text-white/70"
                 : "border-white/40 text-white group-hover:border-rl-accent-ink group-hover:bg-rl-accent group-hover:text-black",
             )}
           >
@@ -191,7 +192,10 @@ function EventosPage() {
           <div
             aria-hidden="true"
             className="animate-blob pointer-events-none absolute -left-40 -top-20 h-[28rem] w-[28rem] rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(212,255,0,0.1), transparent 70%)" }}
+            style={{
+              background:
+                "radial-gradient(circle, rgb(var(--color-rl-accent-rgb) / 0.1), transparent 70%)",
+            }}
           />
 
           <div className="relative z-10 mx-auto max-w-7xl pb-12">
@@ -209,15 +213,19 @@ function EventosPage() {
               {season}
             </m.span>
             <AnimatedTitle
+              as="h1"
               text="EVENTOS OFICIALES MÉXICO"
               accent={["MÉXICO"]}
               className="text-[clamp(2.6rem,8vw,6rem)] text-white"
             />
             <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
+              {/* Las cifras salen de `@/data/season-facts`, no escritas a mano: aquí
+                  decía "6 Modalidades" (contaba Doubles y Teams, que son categorías
+                  DENTRO de una modalidad) mientras la portada anunciaba 3. */}
               {[
-                { value: "5", label: "Autódromos" },
+                { value: String(countSeasonStops(events)), label: "Autódromos" },
                 { value: "1", label: "Temporada" },
-                { value: "6", label: "Modalidades" },
+                { value: String(RACE_FORMAT_COUNT_HEADLINE), label: "Modalidades" },
               ].map((s) => (
                 <div key={s.label} className="flex items-baseline gap-2">
                   <span
@@ -226,7 +234,7 @@ function EventosPage() {
                   >
                     {s.value}
                   </span>
-                  <span className="text-xs font-semibold uppercase tracking-widest text-white/50">
+                  <span className="text-xs font-semibold uppercase tracking-widest text-white/70">
                     {s.label}
                   </span>
                 </div>
@@ -263,7 +271,7 @@ function EventosPage() {
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rl-accent-ink focus-visible:ring-offset-2 focus-visible:ring-offset-rl-dark",
                       isActive
                         ? "border-rl-accent-ink bg-rl-accent text-black"
-                        : "border-white/15 bg-transparent text-white/50 hover:border-white/50 hover:text-white",
+                        : "border-white/15 bg-transparent text-white/70 hover:border-white/50 hover:text-white",
                     )}
                   >
                     {filter}
@@ -274,16 +282,29 @@ function EventosPage() {
           </section>
 
           {/* Season calendar — F1-style stage rows */}
-          <section className="px-4 py-12 sm:px-6 md:py-16">
+          <section className="px-4 py-12 sm:px-6 md:py-16" aria-labelledby="calendario-temporada">
             <div className="mx-auto max-w-7xl">
+              <h2 id="calendario-temporada" className="sr-only">
+                Calendario de la temporada
+              </h2>
               {filteredEvents.length === 0 ? (
-                <m.p
+                <m.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="py-20 text-center text-sm uppercase tracking-widest text-white/50"
+                  className="flex flex-col items-center gap-4 py-20 text-center"
                 >
-                  No hay eventos para esta categoría
-                </m.p>
+                  <p className="text-sm uppercase tracking-widest text-white/70">
+                    No hay eventos para {activeFilter}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setActiveFilter("Todos")}
+                    className="inline-flex min-h-11 items-center gap-2 border border-white/25 px-5 text-xs font-bold uppercase tracking-widest text-white/80 transition-colors duration-150 hover:border-white/60 hover:text-white active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                    Ver todos los eventos
+                  </button>
+                </m.div>
               ) : (
                 <div className="flex flex-col gap-3">
                   <AnimatePresence mode="popLayout" initial={false}>
@@ -331,12 +352,12 @@ function EventosPage() {
                   className="flex h-full flex-col gap-4 border border-white/10 border-t-2 bg-white/[0.03] p-6 transition-colors duration-200 hover:border-t-rl-accent-ink"
                   style={{ borderTopColor: i === 0 ? ACCENT_INK : undefined }}
                 >
-                  <span className="font-display text-3xl uppercase leading-none tracking-wide text-white">
+                  <h3 className="font-display text-3xl uppercase leading-none tracking-wide text-white">
                     {div.name}
-                  </span>
-                  <p className="flex-1 text-sm leading-relaxed text-white/55">{div.description}</p>
+                  </h3>
+                  <p className="flex-1 text-sm leading-relaxed text-white/70">{div.description}</p>
                   <div className="border-t border-white/10 pt-3">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">
                       Formato
                     </p>
                     <p className="mt-1 text-xs font-semibold" style={{ color: ACCENT_INK }}>

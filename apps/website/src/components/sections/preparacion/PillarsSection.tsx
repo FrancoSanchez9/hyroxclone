@@ -69,7 +69,7 @@ export function PillarsSection() {
             accent={["PILARES"]}
             className="text-5xl text-white sm:text-6xl md:text-7xl"
           />
-          <p className="mt-4 text-sm leading-relaxed text-white/55 sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-white/70 sm:text-base">
             La preparación que te lleva a la meta se apoya en cuatro pilares. Domínalos y llegarás
             listo para cualquier desafío.
           </p>
@@ -102,7 +102,7 @@ export function PillarsSection() {
                 >
                   {pillar.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-white/60">{pillar.description}</p>
+                <p className="text-sm leading-relaxed text-white/70">{pillar.description}</p>
               </m.div>
             );
           })}

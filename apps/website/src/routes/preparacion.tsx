@@ -30,7 +30,10 @@ function PrepHero() {
       <div
         aria-hidden="true"
         className="animate-blob pointer-events-none absolute -left-40 top-0 h-[30rem] w-[30rem] rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(212,255,0,0.09), transparent 70%)" }}
+        style={{
+          background:
+            "radial-gradient(circle, rgb(var(--color-rl-accent-rgb) / 0.09), transparent 70%)",
+        }}
       />
       <div className="relative z-10 mx-auto max-w-7xl">
         <m.span
@@ -43,6 +46,7 @@ function PrepHero() {
           Preparación runluv®
         </m.span>
         <AnimatedTitle
+          as="h1"
           text="LLEGA LISTO A LA LÍNEA DE SALIDA"
           accent={["SALIDA"]}
           className="text-[clamp(2.4rem,7vw,5.5rem)] text-white"
@@ -51,7 +55,7 @@ function PrepHero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: EASE, delay: 0.4 }}
-          className="mt-6 max-w-2xl text-base leading-relaxed text-white/60 sm:text-lg"
+          className="mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg"
         >
           Correr un autódromo exige base, ritmo y cabeza. Prepara tu desafío con método y llega al
           día del evento en tu mejor forma.
@@ -64,11 +68,11 @@ function PrepHero() {
         >
           <PageLink
             to="/tu-nivel"
-            className="inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
-            style={{ background: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.25)" }}
+            className="glow-accent inline-flex min-h-12 items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+            style={{ background: ACCENT }}
           >
             Encuentra tu desafío
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </PageLink>
         </m.div>
       </div>

@@ -13,7 +13,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { AlertTriangle, Download, FileUp, Loader2, RefreshCw, Trash2, Upload } from "lucide-react";
+import { AlertTriangle, Download, FileUp, Loader2, RefreshCw, Upload } from "lucide-react";
 import type { RunluvEvent } from "@/data/events";
 import { DbError } from "@/lib/db";
 import {
@@ -30,11 +30,12 @@ import {
   type ResultEvent,
 } from "@/lib/results";
 import { cn } from "@/lib/utils";
-import { ACCENT, ACCENT_INK } from "@/lib/theme";
+import { ACCENT } from "@/lib/theme";
+import { ConfirmDelete } from "./ConfirmDelete";
 
 const select =
   "min-h-11 w-full border border-white/15 bg-white/[0.04] px-3 text-sm text-white outline-none transition-colors duration-150 hover:border-white/30 focus:border-rl-accent-ink";
-const label = "mb-1.5 block text-[10px] font-bold uppercase tracking-[0.18em] text-white/50";
+const label = "mb-1.5 block text-[11px] font-bold uppercase tracking-[0.18em] text-white/60";
 
 export function ResultsPanel({ events }: { events: RunluvEvent[] }) {
   // Solo carreras: al pase de temporada no se le suben resultados.
@@ -118,7 +119,7 @@ export function ResultsPanel({ events }: { events: RunluvEvent[] }) {
 
   if (races.length === 0) {
     return (
-      <p className="border border-white/10 p-10 text-center text-sm text-white/40">
+      <p className="border border-white/10 p-10 text-center text-sm text-white/60">
         Primero crea un evento con categorías para poder subirle resultados.
       </p>
     );
@@ -170,7 +171,7 @@ export function ResultsPanel({ events }: { events: RunluvEvent[] }) {
         </div>
 
         {spec && (
-          <p className="text-xs text-white/40 sm:col-span-2">
+          <p className="text-xs text-white/60 sm:col-span-2">
             En <strong className="text-white/70">{division}</strong> gana{" "}
             {spec.metric === "time"
               ? "el menor tiempo"
@@ -197,22 +198,21 @@ export function ResultsPanel({ events }: { events: RunluvEvent[] }) {
             type="button"
             disabled={!division}
             onClick={() => fileRef.current?.click()}
-            className="inline-flex items-center gap-2 border px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-black disabled:opacity-40"
-            style={{ background: ACCENT_INK, borderColor: ACCENT_INK }}
+            className="inline-flex min-h-11 items-center gap-2 border border-rl-accent-ink bg-rl-accent px-4 text-xs font-bold uppercase tracking-widest text-black disabled:opacity-40"
           >
-            <FileUp className="h-3.5 w-3.5" />
+            <FileUp className="h-3.5 w-3.5" aria-hidden="true" />
             Elegir CSV
           </button>
           <button
             type="button"
             disabled={!division}
             onClick={downloadTemplate}
-            className="inline-flex items-center gap-2 border border-white/20 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-white/60 transition-colors duration-150 hover:border-white/50 hover:text-white disabled:opacity-40"
+            className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white disabled:opacity-40"
           >
-            <Download className="h-3.5 w-3.5" />
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
             Plantilla
           </button>
-          {fileName && <span className="self-center text-xs text-white/40">{fileName}</span>}
+          {fileName && <span className="self-center text-xs text-white/60">{fileName}</span>}
         </div>
       </div>
 
@@ -220,12 +220,12 @@ export function ResultsPanel({ events }: { events: RunluvEvent[] }) {
       {parsed && (
         <div className="mt-6">
           {blocking.length > 0 && (
-            <div className="mb-4 border border-red-500/30 bg-red-500/5 p-4">
-              <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-red-300">
-                <AlertTriangle className="h-4 w-4" />
+            <div role="alert" className="mb-4 border border-rl-danger/40 bg-rl-danger/10 p-4">
+              <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-rl-danger">
+                <AlertTriangle className="h-4 w-4" aria-hidden="true" />
                 No se puede importar
               </p>
-              <ul className="ml-6 list-disc text-sm text-red-300/80">
+              <ul className="ml-6 list-disc text-sm text-rl-danger">
                 {blocking.map((i, n) => (
                   <li key={n}>{i.message}</li>
                 ))}
@@ -234,12 +234,12 @@ export function ResultsPanel({ events }: { events: RunluvEvent[] }) {
           )}
 
           {warnings.length > 0 && (
-            <details className="mb-4 border border-amber-400/30 bg-amber-400/5 p-4">
-              <summary className="cursor-pointer text-sm font-semibold text-amber-300">
+            <details className="mb-4 border border-rl-warning/40 bg-rl-warning/10 p-4">
+              <summary className="cursor-pointer text-sm font-semibold text-rl-warning">
                 {warnings.length} {warnings.length === 1 ? "advertencia" : "advertencias"} — se
                 puede importar igual
               </summary>
-              <ul className="ml-6 mt-2 list-disc text-sm text-amber-200/80">
+              <ul className="ml-6 mt-2 list-disc text-sm text-rl-warning">
                 {warnings.slice(0, 30).map((i, n) => (
                   <li key={n}>
                     Línea {i.line}: {i.message}
@@ -251,7 +251,7 @@ export function ResultsPanel({ events }: { events: RunluvEvent[] }) {
           )}
 
           {parsed.ignored.length > 0 && (
-            <p className="mb-4 text-xs text-white/35">
+            <p className="mb-4 text-xs text-white/60">
               Columnas ignoradas: {parsed.ignored.join(", ")}.
             </p>
           )}
@@ -265,8 +265,7 @@ export function ResultsPanel({ events }: { events: RunluvEvent[] }) {
               type="button"
               disabled={!canImport || importing}
               onClick={() => void confirmImport()}
-              className="inline-flex items-center gap-2 border px-5 py-3 text-xs font-bold uppercase tracking-widest text-black disabled:opacity-40"
-              style={{ background: ACCENT_INK, borderColor: ACCENT_INK }}
+              className="inline-flex min-h-12 items-center gap-2 border border-rl-accent-ink bg-rl-accent px-5 text-xs font-bold uppercase tracking-widest text-black disabled:opacity-40"
             >
               {importing ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -277,19 +276,29 @@ export function ResultsPanel({ events }: { events: RunluvEvent[] }) {
             </button>
           </div>
 
-          <p className="mb-3 text-xs text-white/35">
+          <p className="mb-3 text-xs text-white/60">
             Publicar reemplaza todos los resultados de {division} en este evento.
           </p>
 
-          <div className="overflow-x-auto border border-white/10">
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="Vista previa del CSV, tabla desplazable"
+            className="overflow-x-auto border border-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+          >
             <table className="w-full min-w-[720px] text-left text-sm">
+              <caption className="sr-only">
+                Vista previa de los primeros resultados interpretados del archivo, antes de
+                publicarlos en {division}.
+              </caption>
               <thead>
                 <tr style={{ background: ACCENT }}>
                   {["Pos", "Dorsal", "Participante", "Cat.", spec?.column ?? "Marca", "Estado"].map(
                     (h) => (
                       <th
                         key={h}
-                        className="px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-black"
+                        scope="col"
+                        className="px-4 py-3 text-[11px] font-bold uppercase tracking-widest text-black"
                       >
                         {h}
                       </th>
@@ -305,7 +314,7 @@ export function ResultsPanel({ events }: { events: RunluvEvent[] }) {
                     <td className="px-4 py-2.5 font-semibold text-white">
                       {r.team_name ?? [r.first_name, r.last_name].filter(Boolean).join(" ") ?? "—"}
                     </td>
-                    <td className="px-4 py-2.5 text-white/50">{r.category ?? "—"}</td>
+                    <td className="px-4 py-2.5 text-white/60">{r.category ?? "—"}</td>
                     <td className="px-4 py-2.5 tabular-nums text-white/70">
                       {spec?.metric === "time"
                         ? formatTime(r.total_seconds)
@@ -317,7 +326,7 @@ export function ResultsPanel({ events }: { events: RunluvEvent[] }) {
                       <span
                         className={cn(
                           "text-xs",
-                          r.status === "finished" ? "text-white/50" : "text-amber-300",
+                          r.status === "finished" ? "text-white/60" : "text-rl-warning",
                         )}
                       >
                         {STATUS_LABEL[r.status]}
@@ -334,13 +343,13 @@ export function ResultsPanel({ events }: { events: RunluvEvent[] }) {
       {/* ── Ya publicado ──────────────────────────────────────────────── */}
       <div className="mt-10">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="text-xs font-bold uppercase tracking-widest text-white/50">
+          <h3 className="text-xs font-bold uppercase tracking-widest text-white/60">
             Resultados publicados
           </h3>
           <button
             type="button"
             onClick={() => void loadPublished()}
-            className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-white/40 transition-colors duration-150 hover:text-white"
+            className="inline-flex min-h-11 items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/60 transition-colors duration-150 hover:text-white"
           >
             <RefreshCw className="h-3 w-3" />
             Actualizar
@@ -348,7 +357,7 @@ export function ResultsPanel({ events }: { events: RunluvEvent[] }) {
         </div>
 
         {published.length === 0 ? (
-          <p className="border border-white/10 p-8 text-center text-sm text-white/40">
+          <p className="border border-white/10 p-8 text-center text-sm text-white/60">
             Todavía no hay resultados publicados.
           </p>
         ) : (
@@ -356,24 +365,22 @@ export function ResultsPanel({ events }: { events: RunluvEvent[] }) {
             {published.map((e) => (
               <div key={e.eventId} className="border border-white/10 bg-white/[0.02] p-4">
                 <p className="mb-2 font-semibold text-white">
-                  {e.eventName} <span className="text-xs font-normal text-white/40">{e.city}</span>
+                  {e.eventName} <span className="text-xs font-normal text-white/60">{e.city}</span>
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {e.divisions.map((d) => (
                     <span
                       key={d.division}
-                      className="inline-flex items-center gap-2 border border-white/15 px-3 py-1.5 text-xs text-white/60"
+                      className="inline-flex items-center gap-2 border border-white/15 px-3 py-1 text-xs text-white/70"
                     >
                       {d.division}
-                      <span className="tabular-nums text-white/35">{d.entries}</span>
-                      <button
-                        type="button"
-                        onClick={() => void removeDivision(e.eventId, d.division)}
-                        aria-label={`Eliminar resultados de ${d.division} en ${e.eventName}`}
-                        className="text-white/30 transition-colors duration-150 hover:text-red-400"
-                      >
-                        <Trash2 className="h-3 w-3" />
-                      </button>
+                      <span className="tabular-nums text-white/60">{d.entries}</span>
+                      <ConfirmDelete
+                        label={`Eliminar resultados de ${d.division} en ${e.eventName}`}
+                        question={`¿Borrar los ${d.entries} resultados de ${d.division}?`}
+                        className="border-0"
+                        onConfirm={() => void removeDivision(e.eventId, d.division)}
+                      />
                     </span>
                   ))}
                 </div>

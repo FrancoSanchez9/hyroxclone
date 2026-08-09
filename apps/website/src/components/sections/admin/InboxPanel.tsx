@@ -6,6 +6,10 @@
  *
  * El estado (nuevo / leído / respondido / archivado) es del admin, no del
  * remitente: sirve para saber qué falta atender sin borrar el histórico.
+ *
+ * DECISIÓN PENDIENTE DEL CLIENTE: sin breakpoints propios. Falta decidir si el
+ * panel es sólo de escritorio; la lista es de tarjetas apiladas, así que no
+ * desborda el documento en móvil. No rediseñar hasta tener esa decisión.
  */
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -20,7 +24,6 @@ import {
   type InboxKind,
 } from "@/lib/forms";
 import { cn } from "@/lib/utils";
-import { ACCENT_INK } from "@/lib/theme";
 
 const KINDS: { id: InboxKind; label: string }[] = [
   { id: "contacto", label: "Contacto" },
@@ -89,11 +92,12 @@ export function InboxPanel({ onCountsChanged }: { onCountsChanged?: () => void }
               key={k.id}
               type="button"
               onClick={() => setKind(k.id)}
+              aria-pressed={kind === k.id}
               className={cn(
-                "border px-4 py-2.5 text-xs font-bold uppercase tracking-widest transition-colors duration-150 active:scale-[0.96]",
+                "min-h-11 border px-4 text-xs font-bold uppercase tracking-widest transition-colors duration-150 active:scale-[0.96]",
                 kind === k.id
                   ? "border-rl-accent-ink text-rl-accent-ink"
-                  : "border-white/15 text-white/50 hover:border-white/40 hover:text-white",
+                  : "border-white/15 text-white/60 hover:border-white/40 hover:text-white",
               )}
             >
               {k.label}
@@ -103,31 +107,31 @@ export function InboxPanel({ onCountsChanged }: { onCountsChanged?: () => void }
         <button
           type="button"
           onClick={() => void load()}
-          className="inline-flex items-center gap-2 border border-white/20 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-white/60 transition-colors duration-150 hover:border-white/50 hover:text-white active:scale-[0.96]"
+          className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white active:scale-[0.96]"
         >
-          <RefreshCw className="h-3.5 w-3.5" />
+          <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
           Actualizar
         </button>
       </div>
 
       {error ? (
-        <div className="flex flex-col items-start gap-4 border border-red-500/30 bg-red-500/5 p-6">
-          <p className="flex items-center gap-2 text-sm text-red-300">
-            <AlertTriangle className="h-4 w-4 shrink-0" />
+        <div className="flex flex-col items-start gap-4 border border-rl-danger/40 bg-rl-danger/10 p-6">
+          <p role="alert" className="flex items-center gap-2 text-sm text-rl-danger">
+            <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
             {error}
           </p>
           <button
             type="button"
             onClick={() => void load()}
-            className="inline-flex items-center gap-2 border border-white/20 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-white/60 transition-colors duration-150 hover:border-white/50 hover:text-white"
+            className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white"
           >
-            <RefreshCw className="h-3.5 w-3.5" />
+            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             Reintentar
           </button>
         </div>
       ) : loading ? (
-        <div className="flex items-center gap-3 border border-white/10 p-8 text-sm text-white/50">
-          <Loader2 className="h-4 w-4 animate-spin" />
+        <div className="flex items-center gap-3 border border-white/10 p-8 text-sm text-white/60">
+          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
           Cargando…
         </div>
       ) : (
@@ -146,20 +150,17 @@ export function InboxPanel({ onCountsChanged }: { onCountsChanged?: () => void }
                     <h3 className="flex flex-wrap items-center gap-2 font-semibold text-white">
                       {entry.title}
                       {entry.status === "new" && (
-                        <span
-                          className="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-black"
-                          style={{ background: ACCENT_INK }}
-                        >
+                        <span className="bg-rl-accent px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-widest text-black">
                           Nuevo
                         </span>
                       )}
                     </h3>
-                    <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/50">
+                    <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/60">
                       <a
                         href={`mailto:${entry.email}`}
                         className="inline-flex items-center gap-1.5 transition-colors duration-150 hover:text-white"
                       >
-                        <Mail className="h-3 w-3" />
+                        <Mail className="h-3 w-3" aria-hidden="true" />
                         {entry.email}
                       </a>
                       {entry.phone && (
@@ -167,7 +168,7 @@ export function InboxPanel({ onCountsChanged }: { onCountsChanged?: () => void }
                           href={`tel:${entry.phone}`}
                           className="inline-flex items-center gap-1.5 transition-colors duration-150 hover:text-white"
                         >
-                          <Phone className="h-3 w-3" />
+                          <Phone className="h-3 w-3" aria-hidden="true" />
                           {entry.phone}
                         </a>
                       )}
@@ -185,7 +186,7 @@ export function InboxPanel({ onCountsChanged }: { onCountsChanged?: () => void }
                       onChange={(e) =>
                         void changeStatus(entry, e.target.value as ApplicationStatus)
                       }
-                      className="min-h-10 border border-white/15 bg-white/[0.04] px-3 text-xs font-bold uppercase tracking-widest text-white/70 outline-none transition-colors duration-150 hover:border-white/40 focus:border-rl-accent-ink disabled:opacity-50"
+                      className="min-h-11 border border-white/15 bg-white/[0.04] px-3 text-xs font-bold uppercase tracking-widest text-white/70 outline-none transition-colors duration-150 hover:border-white/40 focus:border-rl-accent-ink disabled:opacity-50"
                     >
                       {STATUSES.map((s) => (
                         <option key={s} value={s} className="bg-rl-surface-canvas">
@@ -200,7 +201,7 @@ export function InboxPanel({ onCountsChanged }: { onCountsChanged?: () => void }
                   <dl className="mb-3 flex flex-wrap gap-x-6 gap-y-1 text-xs">
                     {entry.details.map((d) => (
                       <div key={d.label} className="flex gap-1.5">
-                        <dt className="font-bold uppercase tracking-widest text-white/35">
+                        <dt className="font-bold uppercase tracking-widest text-white/60">
                           {d.label}:
                         </dt>
                         <dd className="text-white/70">{d.value}</dd>
@@ -219,7 +220,7 @@ export function InboxPanel({ onCountsChanged }: { onCountsChanged?: () => void }
           </div>
 
           {visible.length === 0 && (
-            <p className="border border-white/10 p-10 text-center text-sm text-white/40">
+            <p className="border border-white/10 p-10 text-center text-sm text-white/60">
               Nada por aquí todavía.
             </p>
           )}
@@ -228,7 +229,7 @@ export function InboxPanel({ onCountsChanged }: { onCountsChanged?: () => void }
             <button
               type="button"
               onClick={() => setShowArchived((v) => !v)}
-              className="mt-4 text-xs font-bold uppercase tracking-widest text-white/40 transition-colors duration-150 hover:text-white"
+              className="mt-4 min-h-11 text-xs font-bold uppercase tracking-widest text-white/60 transition-colors duration-150 hover:text-white"
             >
               {showArchived ? "Ocultar archivados" : `Ver ${archivedCount} archivados`}
             </button>

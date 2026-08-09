@@ -1,7 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { guardPage } from "@/lib/site-pages";
 import { useEffect, useState } from "react";
-import { useSession } from "@/lib/auth";
 import { m, AnimatePresence } from "framer-motion";
 import { getEvent, getEvents } from "@/lib/events";
 import { seasonName } from "@/lib/season";
@@ -28,10 +27,6 @@ type TabId = (typeof TABS)[number]["id"];
 function EventDetailPage() {
   const navigate = useNavigate();
   const { event, events } = Route.useLoaderData();
-  // Solo decide el texto del botón: comprar funciona igual como invitado, el paso de
-  // identificarse lo resuelve /checkout. Arranca en null tanto en SSR como en el
-  // primer render del cliente, así que no hay mismatch al hidratar.
-  const { session } = useSession();
 
   const [selectedDivision, setSelectedDivision] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
@@ -119,7 +114,7 @@ function EventDetailPage() {
                       type="button"
                       onClick={() => setTab(t.id)}
                       className={`relative shrink-0 px-4 py-4 text-xs font-bold uppercase tracking-widest transition-colors duration-150 ${
-                        active ? "text-white" : "text-white/50 hover:text-white/70"
+                        active ? "text-white" : "text-white/60 hover:text-white/80"
                       }`}
                     >
                       {t.label}
@@ -179,7 +174,7 @@ function EventDetailPage() {
                 className="px-6 py-6 border-b border-white/10"
                 style={{ background: "var(--color-rl-surface-raised)" }}
               >
-                <p className="text-[10px] font-bold uppercase tracking-widest text-white/50 mb-1">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-white/60 mb-1">
                   Precio actual
                 </p>
                 {activePriceTier ? (
@@ -189,12 +184,12 @@ function EventDetailPage() {
                       style={{ fontFamily: "'Bebas Neue', sans-serif" }}
                     >
                       ${activePriceTier.price.toLocaleString("es-MX")}
-                      <span className="text-lg ml-1 text-white/50">{event.currency}</span>
+                      <span className="text-lg ml-1 text-white/60">{event.currency}</span>
                     </p>
-                    <p className="mt-1 text-[11px] text-white/50">{activePriceTier.label}</p>
+                    <p className="mt-1 text-xs text-white/60">{activePriceTier.label}</p>
                   </>
                 ) : (
-                  <p className="text-2xl font-normal text-white/50">Consultar precio</p>
+                  <p className="text-2xl font-normal text-white/60">Consultar precio</p>
                 )}
               </div>
 
@@ -204,10 +199,9 @@ function EventDetailPage() {
                 style={{ background: "var(--color-rl-surface-subtle)" }}
               >
                 {event.soldOut ? (
-                  <div
-                    className="flex items-center justify-center h-14 text-sm font-bold uppercase tracking-widest text-black/40"
-                    style={{ background: "#555" }}
-                  >
+                  /* Antes: #555 con text-black/40 — literal fuera de tema y con contraste
+                     ilegible. Ahora usa tokens bitemáticos. */
+                  <div className="flex h-14 items-center justify-center border border-white/15 bg-white/[0.06] text-sm font-bold uppercase tracking-widest text-white/60">
                     Agotado
                   </div>
                 ) : (
@@ -217,16 +211,17 @@ function EventDetailPage() {
                     className="cursor-pointer flex items-center justify-center h-14 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-150 hover:brightness-95 active:scale-[0.96]"
                     style={{ background: ACCENT }}
                   >
+                    {/* Sin rama de sesión: comprar de invitado es la ruta principal del
+                        checkout ("No necesitas cuenta para inscribirte"), así que prometer
+                        un inicio de sesión aquí contradecía la primera pantalla. */}
                     {!readyToBuy
                       ? "Elige división y categoría"
-                      : session
-                        ? `Comprar ${quantity} ${quantity === 1 ? "pase" : "pases"}`
-                        : "Inicia sesión para comprar"}
+                      : `Comprar ${quantity} ${quantity === 1 ? "pase" : "pases"}`}
                   </button>
                 )}
 
                 {event.spotsLeft !== undefined && !event.soldOut && (
-                  <p className="text-center text-[11px] text-white/50">
+                  <p className="text-center text-xs text-white/60">
                     Solo quedan{" "}
                     <span className="tabular-nums font-bold text-rl-accent-ink">
                       {event.spotsLeft}
@@ -247,23 +242,23 @@ function EventDetailPage() {
                   >
                     {selectedDivision && (
                       <div className="flex justify-between text-xs">
-                        <span className="text-white/50 uppercase tracking-wide">División</span>
+                        <span className="text-white/60 uppercase tracking-wide">División</span>
                         <span className="font-bold text-white">{selectedDivision}</span>
                       </div>
                     )}
                     {selectedCategory && (
                       <div className="flex justify-between text-xs">
-                        <span className="text-white/50 uppercase tracking-wide">Categoría</span>
+                        <span className="text-white/60 uppercase tracking-wide">Categoría</span>
                         <span className="font-bold text-white">{selectedCategory}</span>
                       </div>
                     )}
                     <div className="flex justify-between text-xs">
-                      <span className="text-white/50 uppercase tracking-wide">Pases</span>
+                      <span className="text-white/60 uppercase tracking-wide">Pases</span>
                       <span className="font-bold text-white tabular-nums">{quantity}</span>
                     </div>
                     {readyToBuy && activePriceTier && (
                       <div className="flex justify-between border-t border-white/10 pt-2 text-xs">
-                        <span className="text-white/50 uppercase tracking-wide">Total</span>
+                        <span className="text-white/60 uppercase tracking-wide">Total</span>
                         <span className="font-bold tabular-nums text-rl-accent-ink">
                           ${total.toLocaleString("es-MX")} {event.currency}
                         </span>
@@ -278,7 +273,7 @@ function EventDetailPage() {
                 className="px-6 py-6 border-t border-white/10 flex flex-col gap-3"
                 style={{ background: "var(--color-rl-surface-raised)" }}
               >
-                <p className="text-[10px] font-bold uppercase tracking-widest text-white/50 mb-1">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-white/60 mb-1">
                   Incluye
                 </p>
                 {[

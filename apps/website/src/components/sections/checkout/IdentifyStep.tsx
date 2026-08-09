@@ -17,7 +17,7 @@ export function IdentifyStep({
 }) {
   return (
     <div className="flex flex-col gap-6">
-      <p className="text-sm text-white/55">
+      <p className="text-sm text-white/60">
         No necesitas cuenta para inscribirte. Con tu nombre y un contacto —correo o WhatsApp— basta.
       </p>
 
@@ -25,7 +25,7 @@ export function IdentifyStep({
         <Button variant="primary" size="lg" className="w-full" onClick={onContinueAsGuest}>
           Continuar como invitado <ArrowRight size={16} />
         </Button>
-        <p className="text-[11px] text-white/40">Dos pasos: tus datos y el pago.</p>
+        <p className="text-xs text-white/60">Dos pasos: tus datos y el pago.</p>
       </div>
 
       <div className="flex items-center gap-3">
@@ -48,13 +48,13 @@ export function IdentifyStep({
               className="transition-transform duration-150 group-hover:translate-x-1"
             />
           </span>
-          <span className="mt-1 block text-sm text-white/55">
+          <span className="mt-1 block text-sm text-white/60">
             Llenamos tus datos por ti y el boleto queda guardado en tu panel, junto con tus sellos
             del pasaporte.
           </span>
           {/* El botón navega fuera del checkout; sin esta promesa explícita la gente
               teme perder lo que ya eligió y prefiere no tocarlo. */}
-          <span className="mt-2 block text-[11px] text-white/40">
+          <span className="mt-2 block text-xs text-white/60">
             Te regresamos aquí con tu inscripción tal como la dejaste.
           </span>
         </span>

@@ -29,7 +29,7 @@ export function ChampionshipTeaserSection() {
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 70% 60% at 50% 100%, rgba(212,255,0,0.12) 0%, transparent 70%)",
+                "radial-gradient(ellipse 70% 60% at 50% 100%, rgb(var(--color-rl-accent-rgb) / 0.12) 0%, transparent 70%)",
             }}
           />
 
@@ -52,7 +52,7 @@ export function ChampionshipTeaserSection() {
             >
               Autódromo Hermanos Rodríguez
             </p>
-            <p className="mx-auto max-w-lg text-sm leading-relaxed text-white/55">
+            <p className="mx-auto max-w-lg text-sm leading-relaxed text-white/70">
               Después de recorrer Puebla, León, Guadalajara y Monterrey, los corredores clasificados
               se reúnen en la Ciudad de México para el desafío más importante de la temporada —
               donde cada kilómetro del año encuentra su momento, y comienza la siguiente vuelta.

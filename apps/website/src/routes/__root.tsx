@@ -6,6 +6,15 @@ import { getPageVisibility } from "@/lib/site-pages";
 // una lectura a Supabase aquí quedaría en el camino crítico del SSR de todo el sitio
 // para un texto de meta/JSON-LD que cambia una vez por temporada.
 import { SEASON_NAME, SEASON_START_YEAR } from "@/data/season";
+// Las cifras de temporada (paradas, modalidades) salen de un solo lugar. El módulo
+// no importa nada, justamente para poder consumirse desde aquí sin arrastrar
+// `packages/content` a un ciclo de chunks ni trabajo al SSR de todas las rutas.
+import {
+  QUALIFYING_STOPS,
+  RACE_FORMAT_COUNT,
+  RACE_FORMATS_SENTENCE,
+  SEASON_STOPS,
+} from "@/data/season-facts";
 import "@/globals.css";
 
 // JSON-LD structured data — moved here from the old index.html so it ships in the
@@ -17,8 +26,7 @@ const ORGANIZATION_SCHEMA = {
   name: "runluv",
   legalName: "runluv®",
   url: "https://www.runluv.run",
-  description:
-    "Experiencia mexicana de running que transforma los autódromos en pistas para corredores de todos los niveles. Modalidades La Última Vuelta, Cada Paso Cuenta, 5K y 10K en Puebla, Guadalajara, León, Monterrey y Ciudad de México.",
+  description: `Experiencia mexicana de running que transforma los autódromos en pistas para corredores de todos los niveles. Modalidades ${RACE_FORMATS_SENTENCE} en Puebla, Guadalajara, León, Monterrey y Ciudad de México.`,
   slogan: "Resiste hasta el final",
   address: { "@type": "PostalAddress", addressCountry: "MX" },
   contactPoint: {
@@ -87,7 +95,7 @@ const faqSchema = () => ({
       name: "¿Qué modalidades existen en runluv®?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "La Última Vuelta (resistencia con eliminación progresiva: completa cada vuelta antes del tiempo límite o quedas eliminado), Cada Paso Cuenta (máxima distancia acumulada en 4 horas) y carreras tradicionales de 5K y 10K. Hay categorías individuales Open y Pro, Doubles, Teams y Corporate Teams.",
+        text: `En cada parada hay ${RACE_FORMAT_COUNT} modalidades: La Última Vuelta (resistencia con eliminación progresiva: completa cada vuelta antes del tiempo límite o quedas eliminado), Cada Paso Cuenta (máxima distancia acumulada en 4 horas) y las carreras tradicionales de 5K y 10K. La Gran Final suma una quinta, LUV Pro, para corredores de nivel competitivo. Dentro de cada modalidad se compite en categorías: Individual Open, Individual Pro, Doubles y Teams en las de resistencia, y por rango de edad en 5K y 10K.`,
       },
     },
     {
@@ -103,7 +111,7 @@ const faqSchema = () => ({
       name: "¿Cuándo y dónde son los eventos runluv®?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: `La ${SEASON_NAME.toLowerCase()} de runluv® inicia en ${SEASON_START_YEAR} con sedes clasificatorias en los autódromos de Puebla, Guadalajara, León y Monterrey, y la Gran Final en el Autódromo Hermanos Rodríguez de la Ciudad de México.`,
+        text: `La ${SEASON_NAME.toLowerCase()} de runluv® son ${SEASON_STOPS} paradas e inicia en ${SEASON_START_YEAR}: ${QUALIFYING_STOPS} sedes clasificatorias en los autódromos de Puebla, Guadalajara, León y Monterrey, y la Gran Final en el Autódromo Hermanos Rodríguez de la Ciudad de México.`,
       },
     },
     {
@@ -134,10 +142,21 @@ function RootDocument() {
     <html lang="es" suppressHydrationWarning>
       <head>
         <HeadContent />
-        {/* Aplica el tema light antes del primer paint para evitar parpadeo */}
+        {/*
+          Resuelve el tema antes del primer paint: es lo único que evita el parpadeo,
+          por eso va inline y síncrono en el head y no en un módulo. Tres estados de
+          preferencia, no dos:
+            "light" / "dark" → se estampa el valor guardado tal cual;
+            "system"         → se consulta prefers-color-scheme aquí mismo, en el
+                               mismo tick, así que tampoco parpadea;
+            ausente          → no se estampa nada y manda el dark-first del CSS,
+                               que es el comportamiento que el sitio ya tenía.
+          Los valores desconocidos caen en "ausente" a propósito: un localStorage
+          corrupto no debe poder pintar el sitio de un tema inexistente.
+        */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("rl-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`,
+            __html: `try{var t=localStorage.getItem("rl-theme");if(t==="system")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`,
           }}
         />
         <script
@@ -178,7 +197,7 @@ export const Route = createRootRoute({
       { title: "runluv® — Corre los autódromos de México y descubre tu límite" },
       {
         name: "description",
-        content: `runluv® transforma los autódromos de México en pistas para corredores. Elige tu reto — La Última Vuelta, Cada Paso Cuenta, 5K o 10K — y vive la ${SEASON_NAME.toLowerCase()}: Puebla, Guadalajara, León, Monterrey y la Gran Final en CDMX.`,
+        content: `runluv® transforma los autódromos de México en pistas para corredores. Elige tu reto — ${RACE_FORMATS_SENTENCE} — y vive la ${SEASON_NAME.toLowerCase()} en ${SEASON_STOPS} paradas: Puebla, Guadalajara, León, Monterrey y la Gran Final en CDMX.`,
       },
       { name: "robots", content: "index, follow, max-snippet:-1, max-image-preview:large" },
       // Open Graph — og:url / og:image / twitter:image apuntan temporalmente a
@@ -192,7 +211,7 @@ export const Route = createRootRoute({
       },
       {
         property: "og:description",
-        content: `Running sobre los autódromos de México. Elige tu reto — La Última Vuelta, Cada Paso Cuenta, 5K o 10K — y vive la ${SEASON_NAME.toLowerCase()} con la Gran Final en el Autódromo Hermanos Rodríguez.`,
+        content: `Running sobre los autódromos de México. Elige tu reto — ${RACE_FORMATS_SENTENCE} — y vive la ${SEASON_NAME.toLowerCase()} con la Gran Final en el Autódromo Hermanos Rodríguez.`,
       },
       { property: "og:image", content: "https://www.runluv.run/og-image.jpg" },
       { property: "og:image:width", content: "1200" },

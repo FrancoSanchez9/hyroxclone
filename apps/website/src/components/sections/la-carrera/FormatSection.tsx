@@ -27,7 +27,7 @@ const STEPS = [
 export function FormatSection() {
   return (
     <section
-      className="relative w-full overflow-hidden py-20 md:py-28"
+      className="rl-deferred-section relative w-full overflow-hidden py-20 md:py-28"
       style={{
         background:
           "linear-gradient(180deg, var(--color-rl-surface-subtle) 0%, var(--color-rl-surface-raised) 100%)",
@@ -48,7 +48,10 @@ export function FormatSection() {
       <div
         aria-hidden="true"
         className="animate-blob-slow pointer-events-none absolute -right-48 top-20 h-[32rem] w-[32rem] rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(212,255,0,0.06), transparent 70%)" }}
+        style={{
+          background:
+            "radial-gradient(circle, rgb(var(--color-rl-accent-rgb) / 0.06), transparent 70%)",
+        }}
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-14 max-w-2xl">
@@ -63,7 +66,7 @@ export function FormatSection() {
             accent={["FUNCIONA"]}
             className="text-5xl text-white sm:text-6xl md:text-7xl"
           />
-          <p className="mt-4 text-sm leading-relaxed text-white/55 sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-white/70 sm:text-base">
             No hay estaciones ni obstáculos. Solo tú, el circuito y tu desafío. runluv® se corre en
             tres pasos.
           </p>

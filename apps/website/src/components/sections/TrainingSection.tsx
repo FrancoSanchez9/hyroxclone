@@ -72,7 +72,12 @@ function TrainingCard({ card, index }: { card: (typeof trainingCards)[number]; i
     >
       <Card className="h-full overflow-hidden border-t-2 border-t-transparent transition-colors duration-200 group-hover:border-t-rl-accent-ink">
         {imageUrl && (
-          <div className="relative h-44 overflow-hidden">
+          // `to-black/70` es un velo sobre fotografía: no se invierte, y hace
+          // bien en no hacerlo. Pero entonces lo que va encima también tiene que
+          // quedarse en tema oscuro — antes el icono lo resolvía con un
+          // `text-[#ffffff]` literal, que es la misma decisión tomada a mano y
+          // sin scope. `stay-dark` lo hace explícito y reutilizable.
+          <div className="stay-dark relative h-44 overflow-hidden">
             <img
               src={imageUrl}
               width={600}
@@ -87,7 +92,7 @@ function TrainingCard({ card, index }: { card: (typeof trainingCards)[number]; i
             />
             <div className="absolute inset-0 bg-linear-to-b from-transparent to-black/70" />
             <div className="absolute bottom-3 left-4">
-              <Icon size={24} className="text-[#ffffff]" aria-hidden="true" />
+              <Icon size={24} className="text-white" aria-hidden="true" />
             </div>
           </div>
         )}
@@ -134,7 +139,10 @@ export function TrainingSection() {
       <div
         aria-hidden="true"
         className="animate-blob pointer-events-none absolute -right-48 top-10 h-[30rem] w-[30rem] rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(212,255,0,0.07), transparent 70%)" }}
+        style={{
+          background:
+            "radial-gradient(circle, rgb(var(--color-rl-accent-rgb) / 0.07), transparent 70%)",
+        }}
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <m.div
@@ -152,7 +160,7 @@ export function TrainingSection() {
             accent={["RUNLUV®"]}
             className="text-balance text-6xl text-white sm:text-7xl md:text-8xl"
           />
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/50 sm:text-base text-pretty">
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/60 sm:text-base text-pretty">
             Prepárate para tu desafío, conoce el circuito y llega listo para disfrutar cada
             kilómetro.
           </p>
@@ -179,7 +187,7 @@ export function TrainingSection() {
           >
             Corre. Descansa. Comparte. Vuelve a correr.
           </p>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/50 text-pretty">
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/60 text-pretty">
             En runluv® cada kilómetro cuenta, cada meta merece celebrarse y cada llegada marca el
             inicio del siguiente desafío.
           </p>

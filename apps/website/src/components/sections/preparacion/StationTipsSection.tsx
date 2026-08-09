@@ -42,7 +42,7 @@ export function StationTipsSection() {
             accent={["DESAFÍO"]}
             className="text-5xl text-white sm:text-6xl md:text-7xl"
           />
-          <p className="mt-4 text-sm leading-relaxed text-white/55 sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-white/70 sm:text-base">
             Cada modalidad se corre distinto. Así se prepara cada una.
           </p>
         </div>
@@ -68,11 +68,11 @@ export function StationTipsSection() {
               </div>
               <span
                 className="w-fit border px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest"
-                style={{ borderColor: "rgba(212,255,0,0.4)", color: ACCENT_INK }}
+                style={{ borderColor: "rgb(var(--color-rl-accent-rgb) / 0.4)", color: ACCENT_INK }}
               >
                 {t.badge}
               </span>
-              <p className="text-sm leading-relaxed text-white/60">{t.tip}</p>
+              <p className="text-sm leading-relaxed text-white/70">{t.tip}</p>
             </m.div>
           ))}
         </div>

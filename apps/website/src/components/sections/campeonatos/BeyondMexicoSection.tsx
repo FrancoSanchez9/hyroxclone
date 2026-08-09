@@ -28,7 +28,7 @@ export function BeyondMexicoSection({
             style={{ color: ACCENT_INK }}
             aria-hidden="true"
           />
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/50">La visión</p>
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/65">La visión</p>
           <h2
             className="mt-4 text-[clamp(3rem,9vw,7rem)] font-normal uppercase leading-[0.9] tracking-wide text-white text-balance"
             style={{ fontFamily: "'Bebas Neue', sans-serif" }}
@@ -55,7 +55,7 @@ export function BeyondMexicoSection({
             rankings globales y finales donde corredores de distintos países se encuentren para
             descubrir hasta dónde son capaces de llegar.
           </p>
-          <p className="text-white/55">Pero toda gran ruta comienza con una primera vuelta.</p>
+          <p className="text-white/70">Pero toda gran ruta comienza con una primera vuelta.</p>
         </m.div>
 
         <m.p

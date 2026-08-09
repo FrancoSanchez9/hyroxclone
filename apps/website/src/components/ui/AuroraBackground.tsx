@@ -3,10 +3,18 @@ import { cn } from "@/lib/utils";
 type Intensity = "strong" | "subtle";
 
 /**
- * Aurora backdrop — three blurred color fields (lime → emerald → cyan) drifting
- * on independent orbits. Pure CSS animation (SSR-safe, compositor-only), so it
- * runs at first paint and collapses under prefers-reduced-motion via the global
- * rule. The parent section must be `relative overflow-hidden`.
+ * Fondo aurora — tres campos de color desenfocados (lima → esmeralda → cian) que
+ * derivan en órbitas independientes. Animación CSS pura (segura en SSR, sólo
+ * compositor): corre desde el primer pintado y se colapsa bajo
+ * `prefers-reduced-motion` por la regla global. La sección padre debe ser
+ * `relative overflow-hidden`.
+ *
+ * PRESUPUESTO: como máximo UNA por viewport. Cada instancia son tres capas de
+ * `blur(80px)` a 45–55vmax animadas en bucle; el home llegó a montar cuatro a la
+ * vez (hero, desafíos, próximas carreras y pase) = doce capas concurrentes, y el
+ * coste es de composición pura, así que no se nota en el perfil de JS pero sí en
+ * la batería y en la fluidez del scroll. Hoy en el home sólo la usa el hero. Si
+ * una sección necesita atmósfera, un gradiente radial estático cuesta cero.
  */
 export function AuroraBackground({
   intensity = "subtle",

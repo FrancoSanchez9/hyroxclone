@@ -5,40 +5,20 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/Card"
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
 import { Reveal } from "@/components/ui/Reveal";
 import { MapPin, Calendar, ArrowRight } from "lucide-react";
-import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { ACCENT } from "@/lib/theme";
 import { PageLink } from "@/components/ui/PageLink";
+import { formatDateRangeShort } from "@/lib/formatDate";
 
-function formatDateRange(dateStr: string, endDateStr?: string): string {
-  const start = new Date(dateStr + "T00:00:00");
-  const day = start.toLocaleDateString("en-US", { day: "2-digit" }).toUpperCase();
-  const month = start
-    .toLocaleDateString("en-US", { month: "short" })
-    .toUpperCase()
-    .replace(".", "");
-  const year = start.getFullYear();
-
-  if (!endDateStr) {
-    return `${day} ${month} ${year}`;
-  }
-
-  const end = new Date(endDateStr + "T00:00:00");
-  const endDay = end.toLocaleDateString("en-US", { day: "2-digit" }).toUpperCase();
-  const endMonth = end
-    .toLocaleDateString("en-US", { month: "short" })
-    .toUpperCase()
-    .replace(".", "");
-
-  if (month === endMonth) {
-    return `${day} — ${endDay} ${endMonth} ${year}`;
-  }
-
-  return `${day} ${month} — ${endDay} ${endMonth} ${year}`;
-}
+/**
+ * "Agotado", una sola vez y en español. Antes convivían "SOLD OUT", "Sold Out" y
+ * "Sold Out": tres capitalizaciones del mismo estado, en inglés, en un sitio en
+ * español mexicano.
+ */
+const SOLD_OUT_LABEL = "Agotado";
 
 function FeaturedEventCard({ event }: { event: RunluvEvent }) {
   return (
-    <div className="stay-dark relative w-full overflow-hidden rounded-lg border border-white/10 transition-[transform,box-shadow] duration-220 ease-out-strong hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(212,255,0,0.16)]">
+    <div className="stay-dark relative w-full overflow-hidden rounded-lg border border-white/10 transition-[transform,box-shadow] duration-220 ease-out-strong hover:-translate-y-1 hover:shadow-[0_24px_60px_rgb(var(--color-rl-accent-rgb)/0.16)]">
       {event.imageUrl && (
         <img
           src={event.imageUrl}
@@ -60,8 +40,8 @@ function FeaturedEventCard({ event }: { event: RunluvEvent }) {
             DESTACADO
           </Badge>
           {event.soldOut && (
-            <Badge variant="dark" className="border border-white/20">
-              SOLD OUT
+            <Badge variant="dark" className="border border-white/20 uppercase tracking-widest">
+              {SOLD_OUT_LABEL}
             </Badge>
           )}
         </div>
@@ -78,10 +58,10 @@ function FeaturedEventCard({ event }: { event: RunluvEvent }) {
             <div className="flex items-center gap-2 text-rl-accent-ink">
               <Calendar className="w-4 h-4 shrink-0" />
               <span className="text-sm font-semibold tracking-wider">
-                {formatDateRange(event.date, event.endDate)}
+                {formatDateRangeShort(event.date, event.endDate)}
               </span>
             </div>
-            <div className="flex items-center gap-2 text-white/50">
+            <div className="flex items-center gap-2 text-white/60">
               <MapPin className="w-4 h-4 shrink-0" />
               <span className="text-sm">
                 {event.venue} — {event.city}, {event.country}
@@ -92,7 +72,7 @@ function FeaturedEventCard({ event }: { event: RunluvEvent }) {
 
         <div className="flex flex-wrap gap-2">
           {event.categories.map((cat) => (
-            <Badge key={cat} variant="outline" className="text-white/50 border-white/20 text-xs">
+            <Badge key={cat} variant="outline" className="border-white/20 text-xs text-white/60">
               {cat}
             </Badge>
           ))}
@@ -108,8 +88,8 @@ function FeaturedEventCard({ event }: { event: RunluvEvent }) {
             </div>
           )}
           {event.soldOut ? (
-            <Button size="lg" variant="outline" disabled className="opacity-40 cursor-not-allowed">
-              Sold Out
+            <Button size="lg" variant="outline" disabled className="cursor-not-allowed opacity-60">
+              {SOLD_OUT_LABEL}
             </Button>
           ) : (
             <PageLink
@@ -128,7 +108,7 @@ function FeaturedEventCard({ event }: { event: RunluvEvent }) {
 
 function EventCard({ event }: { event: RunluvEvent }) {
   return (
-    <div className="group h-full transition-[transform,box-shadow] duration-220 ease-out-strong hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(0,0,0,0.5),0_0_32px_rgba(212,255,0,0.08)]">
+    <div className="group h-full transition-[transform,box-shadow] duration-220 ease-out-strong hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(0,0,0,0.5),0_0_32px_rgb(var(--color-rl-accent-rgb)/0.08)]">
       <Card hover className="flex flex-col h-full overflow-hidden">
         {event.imageUrl && (
           <div className="relative h-36 overflow-hidden">
@@ -151,10 +131,13 @@ function EventCard({ event }: { event: RunluvEvent }) {
           <div className="flex items-center gap-2 text-rl-accent-ink mb-1">
             <Calendar className="w-3.5 h-3.5 shrink-0" />
             <span className="text-xs font-bold tracking-widest">
-              {formatDateRange(event.date, event.endDate)}
+              {formatDateRangeShort(event.date, event.endDate)}
             </span>
           </div>
           <h4
+            // `line-clamp-2` puede cortar el nombre de la carrera: el título completo
+            // queda disponible al pasar el cursor.
+            title={event.name}
             className="font-display text-xl text-white leading-none uppercase tracking-wide line-clamp-2"
             style={{ fontFamily: "'Bebas Neue', sans-serif" }}
           >
@@ -163,7 +146,7 @@ function EventCard({ event }: { event: RunluvEvent }) {
         </CardHeader>
 
         <CardContent className="flex-1 pt-0">
-          <div className="flex items-start gap-2 text-white/50 mb-4">
+          <div className="mb-4 flex items-start gap-2 text-white/60">
             <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" />
             <span className="text-xs leading-relaxed">
               {event.venue}
@@ -174,7 +157,7 @@ function EventCard({ event }: { event: RunluvEvent }) {
 
           <div className="flex flex-wrap gap-1.5">
             {event.categories.map((cat) => (
-              <Badge key={cat} variant="dark" className="text-[10px] px-2 py-0.5">
+              <Badge key={cat} variant="dark" className="px-2 py-0.5 text-xs">
                 {cat}
               </Badge>
             ))}
@@ -191,8 +174,8 @@ function EventCard({ event }: { event: RunluvEvent }) {
             </div>
           )}
           {event.soldOut ? (
-            <span className="text-xs text-white/60 uppercase tracking-widest font-semibold">
-              Sold Out
+            <span className="text-xs font-semibold uppercase tracking-widest text-white/60">
+              {SOLD_OUT_LABEL}
             </span>
           ) : (
             <PageLink
@@ -218,7 +201,6 @@ export function UpcomingEventsSection({ events }: { events: RunluvEvent[] }) {
       className="relative w-full overflow-hidden py-20 md:py-28"
       style={{ background: "var(--color-rl-surface-subtle)" }}
     >
-      <AuroraBackground intensity="subtle" className="opacity-40" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 md:mb-16">
           <AnimatedTitle

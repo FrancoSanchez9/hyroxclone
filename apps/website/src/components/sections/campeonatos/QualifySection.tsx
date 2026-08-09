@@ -1,20 +1,41 @@
-import { m } from "framer-motion";
 import { Trophy, ArrowRight } from "lucide-react";
 import { type RunluvEvent } from "@/data/events";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
-import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
+import { Reveal } from "@/components/ui/Reveal";
+import { ACCENT, ACCENT_INK } from "@/lib/theme";
 import { PageLink } from "@/components/ui/PageLink";
-
-const MONTHS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
-function shortDate(dateStr: string) {
-  const d = new Date(dateStr + "T00:00:00");
-  return `${d.getDate()} ${MONTHS[d.getMonth()].toUpperCase()} ${d.getFullYear()}`;
-}
+import { formatDateShort } from "@/lib/formatDate";
 
 export function QualifySection({ events }: { events: RunluvEvent[] }) {
   // La última parada del calendario es la Gran Final; las anteriores, clasificatorias.
   const qualifiers = events.slice(0, -1);
   const final = events[events.length - 1];
+
+  // Sin calendario no hay Gran Final que anunciar. Antes se desreferenciaba `final`
+  // a ciegas y vaciar el calendario desde el panel tiraba la página entera.
+  if (!final) {
+    return (
+      <section className="w-full bg-rl-dark py-20 md:py-28">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <p
+            className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
+            style={{ color: ACCENT_INK }}
+          >
+            Clasificación
+          </p>
+          <AnimatedTitle
+            text="EL CAMINO A LA GRAN FINAL"
+            accent={["FINAL"]}
+            className="text-4xl text-white sm:text-5xl md:text-6xl"
+          />
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
+            El calendario de la temporada aún no está publicado. En cuanto se confirmen las sedes,
+            el camino a la Gran Final aparecerá aquí.
+          </p>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="relative w-full overflow-hidden bg-rl-dark py-20 md:py-28">
@@ -39,7 +60,7 @@ export function QualifySection({ events }: { events: RunluvEvent[] }) {
             accent={["FINAL"]}
             className="text-4xl text-white sm:text-5xl md:text-6xl"
           />
-          <p className="mt-4 text-sm leading-relaxed text-white/55 sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-white/70 sm:text-base">
             Cada sede suma al ranking runluv® según tu modalidad, categoría y grupo de edad. Los
             mejores de la temporada se reúnen en la Ciudad de México.
           </p>
@@ -51,26 +72,20 @@ export function QualifySection({ events }: { events: RunluvEvent[] }) {
           <div
             className="absolute left-[1.15rem] top-2 bottom-2 w-px sm:left-[1.65rem]"
             style={{
-              background: "linear-gradient(180deg, rgba(212,255,0,0.5), rgba(212,255,0,0.15))",
+              background:
+                "linear-gradient(180deg, rgb(var(--color-rl-accent-rgb) / 0.5), rgb(var(--color-rl-accent-rgb) / 0.15))",
             }}
             aria-hidden="true"
           />
 
           {qualifiers.map((event, i) => (
-            <m.div
-              key={event.id}
-              initial={{ opacity: 0, x: -16 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.45, delay: i * 0.08, ease: EASE }}
-              className="relative pb-6"
-            >
+            <Reveal key={event.id} delay={i * 0.04} className="relative pb-6">
               {/* Node */}
               <span
                 className="absolute -left-12 flex h-9 w-9 items-center justify-center border tabular-nums text-lg leading-none sm:-left-16 sm:h-11 sm:w-11"
                 style={{
                   fontFamily: "'Bebas Neue', sans-serif",
-                  borderColor: "rgba(212,255,0,0.4)",
+                  borderColor: "rgb(var(--color-rl-accent-rgb) / 0.4)",
                   color: ACCENT_INK,
                   background: "var(--color-rl-surface-subtle)",
                 }}
@@ -90,26 +105,20 @@ export function QualifySection({ events }: { events: RunluvEvent[] }) {
                   >
                     {event.name}
                   </h3>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-white/50 transition-[color,transform] duration-200 group-hover:translate-x-1 group-hover:text-rl-accent-ink" />
+                  <ArrowRight className="h-4 w-4 shrink-0 text-white/60 transition-[color,transform] duration-200 group-hover:translate-x-1 group-hover:text-rl-accent-ink" />
                 </div>
                 <p className="text-xs uppercase tracking-widest" style={{ color: ACCENT_INK }}>
-                  {shortDate(event.date)}
+                  {formatDateShort(event.date)}
                 </p>
-                <p className="text-sm text-white/50">
+                <p className="text-sm text-white/65">
                   {event.venue} — {event.city}
                 </p>
               </PageLink>
-            </m.div>
+            </Reveal>
           ))}
 
           {/* Gran Final node */}
-          <m.div
-            initial={{ opacity: 0, x: -16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, delay: 0.35, ease: EASE }}
-            className="relative"
-          >
+          <Reveal delay={0.12} className="relative">
             <span
               className="absolute -left-12 flex h-9 w-9 items-center justify-center sm:-left-16 sm:h-11 sm:w-11"
               style={{ background: ACCENT }}
@@ -123,8 +132,8 @@ export function QualifySection({ events }: { events: RunluvEvent[] }) {
               className="group block overflow-hidden p-6"
               style={{ background: ACCENT }}
             >
-              <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-black/60">
-                Gran Final · {shortDate(final.date)}
+              <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-black/70">
+                Gran Final · {formatDateShort(final.date)}
               </p>
               <h3
                 className="mt-1 text-3xl uppercase leading-none tracking-wide text-black sm:text-4xl"
@@ -136,7 +145,7 @@ export function QualifySection({ events }: { events: RunluvEvent[] }) {
                 {final.venue} — {final.city}
               </p>
             </PageLink>
-          </m.div>
+          </Reveal>
         </div>
       </div>
     </section>

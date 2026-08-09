@@ -7,7 +7,7 @@ import {
   gridStagger,
   cardItem,
 } from "@/components/sections/eventos/registration/shared";
-import { ACCENT, EASE } from "@/lib/theme";
+import { EASE } from "@/lib/theme";
 
 export function DivisionStep({
   categories,
@@ -22,7 +22,7 @@ export function DivisionStep({
 }) {
   return (
     <div>
-      <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-white/50">
+      <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-white/60">
         Paso 1 — Elige tu división
       </p>
       <m.div
@@ -39,6 +39,7 @@ export function DivisionStep({
               type="button"
               variants={cardItem}
               onClick={() => onSelect(cat)}
+              aria-pressed={selected}
               whileHover={shouldReduceMotion ? undefined : { y: -2 }}
               whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
               transition={{ duration: 0.16, ease: EASE }}
@@ -48,18 +49,19 @@ export function DivisionStep({
                   ? "border-rl-accent-ink text-white"
                   : "border-white/15 text-white/60 hover:border-white/40 hover:text-white",
               )}
-              style={selected ? { background: "rgba(212,255,0,0.08)" } : undefined}
+              style={
+                selected ? { background: "rgb(var(--color-rl-accent-rgb) / 0.08)" } : undefined
+              }
             >
               <span
                 className={cn(
-                  "pointer-events-none absolute inset-y-0 left-0 w-1 transition-opacity duration-200",
+                  "pointer-events-none absolute inset-y-0 left-0 w-1 bg-rl-accent transition-opacity duration-200",
                   selected ? "opacity-100" : "opacity-0 group-hover:opacity-60",
                 )}
-                style={{ background: ACCENT }}
                 aria-hidden="true"
               />
               <span className="text-sm font-bold uppercase tracking-wide">{cat}</span>
-              <span className="text-[10px] text-white/50">{DIVISION_HINTS[cat]}</span>
+              <span className="text-xs text-white/60">{DIVISION_HINTS[cat]}</span>
               <ArrowRight
                 size={14}
                 className={cn(

@@ -16,6 +16,9 @@ function LaCarreraPage() {
   return (
     <>
       {show("la-carrera.hero") && <LaCarreraHeroSection />}
+      {/* Las secciones de abajo llevan `rl-deferred-section` en su propia raíz
+          (`content-visibility: auto`): el navegador no las maqueta ni las pinta hasta
+          que se acercan al viewport. El hero se queda fuera, es lo primero que se ve. */}
       {show("la-carrera.formato") && <FormatSection />}
       {show("la-carrera.divisiones") && <DivisionsSection />}
       {show("la-carrera.reglas-modalidad") && <RulesByModalitySection />}

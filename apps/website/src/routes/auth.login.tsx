@@ -25,7 +25,8 @@ import {
   OTP_RESEND_SECONDS,
 } from "@/lib/auth";
 import { formatMx, isValidMx } from "@/lib/phone";
-import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
+import { EASE } from "@/lib/theme";
+import { Button } from "@/components/ui/Button";
 import { PageLink } from "@/components/ui/PageLink";
 
 type Mode = "signin" | "signup";
@@ -34,11 +35,14 @@ type Method = "phone" | "email";
 
 const CHANNEL_LABEL = OTP_CHANNEL === "whatsapp" ? "WhatsApp" : "SMS";
 
+/** Orden de las pestañas; también es el orden que recorren las flechas. */
+const METHOD_TABS = ["phone", "email"] as const;
+const tabDomId = (m: Method) => `auth-method-tab-${m}`;
+const METHOD_PANEL_ID = "auth-method-panel";
+
 const inputCls =
   "w-full border border-white/20 bg-white/[0.04] py-3.5 pl-11 pr-4 text-sm text-white placeholder:text-white/60 transition-[border-color] duration-150 focus:border-rl-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink";
 const labelCls = "text-xs font-bold uppercase tracking-widest text-white/70";
-const primaryBtnCls =
-  "mt-2 inline-flex items-center justify-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96] disabled:opacity-60";
 
 /** Traduce los errores de Supabase (en inglés) a algo legible en español. */
 function friendlyError(e: unknown): string {
@@ -212,8 +216,24 @@ function LoginPage() {
     setCode("");
   };
 
+  /** Navegación por flechas del patrón tabs de APG (activación automática). */
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    const keys: Record<string, number | undefined> = {
+      ArrowRight: METHOD_TABS.indexOf(method as (typeof METHOD_TABS)[number]) + 1,
+      ArrowLeft: METHOD_TABS.indexOf(method as (typeof METHOD_TABS)[number]) - 1,
+      Home: 0,
+      End: METHOD_TABS.length - 1,
+    };
+    const raw = keys[e.key];
+    if (raw === undefined) return;
+    e.preventDefault();
+    const next = METHOD_TABS[(raw + METHOD_TABS.length) % METHOD_TABS.length];
+    switchMethod(next);
+    document.getElementById(tabDomId(next))?.focus();
+  };
+
   const errorNode = error ? (
-    <p role="alert" className="text-xs text-red-400">
+    <p role="alert" className="text-xs text-rl-danger">
       {error}
     </p>
   ) : null;
@@ -248,11 +268,8 @@ function LoginPage() {
       >
         {confirmSent ? (
           <div className="flex flex-col items-center gap-6 text-center">
-            <div
-              className="flex h-20 w-20 items-center justify-center rounded-full"
-              style={{ background: ACCENT }}
-            >
-              <MailCheck size={38} strokeWidth={2.5} className="text-black" />
+            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-rl-accent text-black">
+              <MailCheck size={38} strokeWidth={2.5} aria-hidden="true" />
             </div>
             <h1
               className="text-[clamp(2.2rem,7vw,3.2rem)] leading-[0.9] uppercase tracking-tight text-white"
@@ -260,7 +277,7 @@ function LoginPage() {
             >
               Confirma tu correo
             </h1>
-            <p className="text-sm text-white/55">
+            <p className="text-sm text-white/70">
               Enviamos un enlace a <span className="font-semibold text-white">{email}</span>. Ábrelo
               para activar tu cuenta y poder entrar.
             </p>
@@ -277,10 +294,7 @@ function LoginPage() {
           </div>
         ) : (
           <>
-            <p
-              className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-              style={{ color: ACCENT_INK }}
-            >
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-rl-accent-ink">
               Área de corredores
             </p>
             <h1
@@ -289,19 +303,19 @@ function LoginPage() {
             >
               {method === "phone" ? (
                 <>
-                  Entra con tu <span style={{ color: ACCENT_INK }}>número</span>
+                  Entra con tu <span className="text-rl-accent-ink">número</span>
                 </>
               ) : mode === "signin" ? (
                 <>
-                  Inicia <span style={{ color: ACCENT_INK }}>sesión</span>
+                  Inicia <span className="text-rl-accent-ink">sesión</span>
                 </>
               ) : (
                 <>
-                  Crea tu <span style={{ color: ACCENT_INK }}>cuenta</span>
+                  Crea tu <span className="text-rl-accent-ink">cuenta</span>
                 </>
               )}
             </h1>
-            <p className="mt-3 text-sm text-white/55">
+            <p className="mt-3 text-sm text-white/70">
               {method === "phone"
                 ? `Solo tu nombre y tu teléfono. Te mandamos un código por ${CHANNEL_LABEL} y listo: no hay contraseña que recordar.`
                 : mode === "signin"
@@ -315,41 +329,53 @@ function LoginPage() {
                 colgaba o el JS no cargaba, no había forma de entrar ni por correo. La
                 pestaña de teléfono aparece cuando la detección confirma que sí hay
                 proveedor; mientras tanto, simplemente no está. */}
-            <div className="min-h-[26rem]">
+            {phoneEnabled === true && (
+              <div
+                role="tablist"
+                aria-label="Método de acceso"
+                className="mt-8 grid grid-cols-2 gap-2 border border-white/15 p-1"
+              >
+                {(
+                  [
+                    ["phone", "Teléfono", Phone],
+                    ["email", "Correo", Mail],
+                  ] as const
+                ).map(([id, label, Icon]) => (
+                  <button
+                    key={id}
+                    id={tabDomId(id)}
+                    type="button"
+                    role="tab"
+                    aria-selected={method === id}
+                    aria-controls={METHOD_PANEL_ID}
+                    // Foco itinerante: el grupo entero es una sola parada de Tab
+                    // y las flechas mueven dentro, como manda el patrón APG.
+                    tabIndex={method === id ? 0 : -1}
+                    onClick={() => switchMethod(id)}
+                    onKeyDown={handleTabKeyDown}
+                    className={
+                      "inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-widest transition-colors duration-150 " +
+                      (method === id ? "bg-rl-accent text-black" : "text-white/70 hover:text-white")
+                    }
+                  >
+                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div
+              id={METHOD_PANEL_ID}
+              // Sin pestañas visibles no hay tabpanel que anunciar: el contenedor
+              // vuelve a ser un div cualquiera.
+              role={phoneEnabled === true ? "tabpanel" : undefined}
+              aria-labelledby={phoneEnabled === true ? tabDomId(method) : undefined}
+              tabIndex={-1}
+              className="min-h-[26rem] outline-none"
+            >
               {
                 <>
-                  {phoneEnabled === true && (
-                    <div
-                      role="tablist"
-                      aria-label="Método de acceso"
-                      className="mt-8 grid grid-cols-2 gap-2 border border-white/15 p-1"
-                    >
-                      {(
-                        [
-                          ["phone", "Teléfono", Phone],
-                          ["email", "Correo", Mail],
-                        ] as const
-                      ).map(([id, label, Icon]) => (
-                        <button
-                          key={id}
-                          type="button"
-                          role="tab"
-                          aria-selected={method === id}
-                          onClick={() => switchMethod(id)}
-                          className={
-                            "inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-widest transition-colors duration-150 " +
-                            (method === id
-                              ? "bg-rl-accent text-black"
-                              : "text-white/55 hover:text-white")
-                          }
-                        >
-                          <Icon className="h-3.5 w-3.5" />
-                          {label}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-
                   {method === "phone" && phoneEnabled === true ? (
                     otpSentTo === null ? (
                       <form onSubmit={handleSendCode} className="mt-8 flex flex-col gap-4">
@@ -371,7 +397,7 @@ function LoginPage() {
                         <label className="flex flex-col gap-2">
                           <span className={labelCls}>Teléfono</span>
                           <div className="relative">
-                            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-white/50">
+                            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-white/70">
                               +52
                             </span>
                             <input
@@ -384,34 +410,37 @@ function LoginPage() {
                               className={inputCls + " pl-16"}
                             />
                           </div>
-                          <span className="text-[11px] text-white/40">
+                          {/* Instrucción de formato, no decoración: se lee. */}
+                          <span className="text-xs text-white/70">
                             10 dígitos con lada. Ahí te llega el código.
                           </span>
                         </label>
 
                         {errorNode}
 
-                        <button
+                        <Button
                           type="submit"
                           disabled={busy}
-                          className={primaryBtnCls}
-                          style={{ background: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.25)" }}
+                          variant="accent"
+                          size="lg"
+                          className="mt-2 w-full text-sm"
                         >
                           {busy ? (
                             <>
-                              <Loader2 className="h-4 w-4 animate-spin" /> Enviando…
+                              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />{" "}
+                              Enviando…
                             </>
                           ) : (
                             <>
                               Enviarme el código
-                              <MessageCircle className="h-4 w-4" />
+                              <MessageCircle className="h-4 w-4" aria-hidden="true" />
                             </>
                           )}
-                        </button>
+                        </Button>
                       </form>
                     ) : (
                       <form onSubmit={handleVerify} className="mt-8 flex flex-col gap-4">
-                        <p className="text-sm text-white/55">
+                        <p className="text-sm text-white/70">
                           Código enviado por {CHANNEL_LABEL} a{" "}
                           <span className="font-semibold text-white">{formatMx(otpSentTo)}</span>.
                         </p>
@@ -440,25 +469,27 @@ function LoginPage() {
 
                         {errorNode}
 
-                        <button
+                        <Button
                           type="submit"
                           disabled={busy || code.length < 6}
-                          className={primaryBtnCls}
-                          style={{ background: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.25)" }}
+                          variant="accent"
+                          size="lg"
+                          className="mt-2 w-full text-sm"
                         >
                           {busy ? (
                             <>
-                              <Loader2 className="h-4 w-4 animate-spin" /> Verificando…
+                              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />{" "}
+                              Verificando…
                             </>
                           ) : (
                             <>
                               Entrar
-                              <ArrowRight className="h-4 w-4" />
+                              <ArrowRight className="h-4 w-4" aria-hidden="true" />
                             </>
                           )}
-                        </button>
+                        </Button>
 
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-white/50">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-white/70">
                           <button
                             type="button"
                             onClick={() => void handleResend()}
@@ -532,23 +563,25 @@ function LoginPage() {
 
                       {errorNode}
 
-                      <button
+                      <Button
                         type="submit"
                         disabled={busy}
-                        className={primaryBtnCls}
-                        style={{ background: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.25)" }}
+                        variant="accent"
+                        size="lg"
+                        className="mt-2 w-full text-sm"
                       >
                         {busy ? (
                           <>
-                            <Loader2 className="h-4 w-4 animate-spin" /> Un momento…
+                            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Un
+                            momento…
                           </>
                         ) : (
                           <>
                             {mode === "signin" ? "Entrar" : "Crear cuenta"}
-                            <ArrowRight className="h-4 w-4" />
+                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
                           </>
                         )}
-                      </button>
+                      </Button>
                     </form>
                   )}
                 </>
@@ -567,11 +600,13 @@ function LoginPage() {
                 </div>
 
                 {/* Google sign-in */}
-                <button
+                <Button
                   type="button"
                   onClick={handleGoogle}
                   disabled={busy}
-                  className="flex w-full items-center justify-center gap-3 bg-rl-text-primary px-8 py-4 text-sm font-semibold text-rl-surface-canvas transition-[transform,background-color] duration-[160ms] ease-out-strong hover:bg-rl-text-primary/90 active:scale-[0.96] disabled:opacity-60"
+                  variant="primary"
+                  size="lg"
+                  className="w-full gap-3 text-sm"
                 >
                   <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
                     <path
@@ -592,11 +627,11 @@ function LoginPage() {
                     />
                   </svg>
                   Continuar con Google
-                </button>
+                </Button>
               </>
             )}
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-2 text-xs text-white/50">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-2 text-xs text-white/70">
               {method === "phone" ? (
                 <span>
                   Con el teléfono no hay cuenta que crear: si es tu primera vez, se crea sola.

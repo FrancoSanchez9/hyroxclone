@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { guardPage } from "@/lib/site-pages";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { m } from "framer-motion";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
 import { getEvents } from "@/lib/events";
@@ -27,10 +27,13 @@ import { ACCENT_INK } from "@/lib/theme";
 
 const PAGE_SIZES = [25, 50, 100];
 const ALL = "Todas";
-// Prefijo imposible como id de evento: el selector de Evento es también el que
-// cambia al acumulado, para no meter una pestaña más en una barra de 5 filtros.
-// Va concatenado a la temporada porque con los años habrá más de una.
-const SEASON_PREFIX = "__temporada__:";
+/** Teclear en una lista de hasta 100 filas no puede re-renderizar la tabla en cada letra. */
+const QUERY_DEBOUNCE_MS = 150;
+
+const MODE_OPTIONS = [
+  { value: "event", label: "Por evento" },
+  { value: "season", label: "Temporada completa" },
+];
 
 /**
  * El evento y la división se leen en el servidor (SSR) porque definen qué
@@ -41,6 +44,10 @@ const SEASON_PREFIX = "__temporada__:";
  * filtros, paginación y layout, pero su unidad es un corredor con sus puntos de
  * toda la temporada, no una marca de un evento. Por eso `mode` y no una ruta
  * aparte — quien mira Puebla quiere ver el acumulado sin perder el contexto.
+ *
+ * Ese cambio de modo tiene su propio control ("Vista"). Antes viajaba escondido
+ * como una opción más del selector de Evento, con un prefijo mágico en el value:
+ * cambiar de modo no se leía como una decisión, se leía como elegir otro evento.
  */
 function RankingPage() {
   const { catalog, initial, events, seasons, seasonInitial } = Route.useLoaderData();
@@ -52,13 +59,27 @@ function RankingPage() {
   const [loading, setLoading] = useState(false);
 
   const [season, setSeason] = useState(seasonInitial?.season ?? seasons[0]?.season ?? "");
+  // La modalidad del acumulado vive aparte de la del evento: al volver a "por
+  // evento" la división de la carrera debe seguir donde estaba.
+  const [seasonDivision, setSeasonDivision] = useState(ALL);
   const [standings, setStandings] = useState<SeasonStanding[]>(seasonInitial?.standings ?? []);
 
   const [category, setCategory] = useState(ALL);
   const [gender, setGender] = useState(ALL);
+  const [queryInput, setQueryInput] = useState("");
   const [query, setQuery] = useState("");
   const [pageSize, setPageSize] = useState(25);
   const [page, setPage] = useState(1);
+
+  // Debounce del buscador: el filtrado memoizado sólo se rehace cuando la
+  // escritura se detiene, no en cada tecla sobre 100 filas.
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      setQuery(queryInput);
+      setPage(1);
+    }, QUERY_DEBOUNCE_MS);
+    return () => window.clearTimeout(id);
+  }, [queryInput]);
 
   const event = catalog.find((e) => e.eventId === eventId);
   const seasonGroup = seasons.find((s) => s.season === season);
@@ -68,6 +89,15 @@ function RankingPage() {
     setPage(1);
     setCategory(ALL);
     setGender(ALL);
+  };
+
+  /** Deja la lista completa a la vista desde el estado vacío, sin ir a buscar seis controles. */
+  const clearFilters = () => {
+    setCategory(ALL);
+    setGender(ALL);
+    setQueryInput("");
+    setQuery("");
+    setPage(1);
   };
 
   const load = async (nextEvent: string, nextDivision: string) => {
@@ -98,16 +128,19 @@ function RankingPage() {
     }
   };
 
-  const changeEvent = (id: string) => {
-    if (id.startsWith(SEASON_PREFIX)) {
-      const nextSeason = id.slice(SEASON_PREFIX.length);
+  const changeMode = (next: string) => {
+    if (next === "season") {
       setMode("season");
-      setSeason(nextSeason);
-      setDivision(ALL);
-      void loadSeason(nextSeason, ALL);
+      resetFilters();
+      void loadSeason(season, seasonDivision);
       return;
     }
     setMode("event");
+    resetFilters();
+    if (eventId && division) void load(eventId, division);
+  };
+
+  const changeEvent = (id: string) => {
     const next = catalog.find((e) => e.eventId === id);
     const nextDivision = next?.divisions[0]?.division ?? "";
     setEventId(id);
@@ -115,10 +148,19 @@ function RankingPage() {
     if (nextDivision) void load(id, nextDivision);
   };
 
+  const changeSeason = (next: string) => {
+    setSeason(next);
+    void loadSeason(next, seasonDivision);
+  };
+
   const changeDivision = (d: string) => {
-    setDivision(d);
-    if (mode === "season") void loadSeason(season, d);
-    else void load(eventId, d);
+    if (mode === "season") {
+      setSeasonDivision(d);
+      void loadSeason(season, d);
+    } else {
+      setDivision(d);
+      void load(eventId, d);
+    }
   };
 
   const categories = useMemo(() => {
@@ -161,6 +203,8 @@ function RankingPage() {
   const paginated = filtered.slice(from, from + pageSize);
   const paginatedSeason = filteredSeason.slice(from, from + pageSize);
   const top3 = results.filter((r) => r.rank !== null && r.rank <= 3).slice(0, 3);
+  const shownTo = Math.min(from + pageSize, count);
+  const isFiltered = category !== ALL || gender !== ALL || query.trim() !== "";
 
   // Las paradas de la temporada salen del calendario, no de los resultados: si
   // faltan por correrse, el denominador ya las cuenta y nadie llega al bono
@@ -170,13 +214,11 @@ function RankingPage() {
     [events, season],
   );
 
-  const eventOptions = [
-    ...seasons.map((s) => ({
-      value: `${SEASON_PREFIX}${s.season}`,
-      label: `Temporada completa — ${s.season}`,
-    })),
-    ...catalog.map((e) => ({ value: e.eventId, label: `${e.eventName} — ${e.city}` })),
-  ];
+  const eventOptions = catalog.map((e) => ({
+    value: e.eventId,
+    label: `${e.eventName} — ${e.city}`,
+  }));
+  const seasonOptions = seasons.map((s) => ({ value: s.season, label: s.season }));
 
   const divisionOptions = isSeason
     ? [ALL, ...(seasonGroup?.divisions ?? [])].map((d) => ({ value: d, label: d }))
@@ -184,6 +226,13 @@ function RankingPage() {
         value: d.division,
         label: `${d.division} (${d.entries})`,
       }));
+
+  const pageOptions = Array.from({ length: totalPages }, (_, i) => ({
+    value: String(i + 1),
+    label: `Página ${i + 1} de ${totalPages}`,
+  }));
+  const pagerButton =
+    "inline-flex min-h-11 items-center border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink";
 
   return (
     <div className="min-h-dvh bg-rl-dark text-white">
@@ -200,6 +249,7 @@ function RankingPage() {
             {seasonName(events)}
           </m.span>
           <AnimatedTitle
+            as="h1"
             text="RESULTADOS OFICIALES"
             accent={["OFICIALES"]}
             className="text-[clamp(2.6rem,8vw,6rem)] text-white"
@@ -208,7 +258,7 @@ function RankingPage() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1], delay: 0.4 }}
-            className="mt-6 max-w-2xl text-base leading-relaxed text-white/60 sm:text-lg"
+            className="mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg"
           >
             Consulta los rankings y resultados oficiales de runluv® por evento, modalidad y
             categoría, o el acumulado de toda la temporada.
@@ -220,7 +270,7 @@ function RankingPage() {
         <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
           <div className="border border-white/10 p-12 text-center">
             <p className="text-lg text-white/70">Todavía no hay resultados publicados.</p>
-            <p className="mt-2 text-sm text-white/40">
+            <p className="mt-2 text-sm text-white/70">
               Aparecerán aquí en cuanto termine la primera carrera de la temporada.
             </p>
           </div>
@@ -235,16 +285,28 @@ function RankingPage() {
               borderBottom: "1px solid color-mix(in srgb, var(--color-white) 6%, transparent)",
             }}
           >
-            <div className="mx-auto grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              <Select
-                label="Evento"
-                value={isSeason ? `${SEASON_PREFIX}${season}` : eventId}
-                onChange={changeEvent}
-                options={eventOptions}
-              />
+            <div className="mx-auto grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+              {seasons.length > 0 && (
+                <Select label="Vista" value={mode} onChange={changeMode} options={MODE_OPTIONS} />
+              )}
+              {isSeason ? (
+                <Select
+                  label="Temporada"
+                  value={season}
+                  onChange={changeSeason}
+                  options={seasonOptions}
+                />
+              ) : (
+                <Select
+                  label="Evento"
+                  value={eventId}
+                  onChange={changeEvent}
+                  options={eventOptions}
+                />
+              )}
               <Select
                 label="Modalidad"
-                value={division}
+                value={isSeason ? seasonDivision : division}
                 onChange={changeDivision}
                 options={divisionOptions}
               />
@@ -273,11 +335,8 @@ function RankingPage() {
               />
               <TextInput
                 label="Buscar"
-                value={query}
-                onChange={(v) => {
-                  setQuery(v);
-                  setPage(1);
-                }}
+                value={queryInput}
+                onChange={setQueryInput}
                 placeholder={isSeason ? "Nombre o club" : "Nombre, club o dorsal"}
               />
             </div>
@@ -292,12 +351,18 @@ function RankingPage() {
 
           <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm text-white/50">
+              {/* Con 100 por página el total solo no ubica a nadie: hace falta
+                  saber qué tramo de la lista se está viendo. */}
+              <p className="text-sm text-white/70" aria-live="polite">
                 {loading
                   ? "Cargando resultados…"
-                  : isSeason
-                    ? `${count} ${count === 1 ? "corredor" : "corredores"} en la temporada`
-                    : `${count} ${count === 1 ? "resultado" : "resultados"}`}
+                  : count === 0
+                    ? isSeason
+                      ? "0 corredores en la temporada"
+                      : "0 resultados"
+                    : isSeason
+                      ? `Mostrando ${from + 1}–${shownTo} de ${count} ${count === 1 ? "corredor" : "corredores"} en la temporada`
+                      : `Mostrando ${from + 1}–${shownTo} de ${count} ${count === 1 ? "resultado" : "resultados"}`}
               </p>
               <div className="w-32">
                 <Select
@@ -313,7 +378,7 @@ function RankingPage() {
             </div>
 
             {loading ? (
-              <div className="border border-white/10 p-12 text-center text-sm text-white/40">
+              <div className="border border-white/10 p-12 text-center text-sm text-white/70">
                 Cargando…
               </div>
             ) : isSeason ? (
@@ -321,44 +386,80 @@ function RankingPage() {
                 standings={paginatedSeason}
                 totalStops={totalStops}
                 startPos={from + 1}
+                season={season}
+                onClearFilters={isFiltered ? clearFilters : undefined}
               />
             ) : (
-              <ResultsTable results={paginated} division={division} />
+              <ResultsTable
+                results={paginated}
+                division={division}
+                onClearFilters={isFiltered ? clearFilters : undefined}
+              />
             )}
 
             {isSeason && !loading && (
-              <p className="mt-4 max-w-3xl text-xs leading-relaxed text-white/40">
-                Cuentan tus mejores {SEASON_BEST_OF} de {totalStops || 5} paradas: ganar da 100
-                puntos y cada lugar vale uno menos. Tomar la salida en todas las paradas de la
-                temporada suma {SEASON_PASSPORT_BONUS} puntos de pasaporte, que se otorgan cuando ya
-                se corrieron todas. Los corredores se identifican por nombre; si el tuyo aparece
-                partido en dos, escríbenos.
+              <p className="mt-4 max-w-3xl text-xs leading-relaxed text-white/60">
+                {/* El denominador sale del calendario. Si todavía no hay paradas
+                    cargadas se omite en vez de inventar un "de 5" en el copy. */}
+                Cuentan tus mejores {SEASON_BEST_OF}
+                {totalStops > 0 ? ` de ${totalStops}` : ""} paradas: ganar da 100 puntos y cada
+                lugar vale uno menos. Tomar la salida en todas las paradas de la temporada suma{" "}
+                {SEASON_PASSPORT_BONUS} puntos de pasaporte, que se otorgan cuando ya se corrieron
+                todas. Los corredores se identifican por nombre; si el tuyo aparece partido en dos,
+                escríbenos.
               </p>
             )}
 
             {totalPages > 1 && !loading && (
               <nav
-                className="mt-6 flex items-center justify-center gap-2"
+                className="mt-6 flex flex-wrap items-end justify-center gap-2"
                 aria-label="Paginación de resultados"
               >
                 <button
                   type="button"
                   disabled={safePage === 1}
+                  onClick={() => setPage(1)}
+                  className={pagerButton}
+                  aria-label="Ir a la primera página"
+                >
+                  Primera
+                </button>
+                <button
+                  type="button"
+                  disabled={safePage === 1}
                   onClick={() => setPage(safePage - 1)}
-                  className="border border-white/20 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-white/60 transition-colors duration-150 hover:border-white/50 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                  className={pagerButton}
+                  aria-label="Página anterior"
                 >
                   Anterior
                 </button>
-                <span className="px-3 text-sm tabular-nums text-white/50">
-                  {safePage} / {totalPages}
-                </span>
+                {/* Con 412 resultados y 100 por página, sin salto directo la
+                    única navegación posible era ir de una en una. */}
+                <div className="w-48">
+                  <Select
+                    label="Ir a la página"
+                    value={String(safePage)}
+                    onChange={(v) => setPage(Number(v))}
+                    options={pageOptions}
+                  />
+                </div>
                 <button
                   type="button"
                   disabled={safePage === totalPages}
                   onClick={() => setPage(safePage + 1)}
-                  className="border border-white/20 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-white/60 transition-colors duration-150 hover:border-white/50 hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                  className={pagerButton}
+                  aria-label="Página siguiente"
                 >
                   Siguiente
+                </button>
+                <button
+                  type="button"
+                  disabled={safePage === totalPages}
+                  onClick={() => setPage(totalPages)}
+                  className={pagerButton}
+                  aria-label="Ir a la última página"
+                >
+                  Última
                 </button>
               </nav>
             )}

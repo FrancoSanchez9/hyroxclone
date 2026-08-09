@@ -46,15 +46,17 @@ export function CookieBanner() {
         <div className="grid shrink-0 grid-cols-2 gap-2 sm:flex sm:items-center">
           <Button
             variant="outline"
-            size="sm"
+            size="md"
             onClick={() => dismiss("necessary")}
             className="w-full sm:w-auto"
           >
             Solo necesarias
           </Button>
+          {/* La acción esperada es aceptar: se lee primero por peso, no por color
+              de marca — el lima queda reservado para la inscripción. */}
           <Button
-            variant="outline"
-            size="sm"
+            variant="primary"
+            size="md"
             onClick={() => dismiss("all")}
             className="w-full sm:w-auto"
           >

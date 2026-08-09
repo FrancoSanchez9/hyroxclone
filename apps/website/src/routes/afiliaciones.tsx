@@ -35,7 +35,7 @@ function AffiliationsHero() {
       />
 
       <div
-        className="absolute top-25 right-6 z-10 hidden items-center gap-3 text-[10px] font-bold uppercase tracking-[0.22em] text-white/55 sm:flex lg:right-8"
+        className="absolute top-25 right-6 z-10 hidden items-center gap-3 text-[10px] font-bold uppercase tracking-[0.22em] text-white/60 sm:flex lg:right-8"
         aria-hidden="true"
       >
         <span>Pista</span>
@@ -82,7 +82,7 @@ function AffiliationsHero() {
             >
               <item.icon className="h-5 w-5 shrink-0 text-rl-accent-ink" aria-hidden="true" />
               <p>
-                <span className="block text-[11px] font-bold uppercase tracking-wider text-white sm:text-sm">
+                <span className="block text-xs font-bold uppercase tracking-wider text-white sm:text-sm">
                   {item.value}
                 </span>
                 <span className="mt-0.5 hidden text-xs text-rl-text-secondary sm:block">

@@ -5,7 +5,7 @@ import { ACCENT_INK, EASE } from "@/lib/theme";
 
 export function DivisionsSection() {
   return (
-    <section className="w-full bg-rl-dark py-20 md:py-28">
+    <section className="rl-deferred-section w-full bg-rl-dark py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 max-w-2xl">
           <p
@@ -19,7 +19,7 @@ export function DivisionsSection() {
             accent={["DIVISIÓN"]}
             className="text-5xl text-white sm:text-6xl md:text-7xl"
           />
-          <p className="mt-4 text-sm leading-relaxed text-white/55 sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-white/70 sm:text-base">
             Desafíos para todos los perfiles, desde tu primera carrera hasta el alto rendimiento.
           </p>
         </div>
@@ -51,7 +51,7 @@ export function DivisionsSection() {
               </div>
               <p className="text-sm leading-relaxed text-white/60">{division.description}</p>
               <div className="mt-1 border-t border-white/10 pt-3">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50">
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/65">
                   Formato
                 </p>
                 <p className="mt-1 text-xs font-semibold" style={{ color: ACCENT_INK }}>

@@ -28,7 +28,7 @@ const REQUIRED: (keyof Fields)[] = ["gymName", "manager", "email", "city", "type
 const inputBase =
   "min-h-12 w-full border bg-white/[0.04] px-4 text-sm text-white placeholder:text-rl-text-muted outline-none transition-[border-color,background-color,box-shadow] duration-160 hover:border-rl-border-strong focus:border-rl-accent-ink focus:bg-white/[0.07] focus:ring-2 focus:ring-rl-accent-ink/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink";
 const okBorder = "border-rl-border-strong";
-const errBorder = "border-red-400";
+const errBorder = "border-rl-danger";
 const labelCls = "text-xs font-bold uppercase tracking-[0.16em] text-rl-text-secondary";
 
 function validate(fields: Fields): Partial<Record<keyof Fields, string>> {
@@ -145,16 +145,13 @@ export function ApplicationFormSection() {
 
         <div className="border border-rl-border-strong bg-white/[0.03] p-5 sm:p-8 lg:p-10">
           <form className="space-y-6" onSubmit={(e) => void handleSubmit(e)} noValidate>
-            <div className="flex items-center justify-between gap-4 border-b border-rl-border-subtle pb-5">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-rl-accent-ink">
-                  Solicitud inicial
-                </p>
-                <p className="mt-1 text-sm text-rl-text-secondary">
-                  Los campos con * son obligatorios.
-                </p>
-              </div>
-              <span className="font-mono text-xs text-rl-text-muted">01 / 01</span>
+            <div className="border-b border-rl-border-subtle pb-5">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-rl-accent-ink">
+                Solicitud inicial
+              </p>
+              <p className="mt-1 text-sm text-rl-text-secondary">
+                Los campos con * son obligatorios.
+              </p>
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2">
@@ -297,7 +294,7 @@ function Field({
       </label>
       {children}
       {error && (
-        <p id={`${name}-error`} role="alert" className="text-xs font-medium text-red-300">
+        <p id={`${name}-error`} role="alert" className="text-xs font-medium text-rl-danger">
           {error}
         </p>
       )}

@@ -55,6 +55,76 @@ async function captureLead(
   }
 }
 
+// ── Validación compartida ───────────────────────────────────────────────────
+
+/**
+ * Un correo se valida con una forma mínima y honesta: hay algo, hay arroba, y
+ * hay un punto en el dominio. No se persigue el RFC 5322 — lo único que importa
+ * es que `asdf` no pase por correo y que una dirección real nunca sea rechazada.
+ */
+export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function isValidEmail(value: string): boolean {
+  return EMAIL_PATTERN.test(value.trim());
+}
+
+/** `undefined` significa válido; un string es el mensaje que ve la persona. */
+export type FieldError = string | undefined;
+
+export function validateName(value: string): FieldError {
+  const clean = value.trim();
+  if (!clean) return "Escribe tu nombre.";
+  if (clean.length < 2) return "Escribe tu nombre completo.";
+  return undefined;
+}
+
+export function validateEmail(value: string): FieldError {
+  const clean = value.trim();
+  if (!clean) return "Escribe tu correo electrónico.";
+  if (!EMAIL_PATTERN.test(clean)) return "Ingresa un correo electrónico válido.";
+  return undefined;
+}
+
+/**
+ * Teléfono mexicano: diez dígitos. Se cuentan dígitos y no caracteres para no
+ * castigar a quien escribe con espacios, guiones o lada internacional.
+ */
+export function validatePhone(value: string, required = false): FieldError {
+  const clean = value.trim();
+  if (!clean) return required ? "Escribe tu teléfono." : undefined;
+  const digits = clean.replace(/\D/g, "");
+  if (digits.length < 10) return "Ingresa un teléfono a 10 dígitos.";
+  if (digits.length > 15) return "Revisa el teléfono: tiene demasiados dígitos.";
+  return undefined;
+}
+
+export function validateRequired(value: string, message: string): FieldError {
+  return value.trim() ? undefined : message;
+}
+
+export function validateMessage(value: string, min = 10): FieldError {
+  const clean = value.trim();
+  if (!clean) return "Escribe tu mensaje.";
+  if (clean.length < min) return `Cuéntanos un poco más (al menos ${min} caracteres).`;
+  return undefined;
+}
+
+/**
+ * Primer mensaje legible de `field.state.meta.errors` de TanStack Form, que es
+ * un arreglo heterogéneo (strings de nuestros validadores, objetos de un
+ * schema). Devuelve `undefined` si no hay nada que mostrar.
+ */
+export function firstFieldError(errors: readonly unknown[]): FieldError {
+  for (const error of errors) {
+    if (typeof error === "string" && error.trim()) return error;
+    if (error && typeof error === "object" && "message" in error) {
+      const { message } = error as { message?: unknown };
+      if (typeof message === "string" && message.trim()) return message;
+    }
+  }
+  return undefined;
+}
+
 // ── Envío (público) ─────────────────────────────────────────────────────────
 
 export interface ContactInput {
@@ -124,6 +194,32 @@ export async function submitGymApplication(input: GymInput): Promise<void> {
   });
   if (error) throw translateDbError(error);
   await captureLead({ email: input.email, phone: input.phone }, "gimnasio", input.city.trim());
+}
+
+export interface NewsletterInput {
+  email: string;
+  city: string;
+}
+
+/**
+ * Suscripción al newsletter.
+ *
+ * Antes esto escribía en `localStorage` y disparaba un insert fire-and-forget
+ * cuyo error moría en un `console.warn`, mientras la pantalla confirmaba la
+ * suscripción pasara lo que pasara. Ahora se espera la respuesta y un fallo se
+ * propaga: `localStorage` no es una lista de correos.
+ *
+ * El 23505 sí es éxito: significa que ese correo ya estaba suscrito, y para
+ * quien se suscribe el resultado es exactamente el mismo.
+ */
+export async function subscribeNewsletter(input: NewsletterInput): Promise<void> {
+  const supabase = await requireClient();
+  const { error } = await supabase.from("leads").insert({
+    email: input.email.trim().toLowerCase(),
+    city: input.city.trim(),
+    source: "newsletter",
+  });
+  if (error && error.code !== "23505") throw translateDbError(error);
 }
 
 /** Mensaje para el usuario final: nunca un código de Postgres. */

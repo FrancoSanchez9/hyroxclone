@@ -14,9 +14,13 @@ export function RootLayout() {
 
   return (
     <PageVisibilityProvider value={pages}>
+      {/* `focus:bg-white` + `focus:text-black` daba 1.0:1 en tema claro: el fondo
+          se invierte a tinta (--color-white sí voltea) y el texto no
+          (--color-black no voltea), así que el primer elemento enfocable del
+          sitio desaparecía. Con tokens semánticos el par se mueve junto. */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:uppercase focus:tracking-widest focus:text-black focus:bg-white focus:outline-2 focus:outline-black focus:outline-offset-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:uppercase focus:tracking-widest focus:bg-rl-surface-raised focus:text-rl-text-primary focus:outline-2 focus:outline-rl-focus focus:outline-offset-2"
       >
         Saltar al contenido
       </a>

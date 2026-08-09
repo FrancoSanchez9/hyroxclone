@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { guardPage } from "@/lib/site-pages";
 import { seo } from "@/lib/seo";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useForm } from "@tanstack/react-form";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
@@ -9,7 +9,15 @@ import { Mail, MessageCircle, MapPin } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { submitContactMessage, submitErrorMessage } from "@/lib/forms";
+import {
+  firstFieldError,
+  submitContactMessage,
+  submitErrorMessage,
+  validateEmail,
+  validateMessage,
+  validateName,
+  validateRequired,
+} from "@/lib/forms";
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -43,7 +51,10 @@ const channels = [
   {
     icon: InstagramIcon,
     label: "Instagram",
-    value: "@runluv.run",
+    // La etiqueta decía "@runluv.run" y el enlace llevaba a "runluv.mx". El
+    // handle real es runluv.mx (coincide con Footer y con `sameAs` del schema),
+    // así que lo que estaba mal era el texto visible, no el destino.
+    value: "@runluv.mx",
     href: "https://www.instagram.com/runluv.mx",
   },
   {
@@ -68,8 +79,44 @@ const subjects = [
   "Otro",
 ];
 
+/** El compromiso concreto que sustituye al vago "lo antes posible". */
+const RESPONSE_PROMISE = "Te respondemos en menos de 48 horas hábiles";
+
+/** Orden visual de los campos: define a cuál se manda el foco al fallar. */
+const FIELD_ORDER = ["nombre", "email", "asunto", "mensaje"] as const;
+
+const inputBase =
+  "w-full border bg-rl-card2 px-4 py-3 text-sm text-white placeholder-white/40 outline-none transition-colors duration-150 focus:border-rl-accent-ink focus-visible:ring-2 focus-visible:ring-rl-accent-ink";
+const okBorder = "border-rl-border";
+const errBorder = "border-rl-danger";
+const labelCls = "mb-1.5 block text-xs font-semibold uppercase tracking-widest text-white/60";
+
+/**
+ * Un error solo se muestra cuando la persona ya tocó el campo (o intentó
+ * enviar, que marca todos como tocados): gritarle "escribe tu nombre" a un
+ * formulario recién abierto es ruido, no ayuda.
+ */
+function fieldError(meta: { isTouched: boolean; errors: readonly unknown[] }): string | undefined {
+  return meta.isTouched ? firstFieldError(meta.errors) : undefined;
+}
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
+  return (
+    <p id={id} role="alert" className="mt-1.5 text-xs font-medium text-rl-danger">
+      {message}
+    </p>
+  );
+}
+
 function ContactoPage() {
-  const [submitted, setSubmitted] = useState(false);
+  const [submitted, setSubmitted] = useState<{ nombre: string; email: string } | null>(null);
+
+  // El bloque de éxito reemplaza al formulario: sin mover el foco, quien usa
+  // lector de pantalla se queda leyendo un formulario que ya no existe.
+  const focusSuccess = useCallback((node: HTMLDivElement | null) => {
+    node?.focus();
+  }, []);
 
   const form = useForm({
     defaultValues: {
@@ -88,18 +135,27 @@ function ContactoPage() {
           subject: value.asunto,
           message: value.mensaje,
         });
-        setSubmitted(true);
-        toast.success("¡Mensaje enviado!", {
-          description: "Gracias por escribirnos. Te responderemos lo antes posible.",
-        });
+        setSubmitted({ nombre: value.nombre.trim(), email: value.email.trim() });
+        toast.success("¡Mensaje enviado!", { description: `${RESPONSE_PROMISE}.` });
       } catch (error) {
         toast.error("No se pudo enviar", { description: submitErrorMessage(error) });
       }
     },
+    // Enviar y no ver nada moverse es el peor final posible: el foco viaja al
+    // primer campo que falló, que además arrastra la vista hasta su mensaje.
+    onSubmitInvalid: ({ formApi }) => {
+      const first = FIELD_ORDER.find(
+        (name) => (formApi.getFieldMeta(name)?.errors.length ?? 0) > 0,
+      );
+      if (first) document.getElementById(`contacto-${first}`)?.focus();
+    },
   });
 
+  // `div`, no `main`: el landmark único del documento ya lo aporta RootLayout
+  // (`<main id="main-content">`) y esta ruta se renderiza dentro de él — dos
+  // `main` anidados invalidan el marcado y confunden a los lectores de pantalla.
   return (
-    <main className="min-h-screen bg-rl-dark text-white">
+    <div className="min-h-screen bg-rl-dark text-white">
       <PageHero
         badge="CONTACTO"
         title="HABLEMOS"
@@ -177,10 +233,13 @@ function ContactoPage() {
 
             {submitted ? (
               <motion.div
+                ref={focusSuccess}
+                tabIndex={-1}
+                role="status"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, ease: "easeOut" }}
-                className="rounded-lg border border-rl-accent-ink/30 bg-rl-accent-ink/5 px-6 py-8 text-center"
+                className="rounded-lg border border-rl-accent-ink/30 bg-rl-accent-ink/5 px-6 py-8 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
               >
                 <p
                   className="mb-2 text-2xl text-rl-accent-ink"
@@ -188,12 +247,25 @@ function ContactoPage() {
                 >
                   ¡MENSAJE ENVIADO!
                 </p>
-                <p className="text-sm text-white/60">
-                  Gracias por escribirnos. Te responderemos lo antes posible.
+                <p className="text-sm text-white/70">
+                  Gracias, <strong className="font-semibold text-white">{submitted.nombre}</strong>.{" "}
+                  {RESPONSE_PROMISE} a{" "}
+                  <strong className="font-semibold text-white">{submitted.email}</strong>.
                 </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubmitted(null);
+                    form.reset();
+                  }}
+                  className="mt-5 inline-flex min-h-11 items-center text-xs font-bold uppercase tracking-widest text-white/70 underline underline-offset-4 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+                >
+                  Enviar otro mensaje
+                </button>
               </motion.div>
             ) : (
               <form
+                noValidate
                 onSubmit={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
@@ -201,106 +273,135 @@ function ContactoPage() {
                 }}
                 className="space-y-5"
               >
-                <form.Field name="nombre">
-                  {(field) => (
-                    <div>
-                      <label
-                        htmlFor={field.name}
-                        className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-white/60"
-                      >
-                        Nombre completo <span className="text-rl-accent-ink">*</span>
-                      </label>
-                      <input
-                        id={field.name}
-                        name={field.name}
-                        value={field.state.value}
-                        onBlur={field.handleBlur}
-                        onChange={(e) => field.handleChange(e.target.value)}
-                        required
-                        className="w-full border border-rl-border bg-rl-card2 px-4 py-3 text-sm text-white placeholder-white/30 outline-none transition-colors duration-150 focus:border-rl-accent-ink focus-visible:ring-2 focus-visible:ring-rl-accent-ink"
-                        placeholder="Tu nombre completo"
-                      />
-                    </div>
-                  )}
+                <form.Field
+                  name="nombre"
+                  validators={{ onChange: ({ value }) => validateName(value) }}
+                >
+                  {(field) => {
+                    const error = fieldError(field.state.meta);
+                    return (
+                      <div>
+                        <label htmlFor={`contacto-${field.name}`} className={labelCls}>
+                          Nombre completo <span className="text-rl-accent-ink">*</span>
+                        </label>
+                        <input
+                          id={`contacto-${field.name}`}
+                          name={field.name}
+                          autoComplete="name"
+                          value={field.state.value}
+                          onBlur={field.handleBlur}
+                          onChange={(e) => field.handleChange(e.target.value)}
+                          aria-required="true"
+                          aria-invalid={error ? true : undefined}
+                          aria-describedby={error ? `contacto-${field.name}-error` : undefined}
+                          className={`${inputBase} ${error ? errBorder : okBorder}`}
+                          placeholder="Tu nombre completo"
+                        />
+                        <FieldError id={`contacto-${field.name}-error`} message={error} />
+                      </div>
+                    );
+                  }}
                 </form.Field>
 
-                <form.Field name="email">
-                  {(field) => (
-                    <div>
-                      <label
-                        htmlFor={field.name}
-                        className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-white/60"
-                      >
-                        Email <span className="text-rl-accent-ink">*</span>
-                      </label>
-                      <input
-                        id={field.name}
-                        name={field.name}
-                        type="email"
-                        value={field.state.value}
-                        onBlur={field.handleBlur}
-                        onChange={(e) => field.handleChange(e.target.value)}
-                        required
-                        className="w-full border border-rl-border bg-rl-card2 px-4 py-3 text-sm text-white placeholder-white/30 outline-none transition-colors duration-150 focus:border-rl-accent-ink focus-visible:ring-2 focus-visible:ring-rl-accent-ink"
-                        placeholder="tu@email.com"
-                      />
-                    </div>
-                  )}
+                <form.Field
+                  name="email"
+                  validators={{ onChange: ({ value }) => validateEmail(value) }}
+                >
+                  {(field) => {
+                    const error = fieldError(field.state.meta);
+                    return (
+                      <div>
+                        <label htmlFor={`contacto-${field.name}`} className={labelCls}>
+                          Email <span className="text-rl-accent-ink">*</span>
+                        </label>
+                        <input
+                          id={`contacto-${field.name}`}
+                          name={field.name}
+                          type="email"
+                          inputMode="email"
+                          autoComplete="email"
+                          value={field.state.value}
+                          onBlur={field.handleBlur}
+                          onChange={(e) => field.handleChange(e.target.value)}
+                          aria-required="true"
+                          aria-invalid={error ? true : undefined}
+                          aria-describedby={error ? `contacto-${field.name}-error` : undefined}
+                          className={`${inputBase} ${error ? errBorder : okBorder}`}
+                          placeholder="tu@email.com"
+                        />
+                        <FieldError id={`contacto-${field.name}-error`} message={error} />
+                      </div>
+                    );
+                  }}
                 </form.Field>
 
-                <form.Field name="asunto">
-                  {(field) => (
-                    <div>
-                      <label
-                        htmlFor={field.name}
-                        className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-white/60"
-                      >
-                        Asunto <span className="text-rl-accent-ink">*</span>
-                      </label>
-                      <select
-                        id={field.name}
-                        name={field.name}
-                        value={field.state.value}
-                        onBlur={field.handleBlur}
-                        onChange={(e) => field.handleChange(e.target.value)}
-                        required
-                        className="w-full appearance-none border border-rl-border bg-rl-card2 px-4 py-3 text-sm text-white outline-none transition-colors duration-150 focus:border-rl-accent-ink focus-visible:ring-2 focus-visible:ring-rl-accent-ink"
-                      >
-                        <option value="" disabled>
-                          Selecciona un tema
-                        </option>
-                        {subjects.map((subject) => (
-                          <option key={subject} value={subject}>
-                            {subject}
+                <form.Field
+                  name="asunto"
+                  validators={{
+                    onChange: ({ value }) => validateRequired(value, "Selecciona un asunto."),
+                  }}
+                >
+                  {(field) => {
+                    const error = fieldError(field.state.meta);
+                    return (
+                      <div>
+                        <label htmlFor={`contacto-${field.name}`} className={labelCls}>
+                          Asunto <span className="text-rl-accent-ink">*</span>
+                        </label>
+                        <select
+                          id={`contacto-${field.name}`}
+                          name={field.name}
+                          value={field.state.value}
+                          onBlur={field.handleBlur}
+                          onChange={(e) => field.handleChange(e.target.value)}
+                          aria-required="true"
+                          aria-invalid={error ? true : undefined}
+                          aria-describedby={error ? `contacto-${field.name}-error` : undefined}
+                          className={`${inputBase} appearance-none ${error ? errBorder : okBorder}`}
+                        >
+                          <option value="" disabled>
+                            Selecciona un tema
                           </option>
-                        ))}
-                      </select>
-                    </div>
-                  )}
+                          {subjects.map((subject) => (
+                            <option key={subject} value={subject}>
+                              {subject}
+                            </option>
+                          ))}
+                        </select>
+                        <FieldError id={`contacto-${field.name}-error`} message={error} />
+                      </div>
+                    );
+                  }}
                 </form.Field>
 
-                <form.Field name="mensaje">
-                  {(field) => (
-                    <div>
-                      <label
-                        htmlFor={field.name}
-                        className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-white/60"
-                      >
-                        Mensaje <span className="text-rl-accent-ink">*</span>
-                      </label>
-                      <textarea
-                        id={field.name}
-                        name={field.name}
-                        value={field.state.value}
-                        onBlur={field.handleBlur}
-                        onChange={(e) => field.handleChange(e.target.value)}
-                        required
-                        rows={5}
-                        className="w-full resize-none border border-rl-border bg-rl-card2 px-4 py-3 text-sm text-white placeholder-white/30 outline-none transition-colors duration-150 focus:border-rl-accent-ink focus-visible:ring-2 focus-visible:ring-rl-accent-ink"
-                        placeholder="Cuéntanos en qué podemos ayudarte..."
-                      />
-                    </div>
-                  )}
+                <form.Field
+                  name="mensaje"
+                  validators={{ onChange: ({ value }) => validateMessage(value) }}
+                >
+                  {(field) => {
+                    const error = fieldError(field.state.meta);
+                    return (
+                      <div>
+                        <label htmlFor={`contacto-${field.name}`} className={labelCls}>
+                          Mensaje <span className="text-rl-accent-ink">*</span>
+                        </label>
+                        <textarea
+                          id={`contacto-${field.name}`}
+                          name={field.name}
+                          value={field.state.value}
+                          onBlur={field.handleBlur}
+                          onChange={(e) => field.handleChange(e.target.value)}
+                          rows={5}
+                          aria-required="true"
+                          aria-invalid={error ? true : undefined}
+                          aria-describedby={error ? `contacto-${field.name}-error` : undefined}
+                          className={`${inputBase} resize-none ${error ? errBorder : okBorder}`}
+                          placeholder="Cuéntanos en qué podemos ayudarte…"
+                        />
+                        <FieldError id={`contacto-${field.name}-error`} message={error} />
+                      </div>
+                    );
+                  }}
                 </form.Field>
 
                 <form.Subscribe selector={(state) => state.isSubmitting}>
@@ -312,10 +413,12 @@ function ContactoPage() {
                       className="w-full"
                       disabled={isSubmitting}
                     >
-                      {isSubmitting ? "Enviando..." : "Enviar mensaje"}
+                      {isSubmitting ? "Enviando…" : "Enviar mensaje"}
                     </Button>
                   )}
                 </form.Subscribe>
+
+                <p className="text-center text-xs text-white/70">{RESPONSE_PROMISE}.</p>
 
                 <p className="text-center text-xs text-white/60">
                   Al enviar aceptas nuestro{" "}
@@ -332,7 +435,7 @@ function ContactoPage() {
           </div>
         </div>
       </motion.section>
-    </main>
+    </div>
   );
 }
 

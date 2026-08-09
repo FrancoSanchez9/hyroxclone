@@ -5,10 +5,21 @@
  * borrar — así que comparten `Editable`, una tabla genérica con campos
  * declarados. Escribir cuatro paneles casi idénticos habría sido cuatro veces
  * la misma corrección cada vez que algo cambie.
+ *
+ * UN SOLO MODELO DE GUARDADO. Antes convivían dos en la misma cuadrícula: las
+ * filas existentes se autoguardaban al salir del campo y las nuevas esperaban
+ * un botón «Guardar». Con dos reglas simultáneas y ningún indicador, el admin
+ * no podía saber si lo que acababa de escribir estaba en la base. Ahora todas
+ * las filas se guardan igual — se edita, la fila se marca «Sin guardar», y se
+ * pulsa «Guardar» — y cada fila dice en qué estado está.
+ *
+ * DECISIÓN PENDIENTE DEL CLIENTE: sin breakpoints propios. Falta decidir si el
+ * panel es sólo de escritorio; hasta entonces la tabla se desplaza dentro de su
+ * contenedor y no desborda el documento. No rediseñar el móvil todavía.
  */
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
-import { AlertTriangle, Loader2, Plus, RefreshCw, Trash2 } from "lucide-react";
+import { AlertTriangle, Check, Loader2, Plus, RefreshCw } from "lucide-react";
 import { DbError } from "@/lib/db";
 import {
   deleteAthlete,
@@ -34,7 +45,8 @@ import {
   type GymLevel,
 } from "@/lib/content";
 import { cn } from "@/lib/utils";
-import { ACCENT, ACCENT_INK } from "@/lib/theme";
+import { ACCENT } from "@/lib/theme";
+import { ConfirmDelete } from "./ConfirmDelete";
 
 type SubTab = "gimnasios" | "atletas" | "records" | "faq";
 
@@ -46,7 +58,7 @@ const SUBTABS: { id: SubTab; label: string }[] = [
 ];
 
 const input =
-  "min-h-10 w-full border border-white/15 bg-white/[0.04] px-2.5 text-sm text-white outline-none transition-colors duration-150 hover:border-white/30 focus:border-rl-accent-ink";
+  "min-h-11 w-full border border-white/15 bg-white/[0.04] px-2.5 text-sm text-white outline-none transition-colors duration-150 placeholder:text-rl-text-muted hover:border-white/30 focus:border-rl-accent-ink";
 
 /** Los valores de una celda: el resto de tipos no son editables en línea. */
 type CellValue = string | number | boolean | null;
@@ -62,8 +74,12 @@ interface Field<T> {
   width?: string;
 }
 
+/** Cambios pendientes de una fila que ya existe en la base. */
+type Pending = Record<string, CellValue>;
+
 function Editable<T extends { id: string }>({
   title,
+  caption,
   rows,
   fields,
   loading,
@@ -75,6 +91,7 @@ function Editable<T extends { id: string }>({
   extra,
 }: {
   title: string;
+  caption: string;
   rows: T[];
   fields: Field<T>[];
   loading: boolean;
@@ -87,21 +104,40 @@ function Editable<T extends { id: string }>({
 }) {
   // Las filas nuevas viven solo en memoria hasta que se guardan: así el admin
   // puede llenar varias columnas antes de escribir nada en la base.
-  const [draft, setDraft] = useState<T[]>([]);
+  const [drafts, setDrafts] = useState<T[]>([]);
+  // Y las existentes acumulan sus cambios aquí, sin tocar la base hasta que se
+  // pulsa «Guardar». Misma regla para las dos.
+  const [edits, setEdits] = useState<Record<string, Pending>>({});
   const [busy, setBusy] = useState<string | null>(null);
+  const [saved, setSaved] = useState<Record<string, boolean>>({});
 
-  const all = [...rows, ...draft];
+  const all = [...rows, ...drafts];
+  const isDraft = (id: string) => drafts.some((d) => d.id === id);
+  const isDirty = (id: string) => isDraft(id) || Object.keys(edits[id] ?? {}).length > 0;
+  const dirtyCount = all.filter((r) => isDirty(r.id)).length;
 
-  // Solo toca el borrador. Una fila que ya existe no se muta aquí: se persiste
-  // y la recarga trae el valor confirmado por la base.
-  const updateDraft = (id: string, key: string, value: CellValue) =>
-    setDraft((list) => list.map((d) => (d.id === id ? { ...d, [key]: value } : d)));
+  const merged = (row: T): T => ({ ...row, ...edits[row.id] }) as T;
+
+  const change = (row: T, key: string, value: CellValue) => {
+    setSaved((s) => (s[row.id] ? { ...s, [row.id]: false } : s));
+    if (isDraft(row.id)) {
+      setDrafts((list) => list.map((d) => (d.id === row.id ? { ...d, [key]: value } : d)));
+    } else {
+      setEdits((e) => ({ ...e, [row.id]: { ...e[row.id], [key]: value } }));
+    }
+  };
 
   const persist = async (row: T) => {
     setBusy(row.id);
     try {
-      await onSave(row);
-      setDraft((list) => list.filter((d) => d.id !== row.id));
+      await onSave(merged(row));
+      setDrafts((list) => list.filter((d) => d.id !== row.id));
+      setEdits((e) => {
+        const next = { ...e };
+        delete next[row.id];
+        return next;
+      });
+      setSaved((s) => ({ ...s, [row.id]: true }));
       onReload();
       toast.success("Guardado");
     } catch (e) {
@@ -112,8 +148,8 @@ function Editable<T extends { id: string }>({
   };
 
   const remove = async (row: T) => {
-    if (draft.some((d) => d.id === row.id)) {
-      setDraft((list) => list.filter((d) => d.id !== row.id));
+    if (isDraft(row.id)) {
+      setDrafts((list) => list.filter((d) => d.id !== row.id));
       return;
     }
     setBusy(row.id);
@@ -130,17 +166,17 @@ function Editable<T extends { id: string }>({
 
   if (error) {
     return (
-      <div className="flex flex-col items-start gap-4 border border-red-500/30 bg-red-500/5 p-6">
-        <p className="flex items-center gap-2 text-sm text-red-300">
-          <AlertTriangle className="h-4 w-4 shrink-0" />
+      <div className="flex flex-col items-start gap-4 border border-rl-danger/40 bg-rl-danger/10 p-6">
+        <p role="alert" className="flex items-center gap-2 text-sm text-rl-danger">
+          <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
           {error}
         </p>
         <button
           type="button"
           onClick={onReload}
-          className="inline-flex items-center gap-2 border border-white/20 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-white/60 hover:border-white/50 hover:text-white"
+          className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 hover:border-white/50 hover:text-white"
         >
-          <RefreshCw className="h-3.5 w-3.5" />
+          <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
           Reintentar
         </button>
       </div>
@@ -149,8 +185,8 @@ function Editable<T extends { id: string }>({
 
   if (loading) {
     return (
-      <div className="flex items-center gap-3 border border-white/10 p-8 text-sm text-white/50">
-        <Loader2 className="h-4 w-4 animate-spin" />
+      <div className="flex items-center gap-3 border border-white/10 p-8 text-sm text-white/60">
+        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
         Cargando {title.toLowerCase()}…
       </div>
     );
@@ -159,59 +195,76 @@ function Editable<T extends { id: string }>({
   return (
     <>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-white/50">
+        <p className="text-sm text-white/60">
           {rows.length} en la base
-          {draft.length > 0 && ` · ${draft.length} sin guardar`}
+          {dirtyCount > 0 && <span className="text-rl-warning"> · {dirtyCount} sin guardar</span>}
         </p>
         <div className="flex flex-wrap gap-2">
           {extra}
           <button
             type="button"
             onClick={onReload}
-            className="inline-flex items-center gap-2 border border-white/20 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-white/60 hover:border-white/50 hover:text-white"
+            className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 hover:border-white/50 hover:text-white"
           >
-            <RefreshCw className="h-3.5 w-3.5" />
+            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             Actualizar
           </button>
           <button
             type="button"
-            onClick={() => setDraft((list) => [...list, makeEmpty(all.length + 1)])}
-            className="inline-flex items-center gap-2 border px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-black"
-            style={{ background: ACCENT_INK, borderColor: ACCENT_INK }}
+            onClick={() => setDrafts((list) => [...list, makeEmpty(all.length + 1)])}
+            className="inline-flex min-h-11 items-center gap-2 border border-rl-accent-ink bg-rl-accent px-4 text-xs font-bold uppercase tracking-widest text-black"
           >
-            <Plus className="h-3.5 w-3.5" />
+            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             Agregar
           </button>
         </div>
       </div>
 
-      <div className="overflow-x-auto border border-white/10">
-        <table className="w-full text-left text-sm" style={{ minWidth: 40 * fields.length + 200 }}>
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label={`${title}, tabla desplazable`}
+        className="overflow-x-auto border border-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+      >
+        <table className="w-full text-left text-sm" style={{ minWidth: 40 * fields.length + 320 }}>
+          <caption className="sr-only">{caption}</caption>
           <thead>
             <tr style={{ background: ACCENT }}>
               {fields.map((f) => (
                 <th
                   key={f.key}
-                  className="px-3 py-3 text-[10px] font-bold uppercase tracking-widest text-black"
+                  scope="col"
+                  className="px-3 py-3 text-[11px] font-bold uppercase tracking-widest text-black"
                   style={{ width: f.width }}
                 >
                   {f.label}
                 </th>
               ))}
-              <th className="px-3 py-3" />
+              <th
+                scope="col"
+                className="px-3 py-3 text-right text-[11px] font-bold uppercase tracking-widest text-black"
+              >
+                Estado y acciones
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/10">
             {all.map((row) => {
-              const isNew = draft.some((d) => d.id === row.id);
+              const draft = isDraft(row.id);
+              const dirty = isDirty(row.id);
+              const rowBusy = busy === row.id;
+              const view = merged(row);
+              // Sólo se etiqueta la fila si la primera columna es texto. Un
+              // `String(objeto)` daría "[object Object]" en la confirmación de
+              // borrado, que es peor que caer al genérico "esta fila".
+              const firstValue = (view as Record<string, unknown>)[fields[0].key];
+              const name = typeof firstValue === "string" ? firstValue.trim() : "";
+              const rowLabel = name || (draft ? "la fila nueva" : "esta fila");
+
               return (
-                <tr key={row.id} className={cn("align-top", isNew && "bg-rl-accent-ink/5")}>
+                <tr key={row.id} className={cn("align-top", dirty && "bg-rl-accent-ink/5")}>
                   {fields.map((f) => {
-                    const value = row[f.key] as CellValue;
-                    const commit = (v: CellValue) => {
-                      if (isNew) updateDraft(row.id, f.key, v);
-                      else if (v !== value) void persist({ ...row, [f.key]: v });
-                    };
+                    const value = view[f.key] as CellValue;
 
                     return (
                       <td key={f.key} className="px-2 py-2">
@@ -220,15 +273,15 @@ function Editable<T extends { id: string }>({
                             type="checkbox"
                             checked={Boolean(value)}
                             aria-label={f.label}
-                            className="h-4 w-4 accent-rl-accent-ink"
-                            onChange={(e) => commit(e.target.checked)}
+                            className="mt-3 h-4 w-4 accent-rl-accent-ink"
+                            onChange={(e) => change(row, f.key, e.target.checked)}
                           />
                         ) : f.type === "select" ? (
                           <select
                             className={input}
                             value={asText(value)}
                             aria-label={f.label}
-                            onChange={(e) => commit(e.target.value)}
+                            onChange={(e) => change(row, f.key, e.target.value)}
                           >
                             {f.options?.map((o) => (
                               <option
@@ -243,18 +296,20 @@ function Editable<T extends { id: string }>({
                         ) : f.type === "textarea" ? (
                           <textarea
                             className={cn(input, "min-h-20 py-2")}
-                            defaultValue={asText(value)}
+                            value={asText(value)}
                             aria-label={f.label}
-                            onBlur={(e) => commit(e.target.value)}
+                            onChange={(e) => change(row, f.key, e.target.value)}
                           />
                         ) : (
                           <input
                             type={f.type === "number" ? "number" : "text"}
                             className={input}
-                            defaultValue={asText(value)}
+                            value={asText(value)}
                             aria-label={f.label}
-                            onBlur={(e) =>
-                              commit(
+                            onChange={(e) =>
+                              change(
+                                row,
+                                f.key,
                                 f.type === "number"
                                   ? e.target.value === ""
                                     ? null
@@ -268,26 +323,54 @@ function Editable<T extends { id: string }>({
                     );
                   })}
                   <td className="whitespace-nowrap px-2 py-2 text-right">
-                    {isNew && (
-                      <button
-                        type="button"
-                        disabled={busy === row.id}
-                        onClick={() => void persist(row)}
-                        className="mr-1.5 border px-3 py-2 text-[11px] font-bold uppercase tracking-widest text-black disabled:opacity-40"
-                        style={{ background: ACCENT_INK, borderColor: ACCENT_INK }}
+                    <div className="flex items-center justify-end gap-2">
+                      {/* Estado explícito por fila: sin esto el admin no sabe si
+                          lo que escribió llegó a la base. */}
+                      <span
+                        aria-live="polite"
+                        className={cn(
+                          "text-xs font-bold uppercase tracking-widest",
+                          rowBusy
+                            ? "text-white/60"
+                            : dirty
+                              ? "text-rl-warning"
+                              : saved[row.id]
+                                ? "text-rl-success"
+                                : "text-white/60",
+                        )}
                       >
-                        {busy === row.id ? "…" : "Guardar"}
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      disabled={busy === row.id}
-                      onClick={() => void remove(row)}
-                      aria-label="Eliminar"
-                      className="border border-white/15 p-2 text-white/40 transition-colors duration-150 hover:border-red-500/60 hover:text-red-400 disabled:opacity-30"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
+                        {rowBusy ? (
+                          "Guardando…"
+                        ) : dirty ? (
+                          "Sin guardar"
+                        ) : saved[row.id] ? (
+                          <span className="inline-flex items-center gap-1">
+                            <Check className="h-3 w-3" aria-hidden="true" />
+                            Guardado
+                          </span>
+                        ) : (
+                          "En la base"
+                        )}
+                      </span>
+
+                      {dirty && (
+                        <button
+                          type="button"
+                          disabled={rowBusy}
+                          onClick={() => void persist(row)}
+                          className="min-h-11 border border-rl-accent-ink bg-rl-accent px-3 text-xs font-bold uppercase tracking-widest text-black disabled:opacity-40"
+                        >
+                          {rowBusy ? "…" : "Guardar"}
+                        </button>
+                      )}
+
+                      <ConfirmDelete
+                        label={draft ? `Descartar ${rowLabel}` : `Eliminar ${rowLabel}`}
+                        question={draft ? "¿Descartar la fila?" : `¿Eliminar ${rowLabel}?`}
+                        busy={rowBusy}
+                        onConfirm={() => void remove(row)}
+                      />
+                    </div>
                   </td>
                 </tr>
               );
@@ -297,13 +380,14 @@ function Editable<T extends { id: string }>({
       </div>
 
       {all.length === 0 && (
-        <p className="border border-t-0 border-white/10 p-8 text-center text-sm text-white/40">
+        <p className="border border-t-0 border-white/10 p-8 text-center text-sm text-white/60">
           Nada todavía. Usa «Agregar» para crear el primero.
         </p>
       )}
 
-      <p className="mt-3 text-xs text-white/35">
-        Los cambios en filas existentes se guardan al salir del campo.
+      <p className="mt-3 text-xs text-white/60">
+        Nada se escribe en la base hasta que pulsas «Guardar» en la fila. Las filas con cambios
+        pendientes quedan marcadas «Sin guardar».
       </p>
     </>
   );
@@ -369,11 +453,12 @@ export function ContentPanel() {
             key={t.id}
             type="button"
             onClick={() => setTab(t.id)}
+            aria-pressed={tab === t.id}
             className={cn(
-              "border px-4 py-2.5 text-xs font-bold uppercase tracking-widest transition-colors duration-150 active:scale-[0.96]",
+              "min-h-11 border px-4 text-xs font-bold uppercase tracking-widest transition-colors duration-150 active:scale-[0.96]",
               tab === t.id
                 ? "border-rl-accent-ink text-rl-accent-ink"
-                : "border-white/15 text-white/50 hover:border-white/40 hover:text-white",
+                : "border-white/15 text-white/60 hover:border-white/40 hover:text-white",
             )}
           >
             {t.label}
@@ -384,6 +469,7 @@ export function ContentPanel() {
       {tab === "gimnasios" && (
         <Editable<Gym>
           title="Gimnasios"
+          caption="Gimnasios publicados en el sitio, editables campo por campo."
           rows={gyms}
           loading={loading}
           error={error}
@@ -430,6 +516,7 @@ export function ContentPanel() {
       {tab === "atletas" && (
         <Editable<Athlete>
           title="Atletas"
+          caption="Atletas destacados del sitio, editables campo por campo."
           rows={athletes}
           loading={loading}
           error={error}
@@ -467,6 +554,7 @@ export function ContentPanel() {
       {tab === "records" && (
         <Editable<AthleteRecord>
           title="Récords"
+          caption="Récords por división, editables campo por campo."
           rows={records}
           loading={loading}
           error={error}
@@ -494,6 +582,7 @@ export function ContentPanel() {
       {tab === "faq" && (
         <Editable<FaqItem>
           title="Preguntas"
+          caption="Preguntas frecuentes publicadas, editables campo por campo."
           rows={faqItems}
           loading={loading}
           error={error}
@@ -513,7 +602,7 @@ export function ContentPanel() {
               <button
                 type="button"
                 onClick={() => void importFaq()}
-                className="inline-flex items-center gap-2 border border-white/20 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-white/70 hover:border-white/50 hover:text-white"
+                className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 hover:border-white/50 hover:text-white"
               >
                 Importar las 58 preguntas actuales
               </button>
@@ -536,7 +625,7 @@ export function ContentPanel() {
       )}
 
       {tab === "faq" && faqCats.length === 0 && !loading && (
-        <p className="mt-4 border border-amber-400/30 bg-amber-400/5 p-4 text-sm text-amber-200/80">
+        <p className="mt-4 border border-rl-warning/40 bg-rl-warning/10 p-4 text-sm text-rl-warning">
           El FAQ todavía no está en la base: el sitio está mostrando las 58 preguntas del respaldo
           en código. Impórtalas para poder editarlas desde aquí.
         </p>
