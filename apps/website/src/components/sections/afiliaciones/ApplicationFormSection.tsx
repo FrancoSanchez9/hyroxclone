@@ -135,10 +135,10 @@ export function ApplicationFormSection() {
           <p className="mt-8 text-xs leading-relaxed text-rl-text-muted">
             ¿Prefieres escribirnos?{" "}
             <a
-              href="mailto:contacto@runluv.mx"
+              href="mailto:contacto@runluv.run"
               className="inline-flex min-h-11 items-center text-white underline decoration-white/40 underline-offset-4 transition-[color,decoration-color] duration-160 hover:text-rl-accent-ink hover:decoration-rl-accent-ink"
             >
-              contacto@runluv.mx
+              contacto@runluv.run
             </a>
           </p>
         </div>

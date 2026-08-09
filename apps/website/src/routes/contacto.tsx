@@ -31,8 +31,8 @@ const channels = [
   {
     icon: Mail,
     label: "Correo",
-    value: "contacto@runluv.mx",
-    href: "mailto:contacto@runluv.mx",
+    value: "contacto@runluv.run",
+    href: "mailto:contacto@runluv.run",
   },
   {
     icon: MessageCircle,
@@ -43,7 +43,7 @@ const channels = [
   {
     icon: InstagramIcon,
     label: "Instagram",
-    value: "@runluv.mx",
+    value: "@runluv.run",
     href: "https://www.instagram.com/runluv.mx",
   },
   {

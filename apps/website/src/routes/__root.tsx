@@ -23,7 +23,7 @@ const ORGANIZATION_SCHEMA = {
   address: { "@type": "PostalAddress", addressCountry: "MX" },
   contactPoint: {
     "@type": "ContactPoint",
-    email: "contacto@runluv.mx",
+    email: "contacto@runluv.run",
     contactType: "sales",
     areaServed: "MX",
     availableLanguage: "Spanish",

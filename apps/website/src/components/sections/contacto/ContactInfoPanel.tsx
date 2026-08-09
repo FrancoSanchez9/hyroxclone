@@ -30,7 +30,7 @@ export function ContactInfoPanel() {
       </div>
 
       <div className="flex flex-col gap-5">
-        <a href="mailto:hola@runluv.mx" className="flex items-center gap-4 group">
+        <a href="mailto:hola@runluv.run" className="flex items-center gap-4 group">
           <span className="flex items-center justify-center w-10 h-10 shrink-0 bg-white/[0.06] text-white/60 group-hover:text-black group-hover:bg-rl-accent transition-[background-color,color] duration-150">
             <Mail className="h-4 w-4" />
           </span>
@@ -39,7 +39,7 @@ export function ContactInfoPanel() {
               General
             </p>
             <p className="text-sm text-white group-hover:underline underline-offset-2">
-              hola@runluv.mx
+              hola@runluv.run
             </p>
           </div>
         </a>
@@ -80,8 +80,8 @@ export function ContactInfoPanel() {
         </p>
         <p>
           Escríbenos a{" "}
-          <a href="mailto:alianzas@runluv.mx" className="text-white underline underline-offset-2">
-            alianzas@runluv.mx
+          <a href="mailto:alianzas@runluv.run" className="text-white underline underline-offset-2">
+            alianzas@runluv.run
           </a>{" "}
           con una breve presentación de tu marca y tipo de colaboración que buscas.
         </p>

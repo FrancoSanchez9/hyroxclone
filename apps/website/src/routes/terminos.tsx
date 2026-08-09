@@ -85,7 +85,7 @@ const sections: LegalSection[] = [
     content: (
       <p>
         Para cualquier duda sobre estos Términos, escríbenos a{" "}
-        <a href="mailto:info@runluv.mx">info@runluv.mx</a> o visita nuestra{" "}
+        <a href="mailto:info@runluv.run">info@runluv.run</a> o visita nuestra{" "}
         <a href="/contacto">página de contacto</a>.
       </p>
     ),

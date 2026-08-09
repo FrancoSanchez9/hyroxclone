@@ -59,7 +59,7 @@ const sections: LegalSection[] = [
         <p>
           <strong>Finalidades secundarias</strong> (opcionales): envío de comunicaciones
           promocionales, encuestas y contenido sobre futuros eventos. Usted puede negarse a estas
-          finalidades escribiéndonos a <a href="mailto:info@runluv.mx">info@runluv.mx</a>.
+          finalidades escribiéndonos a <a href="mailto:info@runluv.run">info@runluv.run</a>.
         </p>
       </>
     ),
@@ -77,7 +77,7 @@ const sections: LegalSection[] = [
         <p>
           Esta publicación es inherente a la naturaleza de una competencia deportiva y forma parte
           de las finalidades primarias del tratamiento. Si desea que su nombre no aparezca en los
-          listados públicos, escríbanos a <a href="mailto:info@runluv.mx">info@runluv.mx</a> antes
+          listados públicos, escríbanos a <a href="mailto:info@runluv.run">info@runluv.run</a> antes
           de la publicación de resultados del evento correspondiente.
         </p>
       </>
@@ -111,7 +111,7 @@ const sections: LegalSection[] = [
       <p>
         Usted tiene derecho a <strong>Acceder, Rectificar, Cancelar u Oponerse</strong> al
         tratamiento de sus datos (derechos ARCO), así como a revocar su consentimiento. Para
-        ejercerlos, envíe su solicitud a <a href="mailto:info@runluv.mx">info@runluv.mx</a>{" "}
+        ejercerlos, envíe su solicitud a <a href="mailto:info@runluv.run">info@runluv.run</a>{" "}
         indicando su nombre y el derecho que desea ejercer. Atenderemos su solicitud en los plazos
         que marca la ley.
       </p>
@@ -141,7 +141,7 @@ const sections: LegalSection[] = [
     content: (
       <p>
         Si tiene dudas sobre este aviso o el tratamiento de sus datos, contáctenos en{" "}
-        <a href="mailto:info@runluv.mx">info@runluv.mx</a> o a través de nuestra{" "}
+        <a href="mailto:info@runluv.run">info@runluv.run</a> o a través de nuestra{" "}
         <a href="/contacto">página de contacto</a>.
       </p>
     ),
