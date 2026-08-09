@@ -3,12 +3,6 @@ import { MapPin, Navigation } from "lucide-react";
 import { type RunluvEvent, type ScheduleDay } from "@/data/events";
 import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
 
-// Ambiente de carrera para el collage del venue (IDs ya usados en el sitio).
-const VENUE_GALLERY = [
-  "/images/1552674605-db6ffd4facb5-500.webp",
-  "/images/1517836357463-d25dfeac3438-500.webp",
-];
-
 // Typical runluv race-day program, used when an event has no custom schedule.
 const DEFAULT_SCHEDULE: ScheduleDay[] = [
   {
@@ -33,7 +27,7 @@ export function EventContentSections({ event }: { event: RunluvEvent }) {
         <section aria-labelledby="schedule-heading">
           <h2
             id="schedule-heading"
-            className="text-4xl leading-none tracking-wider text-white uppercase mb-8"
+            className="rl-display-section text-white uppercase mb-8"
             style={{ fontFamily: "var(--font-display)" }}
           >
             Horario de Salidas
@@ -67,18 +61,13 @@ export function EventContentSections({ event }: { event: RunluvEvent }) {
       {event.address && (
         <section aria-labelledby="venue-heading">
           <div className="mb-6 flex items-end justify-between gap-4">
-            <div>
-              <p className="mb-2 rl-label" style={{ color: ACCENT_INK }}>
-                Dónde se corre
-              </p>
-              <h2
-                id="venue-heading"
-                className="text-4xl leading-none tracking-wider text-white uppercase"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                Venue
-              </h2>
-            </div>
+            <h2
+              id="venue-heading"
+              className="rl-display-section text-white uppercase"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Dónde se corre
+            </h2>
             {event.mapsUrl && (
               <a
                 href={event.mapsUrl}
@@ -113,21 +102,6 @@ export function EventContentSections({ event }: { event: RunluvEvent }) {
                   />
                 )}
                 <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black via-black/30 to-transparent" />
-                {/* franja de carrera */}
-                <div
-                  className="pointer-events-none absolute inset-y-0 left-0 w-1.5"
-                  style={{ background: ACCENT_INK }}
-                  aria-hidden="true"
-                />
-                {/* franjas verdes diagonales */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rotate-45"
-                  style={{
-                    backgroundImage: `repeating-linear-gradient(90deg, ${ACCENT}, ${ACCENT} 4px, transparent 4px, transparent 11px)`,
-                    opacity: 0.55,
-                  }}
-                />
                 <div className="absolute inset-x-0 bottom-0 p-4">
                   <p className="flex items-center gap-1.5 rl-label" style={{ color: ACCENT_INK }}>
                     <MapPin size={12} aria-hidden="true" /> {event.city}
@@ -141,25 +115,9 @@ export function EventContentSections({ event }: { event: RunluvEvent }) {
                 </div>
               </div>
 
-              {/* tira de miniaturas */}
-              <div className="grid grid-cols-2 gap-px bg-white/10">
-                {VENUE_GALLERY.map((src, i) => (
-                  <div key={src} className="group relative h-24 overflow-hidden bg-black">
-                    <img
-                      src={src}
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5"
-                      style={{ background: ACCENT_INK, opacity: i === 0 ? 1 : 0.4 }}
-                      aria-hidden="true"
-                    />
-                  </div>
-                ))}
-              </div>
+              {/* Aquí había dos miniaturas de stock con alt="" que no mostraban
+                  esta sede ni ninguna otra: relleno visual en la única sección
+                  cuyo trabajo es decir dónde se corre. */}
 
               <div className="flex-1 border-t border-white/10 p-4">
                 <p className="text-sm text-white/55">{event.address}</p>
@@ -172,8 +130,7 @@ export function EventContentSections({ event }: { event: RunluvEvent }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
-              className="flex flex-col overflow-hidden border-2"
-              style={{ borderColor: ACCENT_INK, boxShadow: "0 0 40px rgba(212,255,0,0.12)" }}
+              className="flex flex-col overflow-hidden border border-white/10"
             >
               {/* franja verde superior */}
               <div

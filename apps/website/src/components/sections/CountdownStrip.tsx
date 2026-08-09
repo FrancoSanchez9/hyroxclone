@@ -59,10 +59,17 @@ interface CountdownStripProps {
   event: RunluvEvent;
   /** In-page anchor (e.g. "#registro"). When set, the register block scrolls instead of routing. */
   registerHref?: string;
+  /**
+   * En el home la franja tiene que decir a QUÉ carrera cuenta: es una de varias.
+   * En la página de esa misma carrera el nombre y la fecha ya están en el hero,
+   * treinta píxeles más arriba, así que repetirlos era la tercera aparición del
+   * mismo dato. Ahí la franja se queda sólo con lo que aporta: el tiempo.
+   */
+  namesEvent?: boolean;
 }
 
 /** Full-width lime countdown strip that slides in from the left. */
-export function CountdownStrip({ event, registerHref }: CountdownStripProps) {
+export function CountdownStrip({ event, registerHref, namesEvent = true }: CountdownStripProps) {
   const { days, hours, minutes, seconds } = useCountdown(eventStartMs(event.date));
 
   const cells = [
@@ -85,18 +92,33 @@ export function CountdownStrip({ event, registerHref }: CountdownStripProps) {
         style={{ background: ACCENT }}
       >
         {/* Next race label */}
-        <div className="flex flex-col justify-center gap-0.5 px-6 py-4 md:py-6 md:pl-8">
-          <span className="rl-label text-black/70">Próxima carrera</span>
-          <span
-            className="text-2xl leading-none text-black uppercase tracking-wide md:text-3xl"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            {event.name} — {formatDateShort(event.date)}
-          </span>
-        </div>
+        {namesEvent ? (
+          <div className="flex flex-col justify-center gap-0.5 px-6 py-4 md:py-6 md:pl-8">
+            <span className="rl-label text-black/70">Próxima carrera</span>
+            <span
+              className="text-2xl leading-none text-black uppercase tracking-wide md:text-3xl"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              {event.name} — {formatDateShort(event.date)}
+            </span>
+          </div>
+        ) : (
+          <div className="flex items-center px-6 py-4 md:py-6 md:pl-8">
+            <span
+              className="text-2xl leading-none text-black uppercase tracking-wide md:text-3xl"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Faltan
+            </span>
+          </div>
+        )}
 
         {/* Countdown */}
-        <div className="flex items-center gap-3 border-t border-black/15 px-6 py-4 sm:gap-5 md:ml-auto md:border-t-0 md:border-l md:px-10 md:py-6">
+        <div
+          className={`flex items-center gap-3 border-t border-black/15 px-6 py-4 sm:gap-5 md:border-t-0 md:border-l md:px-10 md:py-6 ${
+            namesEvent ? "md:ml-auto" : "md:mr-auto md:border-l-0 md:pl-0"
+          }`}
+        >
           {cells.map((cell) => (
             <div key={cell.label} className="flex items-baseline gap-1.5">
               <span

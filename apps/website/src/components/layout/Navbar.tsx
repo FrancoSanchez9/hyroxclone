@@ -17,6 +17,18 @@ import logoSrc from "@/assets/logo-mark.webp";
 const PRIMARY_PAGE_IDS = ["eventos", "la-carrera", "preparacion"];
 /** El CTA de inscripción se identifica por pageId, no por posición. */
 const CTA_PAGE_ID = "eventos";
+/**
+ * El test es la puerta de entrada para quien todavía no sabe a qué carrera
+ * entrar, o sea la mayoría de las visitas nuevas — pero enterrado en "Explora"
+ * costaba dos clics y no tenía peso de acción. Sube al cluster derecho como
+ * hermano fantasma del CTA: misma familia, sin relleno, para que se vea sin
+ * disputarle la conversión a Inscripciones.
+ *
+ * Sólo desde `lg`. En `md` la barra ya va justa con logo + tres primarios +
+ * Explora + CTA + tema, y un segundo botón la desborda; por debajo de ese
+ * ancho el enlace sigue viviendo en el desplegable.
+ */
+const QUIZ_PAGE_ID = "tu-nivel";
 
 export function Navbar() {
   // La sesión arranca en null tanto en SSR como en el primer render del cliente, así
@@ -56,6 +68,7 @@ export function Navbar() {
     (item, i, all) => all.findIndex((other) => (other.href ?? "/") === (item.href ?? "/")) === i,
   );
   const ctaLink = visibleTopRightLinks.find((link) => link.pageId === CTA_PAGE_ID);
+  const quizLink = visibleTopRightLinks.find((link) => link.pageId === QUIZ_PAGE_ID);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 8);
@@ -213,6 +226,9 @@ export function Navbar() {
                           isCurrent(item.href)
                             ? "text-rl-accent-ink"
                             : "text-white/70 hover:bg-white/5 hover:text-white",
+                          // Desde `lg` el test ya es un botón de la barra: dejarlo
+                          // también aquí sería el mismo destino dos veces a la vista.
+                          quizLink && item.pageId === QUIZ_PAGE_ID && "lg:hidden",
                         )}
                       >
                         {item.label}
@@ -239,20 +255,42 @@ export function Navbar() {
 
           {/* Right cluster: acciones + toggle de tema + menú móvil */}
           <div className="flex shrink-0 items-center gap-2">
-            {/* Única acción de la barra: la conversión. Lo demás vive en "Explora". */}
-            {ctaLink && (
+            {/* Dos acciones y una sola jerarquía: el test es la entrada para quien
+                no sabe qué correr, la inscripción es la conversión. Se distinguen
+                por relleno, no por tamaño ni por color distinto. Ambas se ocultan
+                juntas en lo alto del hero, donde ya están las dos a tamaño real. */}
+            {(quizLink || ctaLink) && (
               <div
                 className={cn(
-                  "hidden transition-[opacity,transform] duration-150 ease-out-strong md:block",
+                  "hidden items-center gap-2 transition-[opacity,transform] duration-150 ease-out-strong md:flex",
                   hideActions
                     ? "pointer-events-none -translate-y-2 opacity-0"
                     : "translate-y-0 opacity-100",
                 )}
                 inert={hideActions}
               >
-                <Button as={Link} to={ctaLink.href} variant="accent" size="md" className="text-xs">
-                  {ctaLink.label}
-                </Button>
+                {quizLink && (
+                  <Button
+                    as={Link}
+                    to={quizLink.href}
+                    variant="accent-outline"
+                    size="md"
+                    className="hidden text-xs lg:inline-flex"
+                  >
+                    {quizLink.label}
+                  </Button>
+                )}
+                {ctaLink && (
+                  <Button
+                    as={Link}
+                    to={ctaLink.href}
+                    variant="accent"
+                    size="md"
+                    className="text-xs"
+                  >
+                    {ctaLink.label}
+                  </Button>
+                )}
               </div>
             )}
 

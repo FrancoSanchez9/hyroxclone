@@ -6,7 +6,6 @@ import { getEvent, getEvents } from "@/lib/events";
 import { seasonName } from "@/lib/season";
 import { EventHero } from "@/components/sections/eventos/EventHero";
 import { CountdownStrip } from "@/components/sections/CountdownStrip";
-import { EventDetailsPanel } from "@/components/sections/eventos/EventDetailsPanel";
 import { EventRegistrationSection } from "@/components/sections/eventos/EventRegistrationSection";
 import { EventWelcomeSection } from "@/components/sections/eventos/EventWelcomeSection";
 import { EventRulesSection } from "@/components/sections/eventos/EventRulesSection";
@@ -19,7 +18,7 @@ const TABS = [
   { id: "info", label: "Información" },
   { id: "registro", label: "Registro" },
   { id: "reglamento", label: "Reglamento" },
-  { id: "venue", label: "Venue & Horarios" },
+  { id: "venue", label: "Venue y horarios" },
   { id: "faq", label: "FAQ" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
@@ -92,20 +91,27 @@ function EventDetailPage() {
       style={{ background: "var(--color-rl-surface-subtle)", minHeight: "100dvh" }}
       className="text-white"
     >
-      <EventHero event={event} />
+      <EventHero event={event} seasonLabel={seasonName(events)} />
 
-      <CountdownStrip event={event} registerHref="#registro" />
-
-      <EventDetailsPanel event={event} />
+      {/* Sin nombre ni fecha: los acaba de decir el hero. Aquí sólo cuenta el tiempo. */}
+      <CountdownStrip event={event} registerHref="#registro" namesEvent={false} />
 
       {/* ── MAIN CONTENT ── */}
-      <div id="detalles" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_340px]">
+      <div id="detalles" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_340px] lg:gap-12">
           {/* LEFT COLUMN — tabbed to cut the scroll */}
-          <div className="min-w-0">
-            {/* Tab bar — sticky under the details panel */}
-            <div className="sticky top-16 z-20 -mx-4 mb-10 border-b border-white/10 bg-rl-dark/95 px-4 backdrop-blur-sm sm:-mx-6 sm:px-6">
-              <div className="flex gap-1 overflow-x-auto">
+          <div className="order-2 min-w-0 lg:order-1">
+            {/* Tab bar — pegada bajo la navbar, que mide h-20 (80px). Antes decía
+                top-16 y las pestañas se metían 16px debajo de la barra al hacer
+                scroll: quedaban cortadas justo cuando más se usan. */}
+            <div className="sticky top-20 z-20 -mx-4 mb-10 border-b border-white/10 bg-rl-dark/95 px-4 backdrop-blur-sm sm:-mx-6 sm:px-6">
+              {/* `overflow-x-auto` obliga al eje Y a `auto` (regla de CSS: si un eje
+                  no es `visible`, el otro deja de serlo). El subrayado activo vivía
+                  en `-bottom-px`, o sea 1px fuera de la caja, y eso bastaba para que
+                  el navegador pintara una barra de scroll VERTICAL flotando junto a
+                  las pestañas. El subrayado pasa a `bottom-0` y se ocultan las barras:
+                  en móvil la pestaña cortada a la derecha ya comunica que hay más. */}
+              <div className="flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {TABS.map((t) => {
                   const active = tab === t.id;
                   return (
@@ -121,7 +127,7 @@ function EventDetailPage() {
                       {active && (
                         <m.span
                           layoutId="tab-underline"
-                          className="absolute inset-x-2 -bottom-px h-0.5"
+                          className="absolute inset-x-2 bottom-0 h-0.5"
                           style={{ background: ACCENT_INK }}
                           transition={{ type: "spring", stiffness: 500, damping: 32 }}
                         />
@@ -142,9 +148,7 @@ function EventDetailPage() {
                 transition={{ duration: 0.25, ease: EASE }}
                 className="flex flex-col gap-16"
               >
-                {tab === "info" && (
-                  <EventWelcomeSection event={event} seasonName={seasonName(events)} />
-                )}
+                {tab === "info" && <EventWelcomeSection event={event} />}
                 {tab === "registro" && (
                   <EventRegistrationSection
                     event={event}
@@ -166,8 +170,12 @@ function EventDetailPage() {
             </AnimatePresence>
           </div>
 
-          {/* RIGHT SIDEBAR — sticky register CTA */}
-          <div className="lg:relative">
+          {/* RIGHT SIDEBAR — sticky register CTA.
+              En móvil sube ANTES de las pestañas. Como segundo hijo de la grilla
+              caía al final de una página con cinco paneles: el precio y el botón
+              de compra quedaban a varias pantallas de scroll, que es el peor sitio
+              posible para lo único que la página tiene que lograr. */}
+          <div className="order-1 lg:order-2 lg:relative">
             <div className="lg:sticky lg:top-28 flex flex-col gap-0 border border-white/15">
               {/* Price header */}
               <div
@@ -218,15 +226,9 @@ function EventDetailPage() {
                   </button>
                 )}
 
-                {event.spotsLeft !== undefined && !event.soldOut && (
-                  <p className="text-center text-xs text-white/60">
-                    Solo quedan{" "}
-                    <span className="tabular-nums font-bold text-rl-accent-ink">
-                      {event.spotsLeft}
-                    </span>{" "}
-                    lugares disponibles
-                  </p>
-                )}
+                {/* Los lugares restantes viven en el hero, junto al primer CTA.
+                    En móvil esta tarjeta queda inmediatamente debajo, así que
+                    repetirlo aquí era el mismo dato dos veces en una pantalla. */}
 
                 {/* Selection summary */}
                 {(selectedDivision || selectedCategory) && (

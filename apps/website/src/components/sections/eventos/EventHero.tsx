@@ -1,10 +1,20 @@
-import { MapPin, Calendar, ChevronLeft } from "lucide-react";
+import { MapPin, Calendar, ChevronLeft, Flag } from "lucide-react";
 import { type RunluvEvent } from "@/data/events";
 import { formatDateLong } from "@/lib/formatDate";
 import { ACCENT } from "@/lib/theme";
 import { PageLink } from "@/components/ui/PageLink";
 
-export function EventHero({ event }: { event: RunluvEvent }) {
+/**
+ * El hero es el único lugar donde se declaran los hechos de la carrera. Antes
+ * fecha, sede y categorías se repetían en la franja de cuenta regresiva y otra
+ * vez en un panel de cuatro columnas debajo: tres bandas horizontales seguidas
+ * diciendo lo mismo, que es de dónde venía la sensación de saturación.
+ *
+ * Por eso también absorbe los lugares restantes: el dato existía dos veces
+ * (panel y barra lateral) y en ninguna de las dos estaba junto al botón, que es
+ * el único momento en que cambia una decisión.
+ */
+export function EventHero({ event, seasonLabel }: { event: RunluvEvent; seasonLabel?: string }) {
   return (
     <div className="stay-dark relative h-[72vh] min-h-[560px] overflow-hidden">
       {event.imageUrl && (
@@ -57,6 +67,12 @@ export function EventHero({ event }: { event: RunluvEvent }) {
               <MapPin size={14} aria-hidden="true" />
               {event.venue}, {event.city}
             </span>
+            {seasonLabel && (
+              <span className="flex items-center gap-2">
+                <Flag size={14} aria-hidden="true" />
+                {seasonLabel}
+              </span>
+            )}
           </div>
           {/* Category pills */}
           <div className="mt-4 flex flex-wrap gap-2">
@@ -67,21 +83,28 @@ export function EventHero({ event }: { event: RunluvEvent }) {
             ))}
           </div>
 
-          {/* CTAs */}
-          <div className="mt-7 flex flex-wrap items-center gap-4">
-            <a
-              href="#registro"
-              className="inline-flex items-center justify-center px-8 py-4 rl-label text-black transition-[transform,filter] duration-160 ease-out-strong hover:brightness-95 active:scale-[0.96]"
-              style={{ background: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.2)" }}
-            >
-              ¡Inscríbete ahora!
-            </a>
-            <a
-              href="#detalles"
-              className="inline-flex items-center justify-center px-8 py-4 rl-label text-white border border-white/40 transition-[border-color,background-color] duration-160 hover:border-white hover:bg-white/8 active:scale-[0.96]"
-            >
-              Más información
-            </a>
+          {/* Una sola acción. La segunda ("Más información") mandaba al ancla que
+              el propio scroll alcanza, así que sólo le disputaba la mirada al CTA. */}
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+            {event.soldOut ? (
+              <span className="inline-flex items-center justify-center border border-white/25 bg-white/8 px-8 py-4 rl-label text-white/70">
+                Agotado
+              </span>
+            ) : (
+              <a
+                href="#registro"
+                className="inline-flex items-center justify-center px-8 py-4 rl-label text-black transition-[transform,filter] duration-160 ease-out-strong hover:brightness-95 active:scale-[0.96]"
+                style={{ background: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.2)" }}
+              >
+                Inscríbete
+              </a>
+            )}
+            {event.spotsLeft !== undefined && !event.soldOut && (
+              <span className="text-sm text-white/70">
+                Quedan <span className="font-bold tabular-nums text-white">{event.spotsLeft}</span>{" "}
+                lugares
+              </span>
+            )}
           </div>
         </div>
       </div>
