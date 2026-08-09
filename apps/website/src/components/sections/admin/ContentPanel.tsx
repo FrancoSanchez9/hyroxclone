@@ -174,7 +174,7 @@ function Editable<T extends { id: string }>({
         <button
           type="button"
           onClick={onReload}
-          className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 hover:border-white/50 hover:text-white"
+          className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 rl-label text-white/70 hover:border-white/50 hover:text-white"
         >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
           Reintentar
@@ -204,7 +204,7 @@ function Editable<T extends { id: string }>({
           <button
             type="button"
             onClick={onReload}
-            className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 hover:border-white/50 hover:text-white"
+            className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 rl-label text-white/70 hover:border-white/50 hover:text-white"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             Actualizar
@@ -212,7 +212,7 @@ function Editable<T extends { id: string }>({
           <button
             type="button"
             onClick={() => setDrafts((list) => [...list, makeEmpty(all.length + 1)])}
-            className="inline-flex min-h-11 items-center gap-2 border border-rl-accent-ink bg-rl-accent px-4 text-xs font-bold uppercase tracking-widest text-black"
+            className="inline-flex min-h-11 items-center gap-2 border border-rl-accent-ink bg-rl-accent px-4 rl-label text-black"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             Agregar
@@ -234,16 +234,13 @@ function Editable<T extends { id: string }>({
                 <th
                   key={f.key}
                   scope="col"
-                  className="px-3 py-3 text-[11px] font-bold uppercase tracking-widest text-black"
+                  className="px-3 py-3 rl-label text-black"
                   style={{ width: f.width }}
                 >
                   {f.label}
                 </th>
               ))}
-              <th
-                scope="col"
-                className="px-3 py-3 text-right text-[11px] font-bold uppercase tracking-widest text-black"
-              >
+              <th scope="col" className="px-3 py-3 text-right rl-label text-black">
                 Estado y acciones
               </th>
             </tr>
@@ -329,7 +326,7 @@ function Editable<T extends { id: string }>({
                       <span
                         aria-live="polite"
                         className={cn(
-                          "text-xs font-bold uppercase tracking-widest",
+                          "rl-label",
                           rowBusy
                             ? "text-white/60"
                             : dirty
@@ -358,7 +355,7 @@ function Editable<T extends { id: string }>({
                           type="button"
                           disabled={rowBusy}
                           onClick={() => void persist(row)}
-                          className="min-h-11 border border-rl-accent-ink bg-rl-accent px-3 text-xs font-bold uppercase tracking-widest text-black disabled:opacity-40"
+                          className="min-h-11 border border-rl-accent-ink bg-rl-accent px-3 rl-label text-black disabled:opacity-40"
                         >
                           {rowBusy ? "…" : "Guardar"}
                         </button>
@@ -455,7 +452,7 @@ export function ContentPanel() {
             onClick={() => setTab(t.id)}
             aria-pressed={tab === t.id}
             className={cn(
-              "min-h-11 border px-4 text-xs font-bold uppercase tracking-widest transition-colors duration-150 active:scale-[0.96]",
+              "min-h-11 border px-4 rl-label transition-colors duration-150 active:scale-[0.96]",
               tab === t.id
                 ? "border-rl-accent-ink text-rl-accent-ink"
                 : "border-white/15 text-white/60 hover:border-white/40 hover:text-white",
@@ -602,7 +599,7 @@ export function ContentPanel() {
               <button
                 type="button"
                 onClick={() => void importFaq()}
-                className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 hover:border-white/50 hover:text-white"
+                className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 rl-label text-white/70 hover:border-white/50 hover:text-white"
               >
                 Importar las 58 preguntas actuales
               </button>

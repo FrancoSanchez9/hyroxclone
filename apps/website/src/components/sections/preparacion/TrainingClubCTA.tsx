@@ -27,12 +27,12 @@ export function TrainingClubCTA() {
         transition={{ duration: 0.55, ease: EASE }}
         className="relative z-10 mx-auto flex max-w-2xl flex-col items-center gap-6 px-6 text-center"
       >
-        <p className="text-xs font-bold uppercase tracking-[0.3em]" style={{ color: ACCENT_INK }}>
+        <p className="rl-label" style={{ color: ACCENT_INK }}>
           Comunidad
         </p>
         <h2
           className="text-balance text-5xl uppercase leading-none tracking-wide text-white sm:text-6xl md:text-7xl"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
           Entrena con tu <span style={{ color: ACCENT_INK }}>club</span>
         </h2>
@@ -42,7 +42,7 @@ export function TrainingClubCTA() {
         </p>
         <PageLink
           to="/gimnasios"
-          className="glow-accent inline-flex min-h-12 items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+          className="glow-accent inline-flex min-h-12 items-center gap-2 px-8 py-4 rl-label text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
           style={{ background: ACCENT }}
         >
           Encuentra tu club

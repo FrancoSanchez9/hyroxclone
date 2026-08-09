@@ -49,7 +49,7 @@ function FeaturedEventCard({ event }: { event: RunluvEvent }) {
         <div className="flex flex-col gap-3">
           <h3
             className="font-display text-4xl md:text-6xl text-white leading-none uppercase tracking-wide"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            style={{ fontFamily: "var(--font-display)" }}
           >
             {event.name}
           </h3>
@@ -82,9 +82,7 @@ function FeaturedEventCard({ event }: { event: RunluvEvent }) {
           {event.spotsLeft !== undefined && event.spotsLeft < 20 && (
             <div className="flex items-center gap-1.5">
               <div className="h-1.5 w-1.5 bg-white rounded-full animate-pulse" />
-              <span className="text-[10px] font-bold uppercase tracking-widest text-white/70">
-                Solo {event.spotsLeft} lugares
-              </span>
+              <span className="rl-label text-white/70">Solo {event.spotsLeft} lugares</span>
             </div>
           )}
           {event.soldOut ? (
@@ -94,7 +92,7 @@ function FeaturedEventCard({ event }: { event: RunluvEvent }) {
           ) : (
             <PageLink
               to={event.registrationUrl}
-              className="btn-sheen inline-flex items-center justify-center h-12 px-8 text-sm font-bold uppercase tracking-widest text-black hover:brightness-95 transition-[transform,filter] duration-[160ms] ease-out-strong active:scale-[0.96]"
+              className="btn-sheen inline-flex items-center justify-center h-12 px-8 rl-label text-black hover:brightness-95 transition-[transform,filter] duration-[160ms] ease-out-strong active:scale-[0.96]"
               style={{ background: ACCENT }}
             >
               ¡Inscríbete ahora!
@@ -139,7 +137,7 @@ function EventCard({ event }: { event: RunluvEvent }) {
             // queda disponible al pasar el cursor.
             title={event.name}
             className="font-display text-xl text-white leading-none uppercase tracking-wide line-clamp-2"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            style={{ fontFamily: "var(--font-display)" }}
           >
             {event.name}
           </h4>
@@ -168,9 +166,7 @@ function EventCard({ event }: { event: RunluvEvent }) {
           {event.spotsLeft !== undefined && event.spotsLeft < 20 && (
             <div className="flex items-center gap-1.5">
               <div className="h-1.5 w-1.5 bg-white rounded-full animate-pulse" />
-              <span className="text-[10px] font-bold uppercase tracking-widest text-white/70">
-                Solo {event.spotsLeft} lugares
-              </span>
+              <span className="rl-label text-white/70">Solo {event.spotsLeft} lugares</span>
             </div>
           )}
           {event.soldOut ? (

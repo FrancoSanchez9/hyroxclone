@@ -76,12 +76,12 @@ export function HeroSection({ event }: { event: RunluvEvent }) {
         <h1
           aria-label="Descubre de qué estás hecho"
           className="uppercase leading-[0.92] tracking-tight text-white"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
           {TITLE_LINES.map((line, i) => (
             <span key={line.text} aria-hidden="true" className="block overflow-hidden pb-[0.04em]">
               <span
-                className="hero-line text-[clamp(3.6rem,12vw,9rem)]"
+                className="hero-line rl-display-hero"
                 style={{
                   animationDelay: `${(0.15 + i * 0.05).toFixed(2)}s`,
                   ...(line.accent
@@ -114,7 +114,7 @@ export function HeroSection({ event }: { event: RunluvEvent }) {
           {/* Acción primaria: inscribirse. Es el único relleno lima del hero. */}
           <PageLink
             to={event.registrationUrl}
-            className="btn-sheen glow-accent inline-flex items-center justify-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+            className="btn-sheen glow-accent inline-flex items-center justify-center gap-2 px-8 py-4 rl-label text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
             style={{ background: ACCENT }}
           >
             Inscríbete a La Última Vuelta
@@ -123,7 +123,7 @@ export function HeroSection({ event }: { event: RunluvEvent }) {
           {/* Acción secundaria explícita: el test baja de titular a botón de contorno. */}
           <PageLink
             to="/tu-nivel"
-            className="group inline-flex items-center justify-center gap-2 border border-white/35 px-8 py-4 text-sm font-bold uppercase tracking-widest text-white transition-[border-color,background-color] duration-[160ms] hover:border-white hover:bg-white/10 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+            className="group inline-flex items-center justify-center gap-2 border border-white/35 px-8 py-4 rl-label text-white transition-[border-color,background-color] duration-[160ms] hover:border-white hover:bg-white/10 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
           >
             Descubre tu reto
             <ArrowRight

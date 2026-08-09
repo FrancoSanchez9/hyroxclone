@@ -17,7 +17,7 @@ export function QuizIntroScreen({
       <h1
         aria-label="Descubre hasta dónde puedes llegar"
         className="uppercase leading-[0.9] tracking-tight text-white"
-        style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+        style={{ fontFamily: "var(--font-display)" }}
       >
         {[
           { text: "DESCUBRE HASTA DÓNDE", accent: false },
@@ -25,7 +25,7 @@ export function QuizIntroScreen({
         ].map((line, i) => (
           <span key={line.text} aria-hidden="true" className="block overflow-hidden">
             <m.span
-              className="block text-[clamp(2.6rem,8vw,5.5rem)]"
+              className="block rl-display-page"
               initial={shouldReduceMotion ? false : { y: "105%" }}
               animate={{ y: 0 }}
               transition={{
@@ -64,7 +64,7 @@ export function QuizIntroScreen({
           ease: EASE,
           delay: shouldReduceMotion ? 0 : 0.14,
         }}
-        className="mt-4 text-xs font-bold uppercase tracking-widest text-white/60"
+        className="mt-4 rl-label text-white/60"
       >
         14 preguntas · puedes volver atrás · guardamos tu avance
       </m.p>
@@ -99,7 +99,7 @@ export function QuizIntroScreen({
           ease: EASE,
           delay: shouldReduceMotion ? 0 : 0.2,
         }}
-        className="glow-accent mt-10 inline-flex min-h-12 items-center gap-2 px-9 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+        className="glow-accent mt-10 inline-flex min-h-12 items-center gap-2 px-9 py-4 rl-label text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
         style={{ background: ACCENT }}
       >
         Comenzar

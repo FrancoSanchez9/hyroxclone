@@ -61,7 +61,7 @@ export function PageHero({ title, subtitle, badge, inverted = false, children }:
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         {badge && (
           <span
-            className="hero-rise mb-4 inline-block px-3 py-1 text-xs font-bold uppercase tracking-widest"
+            className="hero-rise mb-4 inline-block px-3 py-1 rl-label"
             style={{
               animationDelay: "0s",
               background: "var(--color-rl-text-primary)",
@@ -75,7 +75,7 @@ export function PageHero({ title, subtitle, badge, inverted = false, children }:
         <h1
           style={{
             animationDelay: badge ? "0.08s" : "0s",
-            fontFamily: "'Bebas Neue', sans-serif",
+            fontFamily: "var(--font-display)",
             fontSize: "clamp(3rem, 10vw, 7rem)",
             lineHeight: 1,
           }}

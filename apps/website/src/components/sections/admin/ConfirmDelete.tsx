@@ -45,7 +45,7 @@ export function ConfirmDelete({
           disabled={busy}
           aria-describedby={questionId}
           onClick={() => onConfirm()}
-          className="min-h-11 border border-rl-danger px-3 text-xs font-bold uppercase tracking-widest text-rl-danger transition-colors duration-150 hover:bg-rl-danger/10 disabled:opacity-40"
+          className="min-h-11 border border-rl-danger px-3 rl-label text-rl-danger transition-colors duration-150 hover:bg-rl-danger/10 disabled:opacity-40"
         >
           {busy ? "…" : "Sí, eliminar"}
         </button>
@@ -58,7 +58,7 @@ export function ConfirmDelete({
             setAsking(false);
             triggerRef.current?.focus();
           }}
-          className="min-h-11 border border-white/20 px-3 text-xs font-bold uppercase tracking-widest text-white/60 transition-colors duration-150 hover:border-white/50 hover:text-white disabled:opacity-40"
+          className="min-h-11 border border-white/20 px-3 rl-label text-white/60 transition-colors duration-150 hover:border-white/50 hover:text-white disabled:opacity-40"
         >
           No
         </button>

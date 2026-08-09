@@ -79,13 +79,13 @@ function CheckoutPage() {
       <div className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-rl-dark text-white">
         <p
           className="px-6 text-center text-4xl sm:text-6xl"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
           Compra no válida
         </p>
         <PageLink
           to="/eventos"
-          className="text-sm font-bold uppercase tracking-widest text-white/60 transition-colors hover:text-white"
+          className="rl-label text-white/60 transition-colors hover:text-white"
         >
           ← Volver a eventos
         </PageLink>
@@ -146,15 +146,12 @@ function CheckoutPage() {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-lg">
-        <p
-          className="mb-2 text-xs font-bold uppercase tracking-[0.3em]"
-          style={{ color: ACCENT_INK }}
-        >
+        <p className="mb-2 rl-label" style={{ color: ACCENT_INK }}>
           {event.name}
         </p>
         <h1
-          className="text-[clamp(2.4rem,8vw,3.5rem)] leading-[0.9] uppercase tracking-tight text-white"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          className="rl-display-section uppercase tracking-tight text-white"
+          style={{ fontFamily: "var(--font-display)" }}
         >
           {step === "done" ? "¡Listo!" : "Finaliza tu compra"}
         </h1>
@@ -207,7 +204,7 @@ function CheckoutPage() {
                       </div>
                       <span
                         className={
-                          "sr-only text-[10px] font-bold uppercase tracking-widest transition-colors duration-300 sm:not-sr-only sm:inline " +
+                          "sr-only rl-label transition-colors duration-300 sm:not-sr-only sm:inline " +
                           (done || active ? "text-white" : "text-white/60")
                         }
                       >

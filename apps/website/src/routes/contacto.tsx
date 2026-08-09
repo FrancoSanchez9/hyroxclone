@@ -176,8 +176,8 @@ function ContactoPage() {
               CANALES
             </Badge>
             <h2
-              className="mb-8 text-[clamp(2rem,6vw,3.5rem)] leading-none text-white"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              className="mb-8 rl-display-section text-white"
+              style={{ fontFamily: "var(--font-display)" }}
             >
               ENCUÉNTRANOS
             </h2>
@@ -225,8 +225,8 @@ function ContactoPage() {
               FORMULARIO
             </Badge>
             <h2
-              className="mb-8 text-[clamp(2rem,6vw,3.5rem)] leading-none text-white"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              className="mb-8 rl-display-section text-white"
+              style={{ fontFamily: "var(--font-display)" }}
             >
               ESCRÍBENOS
             </h2>
@@ -243,7 +243,7 @@ function ContactoPage() {
               >
                 <p
                   className="mb-2 text-2xl text-rl-accent-ink"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.05em" }}
+                  style={{ fontFamily: "var(--font-display)", letterSpacing: "0.05em" }}
                 >
                   ¡MENSAJE ENVIADO!
                 </p>
@@ -258,7 +258,7 @@ function ContactoPage() {
                     setSubmitted(null);
                     form.reset();
                   }}
-                  className="mt-5 inline-flex min-h-11 items-center text-xs font-bold uppercase tracking-widest text-white/70 underline underline-offset-4 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+                  className="mt-5 inline-flex min-h-11 items-center rl-label text-white/70 underline underline-offset-4 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
                 >
                   Enviar otro mensaje
                 </button>

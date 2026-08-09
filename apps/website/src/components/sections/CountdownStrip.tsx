@@ -76,7 +76,7 @@ export function CountdownStrip({ event, registerHref }: CountdownStripProps) {
   // sobre negro sobre lima): es el caso documentado en que `bg-black` es correcto en
   // ambos temas, porque el fondo del que se recorta es lima fijo, no una superficie.
   const registerClass =
-    "group flex items-center justify-center gap-2 bg-black px-10 py-4 text-sm font-bold uppercase tracking-widest transition-colors duration-[160ms] hover:bg-black/85 active:scale-[0.98] md:py-0";
+    "group flex items-center justify-center gap-2 bg-black px-10 py-4 rl-label transition-colors duration-[160ms] hover:bg-black/85 active:scale-[0.98] md:py-0";
 
   return (
     <div className="overflow-hidden">
@@ -86,12 +86,10 @@ export function CountdownStrip({ event, registerHref }: CountdownStripProps) {
       >
         {/* Next race label */}
         <div className="flex flex-col justify-center gap-0.5 px-6 py-4 md:py-6 md:pl-8">
-          <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-black/70">
-            Próxima carrera
-          </span>
+          <span className="rl-label text-black/70">Próxima carrera</span>
           <span
             className="text-2xl leading-none text-black uppercase tracking-wide md:text-3xl"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            style={{ fontFamily: "var(--font-display)" }}
           >
             {event.name} — {formatDateShort(event.date)}
           </span>
@@ -102,8 +100,8 @@ export function CountdownStrip({ event, registerHref }: CountdownStripProps) {
           {cells.map((cell) => (
             <div key={cell.label} className="flex items-baseline gap-1.5">
               <span
-                className="tabular-nums text-[clamp(2rem,7vw,4rem)] leading-none text-black"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                className="tabular-nums rl-display-section text-black"
+                style={{ fontFamily: "var(--font-display)" }}
                 // Live countdown: the SSR value and the client's hydration value
                 // differ by the elapsed seconds. Let React keep the server text and
                 // update it on the first tick instead of throwing a hydration error.
@@ -111,9 +109,7 @@ export function CountdownStrip({ event, registerHref }: CountdownStripProps) {
               >
                 {pad(cell.value)}
               </span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-black/70">
-                {cell.label}
-              </span>
+              <span className="rl-label text-black/70">{cell.label}</span>
             </div>
           ))}
         </div>

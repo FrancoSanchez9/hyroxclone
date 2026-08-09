@@ -99,9 +99,7 @@ export function Footer() {
           {/* Columns */}
           {visibleColumns.map((col) => (
             <div key={col.heading}>
-              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-white/70 mb-4">
-                {col.heading}
-              </h3>
+              <h3 className="rl-label text-white/70 mb-4">{col.heading}</h3>
               <ul className="space-y-2.5">
                 {col.links.map((link) => (
                   <li key={link.label}>

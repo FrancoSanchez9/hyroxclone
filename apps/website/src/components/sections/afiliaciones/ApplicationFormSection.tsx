@@ -29,7 +29,7 @@ const inputBase =
   "min-h-12 w-full border bg-white/[0.04] px-4 text-sm text-white placeholder:text-rl-text-muted outline-none transition-[border-color,background-color,box-shadow] duration-160 hover:border-rl-border-strong focus:border-rl-accent-ink focus:bg-white/[0.07] focus:ring-2 focus:ring-rl-accent-ink/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink";
 const okBorder = "border-rl-border-strong";
 const errBorder = "border-rl-danger";
-const labelCls = "text-xs font-bold uppercase tracking-[0.16em] text-rl-text-secondary";
+const labelCls = "rl-label text-rl-text-secondary";
 
 function validate(fields: Fields): Partial<Record<keyof Fields, string>> {
   const errors: Partial<Record<keyof Fields, string>> = {};
@@ -105,12 +105,8 @@ export function ApplicationFormSection() {
     >
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
         <div>
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-rl-accent-ink">
-            Tu sede, el siguiente punto
-          </p>
-          <h2 className="max-w-xl text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.9] tracking-[0.01em] text-white">
-            Hablemos de tu afiliación
-          </h2>
+          <p className="mb-4 rl-label text-rl-accent-ink">Tu sede, el siguiente punto</p>
+          <h2 className="max-w-xl rl-display-page text-white">Hablemos de tu afiliación</h2>
           <p className="mt-6 max-w-lg text-sm leading-relaxed text-rl-text-secondary">
             Comparte la información básica. La solicitud inicia una conversación; no implica un
             compromiso ni una afiliación automática.
@@ -146,9 +142,7 @@ export function ApplicationFormSection() {
         <div className="border border-rl-border-strong bg-white/[0.03] p-5 sm:p-8 lg:p-10">
           <form className="space-y-6" onSubmit={(e) => void handleSubmit(e)} noValidate>
             <div className="border-b border-rl-border-subtle pb-5">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-rl-accent-ink">
-                Solicitud inicial
-              </p>
+              <p className="rl-label text-rl-accent-ink">Solicitud inicial</p>
               <p className="mt-1 text-sm text-rl-text-secondary">
                 Los campos con * son obligatorios.
               </p>
@@ -254,7 +248,7 @@ export function ApplicationFormSection() {
             <button
               type="submit"
               disabled={sending}
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 bg-rl-accent px-7 text-sm font-bold uppercase tracking-widest text-black transition-[filter,transform] duration-160 hover:brightness-95 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-50 sm:w-auto"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 bg-rl-accent px-7 rl-label text-black transition-[filter,transform] duration-160 hover:brightness-95 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-50 sm:w-auto"
             >
               {sending ? "Enviando…" : "Enviar solicitud"}
               {!sending && <ArrowRight className="h-4 w-4" aria-hidden="true" />}

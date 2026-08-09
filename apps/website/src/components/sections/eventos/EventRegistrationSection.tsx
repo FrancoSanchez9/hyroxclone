@@ -46,16 +46,13 @@ export function EventRegistrationSection({
     <section id="registro" aria-labelledby="reg-heading" className="scroll-mt-28">
       {/* Header + step tracker */}
       <div className="mb-8">
-        <p
-          className="mb-2 text-[10px] font-bold uppercase tracking-[0.25em]"
-          style={{ color: ACCENT_INK }}
-        >
+        <p className="mb-2 rl-label" style={{ color: ACCENT_INK }}>
           Inscripción
         </p>
         <h2
           id="reg-heading"
           className="text-4xl leading-none tracking-wider text-white uppercase"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
           Inscríbete ahora
         </h2>
@@ -83,7 +80,7 @@ export function EventRegistrationSection({
                     className={cn(
                       // sr-only en vez de hidden: en móvil el lector de pantalla oía
                       // "1 2 3" sin saber qué era cada paso.
-                      "sr-only text-[10px] font-bold uppercase tracking-widest transition-colors duration-(--motion-duration-ui) sm:not-sr-only sm:inline",
+                      "sr-only rl-label transition-colors duration-(--motion-duration-ui) sm:not-sr-only sm:inline",
                       done || isActive ? "text-white" : "text-white/60",
                     )}
                   >
@@ -165,7 +162,7 @@ export function EventRegistrationSection({
                     <button
                       type="button"
                       onClick={() => setEditing(1)}
-                      className="mt-4 inline-flex h-11 cursor-pointer items-center px-5 text-xs font-bold uppercase tracking-widest text-white transition-colors duration-150 border border-white/25 hover:border-white/50 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white active:scale-[0.96]"
+                      className="mt-4 inline-flex h-11 cursor-pointer items-center px-5 rl-label text-white transition-colors duration-150 border border-white/25 hover:border-white/50 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white active:scale-[0.96]"
                     >
                       Elegir otra división
                     </button>

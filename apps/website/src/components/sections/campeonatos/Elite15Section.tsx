@@ -35,10 +35,7 @@ export function Elite15Section() {
       />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 max-w-2xl">
-          <p
-            className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT_INK }}
-          >
+          <p className="mb-4 rl-label" style={{ color: ACCENT_INK }}>
             Elite LUV
           </p>
           <AnimatedTitle
@@ -75,7 +72,7 @@ export function Elite15Section() {
             <div className="absolute bottom-0 left-0 p-6">
               <p
                 className="text-4xl uppercase leading-none tracking-wide sm:text-5xl"
-                style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT_INK }}
+                style={{ fontFamily: "var(--font-display)", color: ACCENT_INK }}
               >
                 Elite LUV
               </p>
@@ -100,7 +97,7 @@ export function Elite15Section() {
                 <card.Icon size={28} style={{ color: ACCENT_INK }} aria-hidden="true" />
                 <h3
                   className="text-2xl uppercase leading-none tracking-wide text-white"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   {card.title}
                 </h3>

@@ -112,12 +112,10 @@ export function NewsletterSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: EASE }}
           >
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/60 mb-3">
-              Newsletter
-            </p>
+            <p className="rl-label text-white/60 mb-3">Newsletter</p>
             <h2
-              className="text-[clamp(2rem,5vw,3.5rem)] font-normal leading-none text-white uppercase mb-8 text-balance"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              className="rl-display-section font-normal text-white uppercase mb-8 text-balance"
+              style={{ fontFamily: "var(--font-display)" }}
             >
               SUSCRÍBETE AL{" "}
               <span
@@ -165,7 +163,7 @@ export function NewsletterSection() {
                 </span>
                 <p
                   className="text-3xl font-normal text-white uppercase"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   ¡Listo! Bienvenido a la familia runluv®
                 </p>
@@ -182,10 +180,7 @@ export function NewsletterSection() {
               >
                 {/* Email */}
                 <div className="flex flex-col gap-1">
-                  <label
-                    htmlFor="nl-email"
-                    className="text-xs font-bold uppercase tracking-widest text-white/60"
-                  >
+                  <label htmlFor="nl-email" className="rl-label text-white/60">
                     Correo electrónico *
                   </label>
                   <input
@@ -213,10 +208,7 @@ export function NewsletterSection() {
 
                 {/* City */}
                 <div className="flex flex-col gap-1">
-                  <label
-                    htmlFor="nl-city"
-                    className="text-xs font-bold uppercase tracking-widest text-white/60"
-                  >
+                  <label htmlFor="nl-city" className="rl-label text-white/60">
                     Tu ciudad *
                   </label>
                   <div className="relative">
@@ -273,7 +265,7 @@ export function NewsletterSection() {
                   type="submit"
                   disabled={sending}
                   aria-busy={sending || undefined}
-                  className="mt-1 h-12 w-full px-8 text-sm font-bold uppercase tracking-widest text-rl-surface-canvas bg-rl-text-primary hover:bg-rl-text-primary/85 transition-[background-color] duration-150 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-50"
+                  className="mt-1 h-12 w-full px-8 rl-label text-rl-surface-canvas bg-rl-text-primary hover:bg-rl-text-primary/85 transition-[background-color] duration-150 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-50"
                 >
                   {sending ? "Enviando…" : "Suscribirme"}
                 </button>

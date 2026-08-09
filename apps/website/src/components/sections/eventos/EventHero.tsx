@@ -24,7 +24,7 @@ export function EventHero({ event }: { event: RunluvEvent }) {
       <div className="absolute top-0 left-0 right-0 pt-28 px-6">
         <PageLink
           to="/eventos"
-          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors duration-150"
+          className="inline-flex items-center gap-2 rl-label text-white/60 hover:text-white transition-colors duration-150"
         >
           <ChevronLeft size={14} aria-hidden="true" />
           Todos los eventos
@@ -36,15 +36,15 @@ export function EventHero({ event }: { event: RunluvEvent }) {
         <div className="hero-rise">
           {event.featured && (
             <span
-              className="inline-block mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-black px-2.5 py-1"
+              className="inline-block mb-3 rl-label text-black px-2.5 py-1"
               style={{ background: ACCENT }}
             >
               Destacado
             </span>
           )}
           <h1
-            className="text-[clamp(2.5rem,7vw,5.5rem)] font-normal leading-none tracking-wide text-white uppercase text-balance"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            className="rl-display-page font-normal tracking-wide text-white uppercase text-balance"
+            style={{ fontFamily: "var(--font-display)" }}
           >
             {event.name}
           </h1>
@@ -61,10 +61,7 @@ export function EventHero({ event }: { event: RunluvEvent }) {
           {/* Category pills */}
           <div className="mt-4 flex flex-wrap gap-2">
             {event.categories.map((cat) => (
-              <span
-                key={cat}
-                className="text-[10px] font-bold uppercase tracking-widest text-white/80 border border-white/25 px-2.5 py-1"
-              >
+              <span key={cat} className="rl-label text-white/80 border border-white/25 px-2.5 py-1">
                 {cat}
               </span>
             ))}
@@ -74,14 +71,14 @@ export function EventHero({ event }: { event: RunluvEvent }) {
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <a
               href="#registro"
-              className="inline-flex items-center justify-center px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-160 ease-out-strong hover:brightness-95 active:scale-[0.96]"
+              className="inline-flex items-center justify-center px-8 py-4 rl-label text-black transition-[transform,filter] duration-160 ease-out-strong hover:brightness-95 active:scale-[0.96]"
               style={{ background: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.2)" }}
             >
               ¡Inscríbete ahora!
             </a>
             <a
               href="#detalles"
-              className="inline-flex items-center justify-center px-8 py-4 text-sm font-bold uppercase tracking-widest text-white border border-white/40 transition-[border-color,background-color] duration-160 hover:border-white hover:bg-white/8 active:scale-[0.96]"
+              className="inline-flex items-center justify-center px-8 py-4 rl-label text-white border border-white/40 transition-[border-color,background-color] duration-160 hover:border-white hover:bg-white/8 active:scale-[0.96]"
             >
               Más información
             </a>

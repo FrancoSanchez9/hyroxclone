@@ -160,12 +160,12 @@ export function RaceTrack({ className }: { className?: string }) {
             depende del tema. Con `text-white` fijo el rótulo desaparecía sobre
             el papel del tema claro y todo el circuito se leía en negativo. */}
         <span
-          className="text-[clamp(1.6rem,4vw,2.8rem)] leading-none tracking-wide text-rl-text-primary uppercase"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          className="rl-display-sub tracking-wide text-rl-text-primary uppercase"
+          style={{ fontFamily: "var(--font-display)" }}
         >
           El circuito
         </span>
-        <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.28em] text-rl-accent-ink sm:text-xs">
+        <span className="mt-1 rl-label text-rl-accent-ink sm:text-xs">
           Autódromo · Clase mundial
         </span>
       </div>

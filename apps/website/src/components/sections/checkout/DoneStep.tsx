@@ -64,7 +64,7 @@ export function DoneStep({
       <div>
         <h2
           className="text-3xl uppercase tracking-wide text-white"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
           Apartamos tu lugar
         </h2>
@@ -86,9 +86,7 @@ export function DoneStep({
 
       {/* Cuándo y dónde corre. Antes el corredor terminaba el flujo sin ver ni fecha ni sede. */}
       <div className="w-full border border-white/10 bg-white/[0.03] p-5 text-left">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-white/60">
-          Cuándo y dónde
-        </p>
+        <p className="rl-label text-white/60">Cuándo y dónde</p>
         <div className="mt-3 flex flex-col gap-2 text-sm text-white">
           <span className="flex items-start gap-2.5">
             <CalendarDays

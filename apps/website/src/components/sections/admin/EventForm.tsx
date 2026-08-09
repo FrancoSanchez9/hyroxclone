@@ -29,11 +29,11 @@ import { DbError } from "@/lib/db";
 import { cn } from "@/lib/utils";
 import { AdminDialog } from "./AdminDialog";
 
-const label = "mb-1.5 block text-[11px] font-bold uppercase tracking-[0.18em] text-white/60";
+const label = "mb-1.5 block rl-label text-white/60";
 const input =
   "min-h-11 w-full border border-white/15 bg-white/[0.04] px-3 text-sm text-white outline-none transition-colors duration-150 placeholder:text-rl-text-muted hover:border-white/30 focus:border-rl-accent-ink aria-[invalid=true]:border-rl-danger";
 const area = `${input} min-h-28 py-2.5 leading-relaxed`;
-const legend = "mb-3 text-xs font-bold uppercase tracking-[0.22em] text-rl-accent-ink";
+const legend = "mb-3 rl-label text-rl-accent-ink";
 const fieldset = "border-0 p-0";
 const hint = "mt-1 text-xs text-white/60";
 
@@ -307,7 +307,7 @@ export function EventForm({
           <h2
             id="event-form-title"
             className="text-2xl uppercase leading-none text-white sm:text-3xl"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            style={{ fontFamily: "var(--font-display)" }}
           >
             {isEdit ? `Editar ${event.name}` : "Nuevo evento"}
           </h2>
@@ -334,14 +334,14 @@ export function EventForm({
               // eslint-disable-next-line jsx-a11y/no-autofocus
               autoFocus
               onClick={() => setConfirmClose(false)}
-              className="min-h-11 border border-white/25 px-4 text-xs font-bold uppercase tracking-widest text-white transition-colors duration-150 hover:border-white/60"
+              className="min-h-11 border border-white/25 px-4 rl-label text-white transition-colors duration-150 hover:border-white/60"
             >
               Seguir editando
             </button>
             <button
               type="button"
               onClick={onCancel}
-              className="min-h-11 border border-rl-danger px-4 text-xs font-bold uppercase tracking-widest text-rl-danger transition-colors duration-150 hover:bg-rl-danger/10"
+              className="min-h-11 border border-rl-danger px-4 rl-label text-rl-danger transition-colors duration-150 hover:bg-rl-danger/10"
             >
               Descartar cambios
             </button>
@@ -571,7 +571,7 @@ export function EventForm({
                     type="button"
                     disabled={uploading}
                     onClick={() => fileRef.current?.click()}
-                    className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-3 text-xs font-bold uppercase tracking-widest text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white disabled:opacity-40"
+                    className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-3 rl-label text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white disabled:opacity-40"
                   >
                     {uploading ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -584,7 +584,7 @@ export function EventForm({
                     <button
                       type="button"
                       onClick={() => set("imageUrl", "")}
-                      className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-3 text-xs font-bold uppercase tracking-widest text-white/60 transition-colors duration-150 hover:border-white/50 hover:text-white"
+                      className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-3 rl-label text-white/60 transition-colors duration-150 hover:border-white/50 hover:text-white"
                     >
                       Quitar
                     </button>
@@ -618,7 +618,7 @@ export function EventForm({
                     aria-pressed={on}
                     onClick={() => toggleCategory(name)}
                     className={cn(
-                      "min-h-11 border px-3 text-xs font-bold uppercase tracking-widest transition-colors duration-150 active:scale-[0.96]",
+                      "min-h-11 border px-3 rl-label transition-colors duration-150 active:scale-[0.96]",
                       on
                         ? "border-rl-accent-ink bg-rl-accent text-black"
                         : "border-white/15 text-white/60 hover:border-white/40 hover:text-white",
@@ -678,7 +678,7 @@ export function EventForm({
                       set("prices", next);
                     }}
                   />
-                  <label className="flex min-h-11 items-center gap-2 whitespace-nowrap px-1 text-xs font-bold uppercase tracking-widest text-white/60">
+                  <label className="flex min-h-11 items-center gap-2 whitespace-nowrap px-1 rl-label text-white/60">
                     <input
                       type="checkbox"
                       checked={tier.available}
@@ -711,7 +711,7 @@ export function EventForm({
                 onClick={() =>
                   set("prices", [...draft.prices, { label: "", price: 0, available: false }])
                 }
-                className="inline-flex min-h-11 w-fit items-center gap-2 border border-white/20 px-3 text-xs font-bold uppercase tracking-widest text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white"
+                className="inline-flex min-h-11 w-fit items-center gap-2 border border-white/20 px-3 rl-label text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white"
               >
                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 Agregar tramo
@@ -830,7 +830,7 @@ export function EventForm({
               <button
                 type="button"
                 onClick={() => set("schedule", [...draft.schedule, { day: "", waves: "" }])}
-                className="inline-flex min-h-11 w-fit items-center gap-2 border border-white/20 px-3 text-xs font-bold uppercase tracking-widest text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white"
+                className="inline-flex min-h-11 w-fit items-center gap-2 border border-white/20 px-3 rl-label text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white"
               >
                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 Agregar día
@@ -861,14 +861,14 @@ export function EventForm({
           <button
             type="button"
             onClick={requestClose}
-            className="min-h-12 border border-white/20 px-5 text-xs font-bold uppercase tracking-widest text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white"
+            className="min-h-12 border border-white/20 px-5 rl-label text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white"
           >
             Cancelar
           </button>
           <button
             type="submit"
             disabled={saving || uploading}
-            className="inline-flex min-h-12 items-center gap-2 border border-rl-accent-ink bg-rl-accent px-5 text-xs font-bold uppercase tracking-widest text-black transition-opacity duration-150 disabled:opacity-40"
+            className="inline-flex min-h-12 items-center gap-2 border border-rl-accent-ink bg-rl-accent px-5 rl-label text-black transition-opacity duration-150 disabled:opacity-40"
           >
             {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />}
             {saving ? "Guardando…" : isEdit ? "Guardar cambios" : "Crear evento"}

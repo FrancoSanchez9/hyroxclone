@@ -36,7 +36,7 @@ export function LaCarreraHeroSection() {
         {/* Copy */}
         <div>
           <span
-            className="hero-rise mb-5 inline-block text-xs font-bold uppercase tracking-[0.3em]"
+            className="hero-rise mb-5 inline-block rl-label"
             style={{ animationDelay: "0s", color: ACCENT_INK }}
           >
             La experiencia runluv®
@@ -45,12 +45,12 @@ export function LaCarreraHeroSection() {
           <h1
             aria-label="La carrera sobre circuitos de clase mundial"
             className="uppercase leading-[0.9] tracking-tight text-white"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            style={{ fontFamily: "var(--font-display)" }}
           >
             {TITLE_LINES.map((line, i) => (
               <span key={line.text} aria-hidden="true" className="block overflow-hidden">
                 <span
-                  className="hero-line text-[clamp(2.8rem,8vw,6rem)]"
+                  className="hero-line rl-display-page"
                   style={{
                     animationDelay: `${(0.1 + i * 0.1).toFixed(2)}s`,
                     ...(line.accent ? { color: ACCENT_INK } : {}),
@@ -73,7 +73,7 @@ export function LaCarreraHeroSection() {
           <div className="hero-rise mt-8 flex flex-wrap gap-4" style={{ animationDelay: "0.5s" }}>
             <PageLink
               to="/eventos"
-              className="glow-accent inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
+              className="glow-accent inline-flex items-center gap-2 px-8 py-4 rl-label text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
               style={{ background: ACCENT }}
             >
               Inscríbete
@@ -81,7 +81,7 @@ export function LaCarreraHeroSection() {
             </PageLink>
             <PageLink
               to="/tu-nivel"
-              className="inline-flex items-center px-8 py-4 text-sm font-bold uppercase tracking-widest text-white border border-white/40 transition-[border-color,background-color] duration-[160ms] hover:border-white hover:bg-white/8 active:scale-[0.96]"
+              className="inline-flex items-center px-8 py-4 rl-label text-white border border-white/40 transition-[border-color,background-color] duration-[160ms] hover:border-white hover:bg-white/8 active:scale-[0.96]"
             >
               ¿Cuál es tu reto?
             </PageLink>

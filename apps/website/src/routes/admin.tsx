@@ -146,15 +146,15 @@ function AdminPage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p
-              className="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.3em]"
+              className="mb-2 inline-flex items-center gap-2 rl-label"
               style={{ color: ACCENT_INK }}
             >
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               Administración
             </p>
             <h1
-              className="text-[clamp(2.2rem,6vw,4rem)] leading-[0.9] tracking-tight text-white uppercase"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              className="rl-display-section tracking-tight text-white uppercase"
+              style={{ fontFamily: "var(--font-display)" }}
             >
               Panel <span style={{ color: ACCENT_INK }}>runluv®</span>
             </h1>
@@ -167,7 +167,7 @@ function AdminPage() {
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 transition-[border-color,color] duration-150 hover:border-white/50 hover:text-white active:scale-[0.96]"
+            className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 rl-label text-white/70 transition-[border-color,color] duration-150 hover:border-white/50 hover:text-white active:scale-[0.96]"
           >
             <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
             Salir
@@ -198,7 +198,7 @@ function AdminPage() {
                 onKeyDown={(event) => onTabKeyDown(event, index)}
                 onClick={() => setTab(id)}
                 className={cn(
-                  "inline-flex min-h-11 items-center gap-2 border px-4 text-xs font-bold uppercase tracking-widest transition-[background-color,border-color,color] duration-150 active:scale-[0.96]",
+                  "inline-flex min-h-11 items-center gap-2 border px-4 rl-label transition-[background-color,border-color,color] duration-150 active:scale-[0.96]",
                   selected
                     ? "border-rl-accent-ink bg-rl-accent text-black"
                     : "border-white/15 text-white/60 hover:border-white/40 hover:text-white",
@@ -260,7 +260,7 @@ function AdminPage() {
                     <div key={s.label} className="border border-white/10 bg-white/[0.03] p-6">
                       <p
                         className="tabular-nums text-4xl leading-none sm:text-5xl"
-                        style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT_INK }}
+                        style={{ fontFamily: "var(--font-display)", color: ACCENT_INK }}
                       >
                         {s.value}
                       </p>

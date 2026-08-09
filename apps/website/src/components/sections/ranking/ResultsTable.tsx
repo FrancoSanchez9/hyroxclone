@@ -44,9 +44,7 @@ function Splits({ splits, label }: { splits: { lap: number; seconds: number }[];
     <div role="region" aria-label={label} className="flex flex-wrap gap-2 py-3">
       {splits.map((s) => (
         <div key={s.lap} className="border border-white/10 px-3 py-1.5 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-white/60">
-            Vuelta {s.lap}
-          </p>
+          <p className="rl-label text-white/60">Vuelta {s.lap}</p>
           <p className="tabular-nums text-sm text-white/80">{formatTime(s.seconds)}</p>
         </div>
       ))}
@@ -77,7 +75,7 @@ export function ResultsTable({
           <button
             type="button"
             onClick={onClearFilters}
-            className="inline-flex min-h-11 items-center gap-2 border border-white/25 px-5 text-xs font-bold uppercase tracking-widest text-white/80 transition-colors duration-150 hover:border-white/60 hover:text-white active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+            className="inline-flex min-h-11 items-center gap-2 border border-white/25 px-5 rl-label text-white/80 transition-colors duration-150 hover:border-white/60 hover:text-white active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Limpiar filtros
@@ -115,7 +113,7 @@ export function ResultsTable({
                   <th
                     key={h || `acciones-${i}`}
                     scope="col"
-                    className="sticky top-0 z-10 px-4 py-3 text-xs font-bold uppercase tracking-widest text-black"
+                    className="sticky top-0 z-10 px-4 py-3 rl-label text-black"
                     style={{ background: ACCENT }}
                   >
                     {h || <span className="sr-only">Parciales</span>}
@@ -235,7 +233,7 @@ export function ResultsTable({
                   >
                     {formatMetric(r, division)}
                   </p>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-white/60">
+                  <p className="rl-label text-white/60">
                     {r.status === "finished" ? spec.column : STATUS_LABEL[r.status]}
                   </p>
                 </div>
@@ -248,7 +246,7 @@ export function ResultsTable({
                     onClick={() => setOpen(isOpen ? null : r.id)}
                     aria-expanded={isOpen}
                     aria-label={`Ver parciales de ${displayName(r)}`}
-                    className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-white/70 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+                    className="mt-3 inline-flex min-h-11 items-center gap-1.5 rl-label text-white/70 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
                   >
                     Parciales
                     <ChevronDown

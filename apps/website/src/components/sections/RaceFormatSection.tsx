@@ -89,7 +89,7 @@ function ModalityCard({ modality }: { modality: (typeof modalities)[number] }) {
         <span
           className="pointer-events-none absolute right-4 top-2 select-none leading-none tabular-nums"
           style={{
-            fontFamily: "'Bebas Neue', sans-serif",
+            fontFamily: "var(--font-display)",
             fontSize: "7rem",
             color: "transparent",
             WebkitTextStroke: "1.5px rgb(var(--color-rl-accent-rgb) / 0.45)",
@@ -103,7 +103,7 @@ function ModalityCard({ modality }: { modality: (typeof modalities)[number] }) {
         <div className="relative z-10 flex flex-col gap-3 border-t border-white/10 bg-black/25 p-6 backdrop-blur-md">
           <span
             className="text-4xl leading-none tracking-wide uppercase sm:text-6xl"
-            style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT_INK }}
+            style={{ fontFamily: "var(--font-display)", color: ACCENT_INK }}
           >
             {modality.shortName}
           </span>
@@ -111,21 +111,17 @@ function ModalityCard({ modality }: { modality: (typeof modalities)[number] }) {
           <div>
             <h3
               className="text-2xl leading-tight tracking-wide text-white uppercase"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--font-display)" }}
             >
               {modality.name}
             </h3>
-            <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white/70">
-              {modality.tagline}
-            </p>
+            <p className="mt-1 rl-label text-white/70">{modality.tagline}</p>
           </div>
 
           <p className="text-sm leading-relaxed text-white/75">{modality.description}</p>
 
           <div className="flex items-center gap-2 border-y border-white/15 py-2.5">
-            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/60">
-              Circuito
-            </span>
+            <span className="rl-label text-white/60">Circuito</span>
             <span className="text-sm font-semibold tabular-nums text-rl-accent-ink">
               {modality.circuito}
             </span>
@@ -145,7 +141,7 @@ function ModalityCard({ modality }: { modality: (typeof modalities)[number] }) {
 
           <PageLink
             to="/eventos"
-            className="btn-sheen mt-2 inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
+            className="btn-sheen mt-2 inline-flex items-center justify-center gap-2 px-6 py-3.5 rl-label text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
             style={{ background: ACCENT }}
           >
             Inscríbete <span aria-hidden="true">→</span>

@@ -48,16 +48,14 @@ export function PodiumCard({
         {r.nationality && (
           <div className="flex items-center gap-2 mb-1">
             <Flag code={r.nationality.slice(0, 2).toLowerCase()} />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-white/60">
-              {r.nationality}
-            </span>
+            <span className="rl-label text-white/60">{r.nationality}</span>
           </div>
         )}
         {isWinner ? (
           <p
             className="text-white text-center uppercase leading-none text-pretty"
             style={{
-              fontFamily: "'Bebas Neue', sans-serif",
+              fontFamily: "var(--font-display)",
               fontSize: "1.6rem",
               letterSpacing: "0.06em",
             }}
@@ -77,7 +75,7 @@ export function PodiumCard({
           style={
             isWinner
               ? {
-                  fontFamily: "'Bebas Neue', sans-serif",
+                  fontFamily: "var(--font-display)",
                   fontSize: "2rem",
                   letterSpacing: "0.05em",
                 }
@@ -95,7 +93,7 @@ export function PodiumCard({
         <span
           className={cn(isWinner ? "text-black" : "text-white/70")}
           style={{
-            fontFamily: "'Bebas Neue', sans-serif",
+            fontFamily: "var(--font-display)",
             fontSize: isWinner ? "5rem" : "3.5rem",
             letterSpacing: "0.04em",
             lineHeight: 1,
@@ -135,7 +133,7 @@ export function PodiumMobileList({ entries }: { entries: PodiumEntry[] }) {
                 isWinner ? "text-black" : "bg-white/10 text-white/80",
               )}
               style={{
-                fontFamily: "'Bebas Neue', sans-serif",
+                fontFamily: "var(--font-display)",
                 fontSize: "1.75rem",
                 background: isWinner ? ACCENT : undefined,
               }}
@@ -145,7 +143,7 @@ export function PodiumMobileList({ entries }: { entries: PodiumEntry[] }) {
             <div className="min-w-0 flex-1">
               <p className="text-pretty font-bold leading-tight text-white">{r.name}</p>
               {r.nationality && (
-                <span className="mt-1 inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-white/60">
+                <span className="mt-1 inline-flex items-center gap-1.5 rl-label text-white/60">
                   <Flag code={r.nationality.slice(0, 2).toLowerCase()} />
                   {r.nationality}
                 </span>

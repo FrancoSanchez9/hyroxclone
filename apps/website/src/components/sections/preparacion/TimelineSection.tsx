@@ -46,10 +46,7 @@ export function TimelineSection() {
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="mb-14 max-w-2xl">
-          <p
-            className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT_INK }}
-          >
+          <p className="mb-4 rl-label" style={{ color: ACCENT_INK }}>
             Plan de entrenamiento
           </p>
           <AnimatedTitle
@@ -88,15 +85,12 @@ export function TimelineSection() {
                 aria-hidden="true"
               />
               <div className="flex h-full flex-col border border-white/10 bg-white/[0.03] p-6">
-                <p
-                  className="text-xs font-bold uppercase tracking-widest"
-                  style={{ color: ACCENT_INK }}
-                >
+                <p className="rl-label" style={{ color: ACCENT_INK }}>
                   {phase.range}
                 </p>
                 <h3
                   className="mt-1 text-3xl uppercase leading-none tracking-wide text-white"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   {phase.name}
                 </h3>

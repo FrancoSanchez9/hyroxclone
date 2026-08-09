@@ -33,7 +33,7 @@ function PosBadge({ pos }: { pos: number }) {
 function Passport({ totalStops }: { totalStops: number }) {
   return (
     <span
-      className="ml-2 border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-widest"
+      className="ml-2 border px-1.5 py-0.5 rl-label"
       style={{ borderColor: ACCENT_INK, color: ACCENT_INK }}
       title={
         totalStops > 0
@@ -71,7 +71,7 @@ export function SeasonTable({
           <button
             type="button"
             onClick={onClearFilters}
-            className="inline-flex min-h-11 items-center gap-2 border border-white/25 px-5 text-xs font-bold uppercase tracking-widest text-white/80 transition-colors duration-150 hover:border-white/60 hover:text-white active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+            className="inline-flex min-h-11 items-center gap-2 border border-white/25 px-5 rl-label text-white/80 transition-colors duration-150 hover:border-white/60 hover:text-white active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Limpiar filtros
@@ -102,7 +102,7 @@ export function SeasonTable({
                 <th
                   key={h}
                   scope="col"
-                  className="sticky top-0 z-10 px-4 py-3 text-xs font-bold uppercase tracking-widest text-black"
+                  className="sticky top-0 z-10 px-4 py-3 rl-label text-black"
                   style={{ background: ACCENT }}
                 >
                   {h}
@@ -168,10 +168,7 @@ export function SeasonTable({
                     .join(" · ")}
                 </p>
                 {s.bonus > 0 && (
-                  <p
-                    className="mt-1 text-[10px] font-bold uppercase tracking-widest"
-                    style={{ color: ACCENT_INK }}
-                  >
+                  <p className="mt-1 rl-label" style={{ color: ACCENT_INK }}>
                     Pasaporte completo
                   </p>
                 )}
@@ -180,9 +177,7 @@ export function SeasonTable({
                 <p className="tabular-nums font-bold" style={{ color: ACCENT_INK }}>
                   {s.totalPoints}
                 </p>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-white/60">
-                  Puntos
-                </p>
+                <p className="rl-label text-white/60">Puntos</p>
               </div>
             </div>
           </article>

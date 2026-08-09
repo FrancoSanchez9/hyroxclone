@@ -34,10 +34,7 @@ export function RulesSection() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 max-w-2xl">
-          <p
-            className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT_INK }}
-          >
+          <p className="mb-4 rl-label" style={{ color: ACCENT_INK }}>
             Reglamento
           </p>
           <AnimatedTitle
@@ -65,7 +62,7 @@ export function RulesSection() {
               </div>
               <h3
                 className="text-xl uppercase leading-none tracking-wide text-white"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 {rule.title}
               </h3>

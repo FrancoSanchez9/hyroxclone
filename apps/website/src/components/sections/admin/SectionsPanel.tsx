@@ -149,7 +149,7 @@ export function SectionsPanel() {
         <button
           type="button"
           onClick={() => void load()}
-          className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white"
+          className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 rl-label text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white"
         >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
           Reintentar
@@ -185,17 +185,13 @@ export function SectionsPanel() {
         </p>
         <ul className="flex flex-col gap-3 text-sm">
           <li className="flex flex-col gap-0.5">
-            <span className="text-xs font-bold uppercase tracking-widest text-white">
-              Interruptor de página
-            </span>
+            <span className="rl-label text-white">Interruptor de página</span>
             <span className="text-white/70">
               Saca la página del menú y del pie, y su dirección responde «página no encontrada».
             </span>
           </li>
           <li className="flex flex-col gap-0.5">
-            <span className="text-xs font-bold uppercase tracking-widest text-white/70">
-              Interruptores de bloque
-            </span>
+            <span className="rl-label text-white/70">Interruptores de bloque</span>
             <span className="text-white/70">
               Sólo quitan ese trozo de contenido dentro de la página. El menú no cambia — salvo que
               apagues todos los bloques de una página: sin nada que mostrar, la página se oculta
@@ -226,15 +222,8 @@ export function SectionsPanel() {
                 className="flex items-center justify-between border border-white/15 bg-white/[0.06] px-5 py-4 text-left transition-colors duration-150 hover:border-white/30 active:scale-[0.99] disabled:opacity-60"
               >
                 <span className="flex flex-col gap-1">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/60">
-                    Página · sale del menú
-                  </span>
-                  <span
-                    className={cn(
-                      "text-sm font-bold uppercase tracking-widest",
-                      page.visible ? "text-white" : "text-white/60",
-                    )}
-                  >
+                  <span className="rl-label text-white/60">Página · sale del menú</span>
+                  <span className={cn("rl-label", page.visible ? "text-white" : "text-white/60")}>
                     {page.label}
                   </span>
                   <span className="text-xs text-white/60">{page.path}</span>
@@ -244,17 +233,11 @@ export function SectionsPanel() {
             ) : (
               <div className="flex items-center justify-between border border-white/15 bg-white/[0.06] px-5 py-4">
                 <span className="flex flex-col gap-1">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/60">
-                    Página
-                  </span>
-                  <span className="text-sm font-bold uppercase tracking-widest text-white">
-                    {page.label}
-                  </span>
+                  <span className="rl-label text-white/60">Página</span>
+                  <span className="rl-label text-white">{page.label}</span>
                   <span className="text-xs text-white/60">{page.path}</span>
                 </span>
-                <span className="text-xs font-bold uppercase tracking-widest text-white/60">
-                  Siempre
-                </span>
+                <span className="rl-label text-white/60">Siempre</span>
               </div>
             )}
 
@@ -271,7 +254,7 @@ export function SectionsPanel() {
               <div className={cn("flex flex-col gap-2 pl-5", !page.visible && "opacity-40")}>
                 {/* Rótulo explícito: sin él, un bloque llamado «Próximas carreras»
                     con id 'eventos' se confunde con la página «Eventos». */}
-                <p className="pt-1 text-[11px] font-bold uppercase tracking-[0.2em] text-white/60">
+                <p className="pt-1 rl-label text-white/60">
                   Bloques dentro de {page.path} · el menú no cambia
                 </p>
                 {blocks.map((s) => (

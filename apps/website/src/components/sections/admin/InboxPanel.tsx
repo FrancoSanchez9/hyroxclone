@@ -94,7 +94,7 @@ export function InboxPanel({ onCountsChanged }: { onCountsChanged?: () => void }
               onClick={() => setKind(k.id)}
               aria-pressed={kind === k.id}
               className={cn(
-                "min-h-11 border px-4 text-xs font-bold uppercase tracking-widest transition-colors duration-150 active:scale-[0.96]",
+                "min-h-11 border px-4 rl-label transition-colors duration-150 active:scale-[0.96]",
                 kind === k.id
                   ? "border-rl-accent-ink text-rl-accent-ink"
                   : "border-white/15 text-white/60 hover:border-white/40 hover:text-white",
@@ -107,7 +107,7 @@ export function InboxPanel({ onCountsChanged }: { onCountsChanged?: () => void }
         <button
           type="button"
           onClick={() => void load()}
-          className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white active:scale-[0.96]"
+          className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 rl-label text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white active:scale-[0.96]"
         >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
           Actualizar
@@ -123,7 +123,7 @@ export function InboxPanel({ onCountsChanged }: { onCountsChanged?: () => void }
           <button
             type="button"
             onClick={() => void load()}
-            className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white"
+            className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 rl-label text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             Reintentar
@@ -150,7 +150,7 @@ export function InboxPanel({ onCountsChanged }: { onCountsChanged?: () => void }
                     <h3 className="flex flex-wrap items-center gap-2 font-semibold text-white">
                       {entry.title}
                       {entry.status === "new" && (
-                        <span className="bg-rl-accent px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-widest text-black">
+                        <span className="bg-rl-accent px-1.5 py-0.5 rl-label text-black">
                           Nuevo
                         </span>
                       )}
@@ -186,7 +186,7 @@ export function InboxPanel({ onCountsChanged }: { onCountsChanged?: () => void }
                       onChange={(e) =>
                         void changeStatus(entry, e.target.value as ApplicationStatus)
                       }
-                      className="min-h-11 border border-white/15 bg-white/[0.04] px-3 text-xs font-bold uppercase tracking-widest text-white/70 outline-none transition-colors duration-150 hover:border-white/40 focus:border-rl-accent-ink disabled:opacity-50"
+                      className="min-h-11 border border-white/15 bg-white/[0.04] px-3 rl-label text-white/70 outline-none transition-colors duration-150 hover:border-white/40 focus:border-rl-accent-ink disabled:opacity-50"
                     >
                       {STATUSES.map((s) => (
                         <option key={s} value={s} className="bg-rl-surface-canvas">
@@ -201,9 +201,7 @@ export function InboxPanel({ onCountsChanged }: { onCountsChanged?: () => void }
                   <dl className="mb-3 flex flex-wrap gap-x-6 gap-y-1 text-xs">
                     {entry.details.map((d) => (
                       <div key={d.label} className="flex gap-1.5">
-                        <dt className="font-bold uppercase tracking-widest text-white/60">
-                          {d.label}:
-                        </dt>
+                        <dt className="rl-label text-white/60">{d.label}:</dt>
                         <dd className="text-white/70">{d.value}</dd>
                       </div>
                     ))}
@@ -229,7 +227,7 @@ export function InboxPanel({ onCountsChanged }: { onCountsChanged?: () => void }
             <button
               type="button"
               onClick={() => setShowArchived((v) => !v)}
-              className="mt-4 min-h-11 text-xs font-bold uppercase tracking-widest text-white/60 transition-colors duration-150 hover:text-white"
+              className="mt-4 min-h-11 rl-label text-white/60 transition-colors duration-150 hover:text-white"
             >
               {showArchived ? "Ocultar archivados" : `Ver ${archivedCount} archivados`}
             </button>

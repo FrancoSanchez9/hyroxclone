@@ -29,7 +29,7 @@ export function BottomCTA() {
       >
         <h2
           className="text-balance text-5xl uppercase leading-none tracking-wide text-white sm:text-6xl md:text-7xl"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
           Encuentra tu <span style={{ color: ACCENT_INK }}>carrera</span>
         </h2>
@@ -38,7 +38,7 @@ export function BottomCTA() {
         </p>
         <PageLink
           to="/eventos"
-          className="glow-accent inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
+          className="glow-accent inline-flex items-center gap-2 px-8 py-4 rl-label text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
           style={{ background: ACCENT }}
         >
           Ver todos los eventos

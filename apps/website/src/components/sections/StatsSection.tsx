@@ -80,7 +80,7 @@ function AnimatedNumber({
   return (
     <span
       aria-label={`${prefix ?? ""}${formatNumber(value)}${suffix}`}
-      className="font-display text-[clamp(3rem,6vw,5rem)] leading-none tracking-wide text-black"
+      className="font-display rl-display-page tracking-wide tabular-nums text-black"
     >
       {prefix}
       {/* El HTML servido lleva la cifra REAL. Antes servía "0" y sólo llegaba a 5 si

@@ -17,7 +17,7 @@ export function FaqDesktopCategoryNav({
   return (
     <nav aria-label="Categorías de preguntas" className="hidden lg:block">
       <div className="sticky top-28 border-t border-rl-border-subtle pt-3">
-        <p className="mb-3 px-4 text-[11px] font-bold uppercase tracking-[0.22em] text-rl-text-muted">
+        <p className="mb-3 px-4 rl-label text-rl-text-muted">
           {searchTerm ? "Temas encontrados" : "Explora por tema"}
         </p>
         {categories.map((category) => {
@@ -39,7 +39,7 @@ export function FaqDesktopCategoryNav({
                   "text-lg leading-none tabular-nums",
                   link.isActive && "text-rl-accent-ink",
                 )}
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 {String(link.categoryIndex + 1).padStart(2, "0")}
               </span>

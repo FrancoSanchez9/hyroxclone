@@ -26,12 +26,10 @@ export function StepSummary({
         <span className="flex h-6 w-6 shrink-0 items-center justify-center bg-rl-accent">
           <Check size={14} strokeWidth={3} className="text-black" />
         </span>
-        <span className="text-[10px] font-bold uppercase tracking-widest text-white/60">
-          {label}
-        </span>
+        <span className="rl-label text-white/60">{label}</span>
         <span className="text-sm font-bold text-white">{value}</span>
       </span>
-      <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-white/60 transition-colors group-hover:text-rl-accent-ink">
+      <span className="flex items-center gap-1.5 rl-label text-white/60 transition-colors group-hover:text-rl-accent-ink">
         <Pencil size={11} /> Cambiar
       </span>
     </m.button>

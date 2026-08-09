@@ -78,7 +78,7 @@ export function EventOrdersDialog({ event, onClose }: { event: RunluvEvent; onCl
             <h2
               id="event-orders-title"
               className="text-2xl uppercase leading-none text-white sm:text-3xl"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--font-display)" }}
             >
               Inscritos — {event.name}
             </h2>
@@ -93,7 +93,7 @@ export function EventOrdersDialog({ event, onClose }: { event: RunluvEvent; onCl
               <button
                 type="button"
                 onClick={download}
-                className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-3 text-xs font-bold uppercase tracking-widest text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white"
+                className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-3 rl-label text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white"
               >
                 <Download className="h-3.5 w-3.5" />
                 CSV
@@ -144,11 +144,7 @@ export function EventOrdersDialog({ event, onClose }: { event: RunluvEvent; onCl
               <thead>
                 <tr style={{ background: ACCENT }}>
                   {COLUMNS.map((h) => (
-                    <th
-                      key={h}
-                      scope="col"
-                      className="px-4 py-3 text-[11px] font-bold uppercase tracking-widest text-black"
-                    >
+                    <th key={h} scope="col" className="px-4 py-3 rl-label text-black">
                       {h}
                     </th>
                   ))}
@@ -164,10 +160,7 @@ export function EventOrdersDialog({ event, onClose }: { event: RunluvEvent; onCl
                     <td className="px-4 py-3 tabular-nums text-white/70">{o.qty}</td>
                     <td className="px-4 py-3">
                       <span
-                        className={cn(
-                          "inline-block px-2 py-0.5 text-[11px] font-bold uppercase tracking-widest",
-                          statusClass[o.status],
-                        )}
+                        className={cn("inline-block px-2 py-0.5 rl-label", statusClass[o.status])}
                       >
                         {ORDER_STATUS_LABEL[o.status]}
                       </span>

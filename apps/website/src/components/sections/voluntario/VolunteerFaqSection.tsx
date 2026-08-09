@@ -33,12 +33,8 @@ export function VolunteerFaqSection() {
     <section className="bg-rl-surface-canvas px-6 py-20 sm:py-24 lg:px-8">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
         <div>
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.26em] text-rl-accent-ink">
-            Antes de registrarte
-          </p>
-          <h2 className="text-[clamp(3rem,6vw,5rem)] leading-[0.9] text-white">
-            Preguntas rápidas
-          </h2>
+          <p className="mb-4 rl-label text-rl-accent-ink">Antes de registrarte</p>
+          <h2 className="rl-display-page text-white">Preguntas rápidas</h2>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-rl-text-secondary sm:text-base">
             Lo esencial para llegar preparado, conocer el proceso y disfrutar tu experiencia con el
             equipo.

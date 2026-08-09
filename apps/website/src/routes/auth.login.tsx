@@ -42,7 +42,7 @@ const METHOD_PANEL_ID = "auth-method-panel";
 
 const inputCls =
   "w-full border border-white/20 bg-white/[0.04] py-3.5 pl-11 pr-4 text-sm text-white placeholder:text-white/60 transition-[border-color] duration-150 focus:border-rl-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink";
-const labelCls = "text-xs font-bold uppercase tracking-widest text-white/70";
+const labelCls = "rl-label text-white/70";
 
 /** Traduce los errores de Supabase (en inglés) a algo legible en español. */
 function friendlyError(e: unknown): string {
@@ -272,8 +272,8 @@ function LoginPage() {
               <MailCheck size={38} strokeWidth={2.5} aria-hidden="true" />
             </div>
             <h1
-              className="text-[clamp(2.2rem,7vw,3.2rem)] leading-[0.9] uppercase tracking-tight text-white"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              className="rl-display-section uppercase tracking-tight text-white"
+              style={{ fontFamily: "var(--font-display)" }}
             >
               Confirma tu correo
             </h1>
@@ -287,19 +287,17 @@ function LoginPage() {
                 setConfirmSent(false);
                 setMode("signin");
               }}
-              className="text-xs font-bold uppercase tracking-widest text-white/60 underline transition-colors hover:text-white"
+              className="rl-label text-white/60 underline transition-colors hover:text-white"
             >
               Volver a iniciar sesión
             </button>
           </div>
         ) : (
           <>
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-rl-accent-ink">
-              Área de corredores
-            </p>
+            <p className="mb-4 rl-label text-rl-accent-ink">Área de corredores</p>
             <h1
-              className="text-[clamp(2.6rem,9vw,4rem)] leading-[0.9] tracking-tight text-white uppercase"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              className="rl-display-section tracking-tight text-white uppercase"
+              style={{ fontFamily: "var(--font-display)" }}
             >
               {method === "phone" ? (
                 <>
@@ -354,7 +352,7 @@ function LoginPage() {
                     onClick={() => switchMethod(id)}
                     onKeyDown={handleTabKeyDown}
                     className={
-                      "inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-widest transition-colors duration-150 " +
+                      "inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2.5 rl-label transition-colors duration-150 " +
                       (method === id ? "bg-rl-accent text-black" : "text-white/70 hover:text-white")
                     }
                   >
@@ -593,9 +591,7 @@ function LoginPage() {
                 {/* Divider */}
                 <div className="my-6 flex items-center gap-4" aria-hidden="true">
                   <span className="h-px flex-1 bg-white/10" />
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-white/50">
-                    o
-                  </span>
+                  <span className="rl-label text-white/50">o</span>
                   <span className="h-px flex-1 bg-white/10" />
                 </div>
 

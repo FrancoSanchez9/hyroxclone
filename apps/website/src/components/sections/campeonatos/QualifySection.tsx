@@ -17,10 +17,7 @@ export function QualifySection({ events }: { events: RunluvEvent[] }) {
     return (
       <section className="w-full bg-rl-dark py-20 md:py-28">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <p
-            className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT_INK }}
-          >
+          <p className="mb-4 rl-label" style={{ color: ACCENT_INK }}>
             Clasificación
           </p>
           <AnimatedTitle
@@ -49,10 +46,7 @@ export function QualifySection({ events }: { events: RunluvEvent[] }) {
       />
       <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="mb-14 max-w-2xl">
-          <p
-            className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT_INK }}
-          >
+          <p className="mb-4 rl-label" style={{ color: ACCENT_INK }}>
             Clasificación
           </p>
           <AnimatedTitle
@@ -84,7 +78,7 @@ export function QualifySection({ events }: { events: RunluvEvent[] }) {
               <span
                 className="absolute -left-12 flex h-9 w-9 items-center justify-center border tabular-nums text-lg leading-none sm:-left-16 sm:h-11 sm:w-11"
                 style={{
-                  fontFamily: "'Bebas Neue', sans-serif",
+                  fontFamily: "var(--font-display)",
                   borderColor: "rgb(var(--color-rl-accent-rgb) / 0.4)",
                   color: ACCENT_INK,
                   background: "var(--color-rl-surface-subtle)",
@@ -101,7 +95,7 @@ export function QualifySection({ events }: { events: RunluvEvent[] }) {
                 <div className="flex items-center justify-between gap-3">
                   <h3
                     className="text-2xl uppercase leading-none tracking-wide text-white transition-colors duration-200 group-hover:text-rl-accent-ink"
-                    style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                    style={{ fontFamily: "var(--font-display)" }}
                   >
                     {event.name}
                   </h3>
@@ -132,12 +126,10 @@ export function QualifySection({ events }: { events: RunluvEvent[] }) {
               className="group block overflow-hidden p-6"
               style={{ background: ACCENT }}
             >
-              <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-black/70">
-                Gran Final · {formatDateShort(final.date)}
-              </p>
+              <p className="rl-label text-black/70">Gran Final · {formatDateShort(final.date)}</p>
               <h3
                 className="mt-1 text-3xl uppercase leading-none tracking-wide text-black sm:text-4xl"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 {final.name}
               </h3>

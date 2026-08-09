@@ -133,12 +133,10 @@ function Elite15Page() {
               viewport={{ once: true }}
               transition={{ duration: 0.7, ease: EASE }}
             >
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-white mb-4">
-                Sobre el programa
-              </p>
+              <p className="rl-label text-white mb-4">Sobre el programa</p>
               <h2
                 className="text-5xl md:text-7xl font-normal leading-none text-white uppercase mb-6"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 LA ETAPA ELITE
               </h2>
@@ -170,7 +168,7 @@ function Elite15Page() {
               }}
             >
               <div
-                className="inline-block px-3 py-1 text-xs font-bold uppercase tracking-widest text-rl-surface-canvas mb-6"
+                className="inline-block px-3 py-1 rl-label text-rl-surface-canvas mb-6"
                 style={{ background: "var(--color-rl-text-primary)" }}
               >
                 Formato Elite
@@ -218,12 +216,10 @@ function Elite15Page() {
             transition={{ duration: 0.5, ease: EASE }}
             className="mb-14"
           >
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-white mb-3">
-              Cómo clasificar
-            </p>
+            <p className="rl-label text-white mb-3">Cómo clasificar</p>
             <h2
               className="text-5xl md:text-7xl font-normal leading-none text-white uppercase"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--font-display)" }}
             >
               CLASIFICACIÓN
             </h2>
@@ -250,7 +246,7 @@ function Elite15Page() {
                 </div>
                 <h3
                   className="text-xl font-normal text-white uppercase mb-2"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   {item.title}
                 </h3>
@@ -271,12 +267,10 @@ function Elite15Page() {
             transition={{ duration: 0.5, ease: EASE }}
             className="mb-14"
           >
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-white mb-3">
-              {seasonName(events)}
-            </p>
+            <p className="rl-label text-white mb-3">{seasonName(events)}</p>
             <h2
               className="text-5xl md:text-7xl font-normal leading-none text-white uppercase"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--font-display)" }}
             >
               RANKINGS ACTUALES
             </h2>
@@ -311,13 +305,13 @@ function Elite15Page() {
                   <div className="flex items-center gap-2">
                     <h3
                       className="text-lg font-normal text-white uppercase"
-                      style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                      style={{ fontFamily: "var(--font-display)" }}
                     >
                       {athlete.name}
                     </h3>
                     {(i === 0 || i === 5) && (
                       <span
-                        className="text-[10px] font-bold px-2 py-0.5 uppercase tracking-wider text-rl-surface-canvas"
+                        className="text-xs font-bold px-2 py-0.5 uppercase tracking-wider text-rl-surface-canvas"
                         style={{ background: "var(--color-rl-text-primary)" }}
                       >
                         Líder
@@ -335,7 +329,7 @@ function Elite15Page() {
                   </p>
                   <span
                     className="text-lg font-normal text-white tabular-nums"
-                    style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                    style={{ fontFamily: "var(--font-display)" }}
                   >
                     {athlete.bestTime}
                   </span>
@@ -357,7 +351,7 @@ function Elite15Page() {
           >
             <h2
               className="text-5xl md:text-7xl font-normal leading-none text-white uppercase mb-6"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--font-display)" }}
             >
               APUNTA AL ELITE 15
             </h2>
@@ -367,7 +361,7 @@ function Elite15Page() {
             </p>
             <PageLink
               to="/eventos"
-              className="inline-flex items-center justify-center h-12 px-8 text-sm font-bold uppercase tracking-widest text-rl-surface-canvas bg-rl-text-primary hover:bg-rl-text-primary/90 transition-[transform,background-color] duration-[160ms] ease-out-strong active:scale-[0.96]"
+              className="inline-flex items-center justify-center h-12 px-8 rl-label text-rl-surface-canvas bg-rl-text-primary hover:bg-rl-text-primary/90 transition-[transform,background-color] duration-[160ms] ease-out-strong active:scale-[0.96]"
             >
               Encuentra un evento
             </PageLink>

@@ -51,13 +51,13 @@ function EventDetailPage() {
       <div className="flex min-h-dvh flex-col items-center justify-center bg-rl-dark text-white gap-6">
         <p
           className="px-6 text-center text-4xl font-normal sm:text-6xl"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
           Evento no encontrado
         </p>
         <PageLink
           to="/eventos"
-          className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors"
+          className="rl-label text-white/60 hover:text-white transition-colors"
         >
           ← Volver a eventos
         </PageLink>
@@ -113,7 +113,7 @@ function EventDetailPage() {
                       key={t.id}
                       type="button"
                       onClick={() => setTab(t.id)}
-                      className={`relative shrink-0 px-4 py-4 text-xs font-bold uppercase tracking-widest transition-colors duration-150 ${
+                      className={`relative shrink-0 px-4 py-4 rl-label transition-colors duration-150 ${
                         active ? "text-white" : "text-white/60 hover:text-white/80"
                       }`}
                     >
@@ -174,14 +174,12 @@ function EventDetailPage() {
                 className="px-6 py-6 border-b border-white/10"
                 style={{ background: "var(--color-rl-surface-raised)" }}
               >
-                <p className="text-[10px] font-bold uppercase tracking-widest text-white/60 mb-1">
-                  Precio actual
-                </p>
+                <p className="rl-label text-white/60 mb-1">Precio actual</p>
                 {activePriceTier ? (
                   <>
                     <p
                       className="text-4xl font-normal leading-none tabular-nums text-rl-accent-ink"
-                      style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                      style={{ fontFamily: "var(--font-display)" }}
                     >
                       ${activePriceTier.price.toLocaleString("es-MX")}
                       <span className="text-lg ml-1 text-white/60">{event.currency}</span>
@@ -201,14 +199,14 @@ function EventDetailPage() {
                 {event.soldOut ? (
                   /* Antes: #555 con text-black/40 — literal fuera de tema y con contraste
                      ilegible. Ahora usa tokens bitemáticos. */
-                  <div className="flex h-14 items-center justify-center border border-white/15 bg-white/[0.06] text-sm font-bold uppercase tracking-widest text-white/60">
+                  <div className="flex h-14 items-center justify-center border border-white/15 bg-white/[0.06] rl-label text-white/60">
                     Agotado
                   </div>
                 ) : (
                   <button
                     type="button"
                     onClick={handleCheckout}
-                    className="cursor-pointer flex items-center justify-center h-14 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-150 hover:brightness-95 active:scale-[0.96]"
+                    className="cursor-pointer flex items-center justify-center h-14 rl-label text-black transition-[transform,filter] duration-150 hover:brightness-95 active:scale-[0.96]"
                     style={{ background: ACCENT }}
                   >
                     {/* Sin rama de sesión: comprar de invitado es la ruta principal del
@@ -273,9 +271,7 @@ function EventDetailPage() {
                 className="px-6 py-6 border-t border-white/10 flex flex-col gap-3"
                 style={{ background: "var(--color-rl-surface-raised)" }}
               >
-                <p className="text-[10px] font-bold uppercase tracking-widest text-white/60 mb-1">
-                  Incluye
-                </p>
+                <p className="rl-label text-white/60 mb-1">Incluye</p>
                 {[
                   "Finisher pack (medalla + camiseta)",
                   "Cronometraje oficial RunLuv",

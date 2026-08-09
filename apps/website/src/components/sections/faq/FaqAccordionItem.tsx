@@ -39,7 +39,7 @@ export function FaqAccordionItem({
         <span
           className="hidden text-2xl leading-none tabular-nums text-rl-text-muted transition-[color] duration-160 group-open:text-rl-accent-ink sm:block"
           aria-hidden="true"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
           {String(index + 1).padStart(2, "0")}
         </span>
@@ -64,7 +64,7 @@ export function FaqAccordionItem({
       </summary>
 
       <div className="pb-7 pr-2 sm:pl-16 sm:pr-8">
-        <p className="max-w-3xl text-pretty text-base leading-7 text-rl-text-secondary">{answer}</p>
+        <p className="rl-prose text-pretty text-rl-text-secondary">{answer}</p>
       </div>
     </details>
   );

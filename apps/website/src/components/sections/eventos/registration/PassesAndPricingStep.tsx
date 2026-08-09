@@ -22,9 +22,7 @@ export function PassesAndPricingStep({
   return (
     <>
       <div>
-        <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-white/60">
-          Paso 3 — ¿Cuántos pases?
-        </p>
+        <p className="mb-3 rl-label text-white/60">Paso 3 — ¿Cuántos pases?</p>
         <div className="inline-flex items-center border border-white/15 bg-white/3">
           <m.button
             type="button"
@@ -49,7 +47,7 @@ export function PassesAndPricingStep({
                 exit={shouldReduceMotion ? { opacity: 0 } : { y: -8, opacity: 0 }}
                 transition={{ duration: shouldReduceMotion ? 0.08 : 0.16, ease: EASE }}
                 className="text-2xl tabular-nums text-white"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 {quantity}
               </m.span>
@@ -73,9 +71,7 @@ export function PassesAndPricingStep({
       {/* Precios — solo al final del flujo */}
       {event.prices && (
         <div>
-          <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-white/60">
-            Precios
-          </p>
+          <p className="mb-3 rl-label text-white/60">Precios</p>
           <div className="flex flex-col gap-2">
             {event.prices.map((tier, i) => (
               <m.div
@@ -107,12 +103,12 @@ export function PassesAndPricingStep({
                 <div className="text-right">
                   <p
                     className="text-xl font-normal tabular-nums text-white"
-                    style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                    style={{ fontFamily: "var(--font-display)" }}
                   >
                     ${tier.price.toLocaleString("es-MX")} {event.currency}
                   </p>
                   {tier.available ? (
-                    <p className="mt-0.5 flex items-center justify-end gap-1 text-[10px] font-bold uppercase tracking-wider text-rl-accent-ink">
+                    <p className="mt-0.5 flex items-center justify-end gap-1 rl-label text-rl-accent-ink">
                       <span
                         className="h-1.5 w-1.5 animate-pulse rounded-full bg-rl-accent"
                         aria-hidden="true"
@@ -137,12 +133,12 @@ export function PassesAndPricingStep({
           className="flex items-center justify-between border-2 px-5 py-4"
           style={{ borderColor: ACCENT_INK }}
         >
-          <span className="text-[11px] font-bold uppercase tracking-widest text-white/60">
+          <span className="rl-label text-white/60">
             Total · {quantity} {quantity === 1 ? "pase" : "pases"}
           </span>
           <span
             className="text-3xl leading-none tabular-nums"
-            style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT_INK }}
+            style={{ fontFamily: "var(--font-display)", color: ACCENT_INK }}
           >
             ${(activeTier.price * quantity).toLocaleString("es-MX")}
             <span className="ml-1 text-sm text-white/60">{event.currency}</span>

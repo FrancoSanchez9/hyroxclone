@@ -37,7 +37,7 @@ function AthletesPage() {
             >
               <h2
                 className="text-5xl md:text-7xl font-normal leading-none text-white uppercase"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 PRO ATHLETES
               </h2>
@@ -76,7 +76,7 @@ function AthletesPage() {
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-black via-black/20 to-transparent" />
                     <div
-                      className="absolute top-3 left-3 px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-rl-surface-canvas"
+                      className="absolute top-3 left-3 px-2 py-1 rl-label text-rl-surface-canvas"
                       style={{ background: "var(--color-rl-text-primary)" }}
                     >
                       {athlete.division}
@@ -91,7 +91,7 @@ function AthletesPage() {
                   <div className="p-5">
                     <h3
                       className="text-2xl font-normal leading-none tracking-wider text-white uppercase"
-                      style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                      style={{ fontFamily: "var(--font-display)" }}
                     >
                       {athlete.name}
                     </h3>
@@ -105,7 +105,7 @@ function AthletesPage() {
                       </span>
                       <span
                         className="text-xl font-normal tabular-nums text-white"
-                        style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                        style={{ fontFamily: "var(--font-display)" }}
                       >
                         {athlete.bestMark}
                       </span>
@@ -132,12 +132,10 @@ function AthletesPage() {
               transition={{ duration: 0.5, ease: EASE }}
               className="mb-12"
             >
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-white mb-3">
-                All Time
-              </p>
+              <p className="rl-label text-white mb-3">All Time</p>
               <h2
                 className="text-5xl md:text-7xl font-normal leading-none text-white uppercase"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 WORLD RECORDS
               </h2>
@@ -164,12 +162,10 @@ function AthletesPage() {
                   }}
                 >
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-widest text-white mb-1">
-                      {record.division}
-                    </p>
+                    <p className="rl-label text-white mb-1">{record.division}</p>
                     <h3
                       className="text-xl font-normal text-white uppercase"
-                      style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                      style={{ fontFamily: "var(--font-display)" }}
                     >
                       {record.athleteName}
                     </h3>
@@ -177,7 +173,7 @@ function AthletesPage() {
                   </div>
                   <span
                     className="text-3xl font-normal tabular-nums text-white"
-                    style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                    style={{ fontFamily: "var(--font-display)" }}
                   >
                     {record.mark}
                   </span>
@@ -198,12 +194,10 @@ function AthletesPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, ease: EASE }}
             >
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-white mb-4">
-                Elite Program
-              </p>
+              <p className="rl-label text-white mb-4">Elite Program</p>
               <h2
                 className="text-5xl md:text-7xl font-normal leading-none text-white uppercase mb-6"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 ELITE 15 PROGRAM
               </h2>
@@ -213,7 +207,7 @@ function AthletesPage() {
               </p>
               <PageLink
                 to="/elite-15"
-                className="inline-flex items-center justify-center h-12 px-8 text-sm font-bold uppercase tracking-widest text-rl-surface-canvas bg-rl-text-primary hover:bg-rl-text-primary/90 transition-[transform,background-color] duration-[160ms] ease-out-strong active:scale-[0.96]"
+                className="inline-flex items-center justify-center h-12 px-8 rl-label text-rl-surface-canvas bg-rl-text-primary hover:bg-rl-text-primary/90 transition-[transform,background-color] duration-[160ms] ease-out-strong active:scale-[0.96]"
               >
                 Learn About Elite 15
               </PageLink>

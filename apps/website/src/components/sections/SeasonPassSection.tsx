@@ -52,15 +52,12 @@ export function SeasonPassSection({
       <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 md:py-28">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div>
-            <p
-              className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-              style={{ color: ACCENT_INK }}
-            >
+            <p className="mb-4 rl-label" style={{ color: ACCENT_INK }}>
               Pase · {season}
             </p>
             <h2
-              className="text-[clamp(3rem,8vw,6rem)] font-normal uppercase leading-[0.9] tracking-wide text-white text-balance"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              className="rl-display-page font-normal uppercase tracking-wide text-white text-balance"
+              style={{ fontFamily: "var(--font-display)" }}
             >
               Una inscripción.
               <br />
@@ -90,20 +87,15 @@ export function SeasonPassSection({
           <div className="glass-panel glow-accent p-8 sm:p-10">
             <div className="flex items-end gap-3">
               <span
-                className="text-[clamp(3rem,7vw,4.5rem)] leading-none text-white"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                className="rl-display-page text-white"
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 {tier ? money(tier.price) : "—"}
               </span>
-              <span className="pb-2 text-sm font-bold uppercase tracking-widest text-white/60">
-                {seasonPass.currency}
-              </span>
+              <span className="pb-2 rl-label text-white/60">{seasonPass.currency}</span>
             </div>
             {tier?.note && (
-              <p
-                className="mt-1 text-xs font-bold uppercase tracking-widest"
-                style={{ color: ACCENT_INK }}
-              >
+              <p className="mt-1 rl-label" style={{ color: ACCENT_INK }}>
                 {tier.note}
               </p>
             )}
@@ -112,7 +104,7 @@ export function SeasonPassSection({
               {circuits.map((c, i) => (
                 <li key={c.id} className="flex items-center gap-3 border-b border-white/8 pb-3">
                   <span
-                    className="flex h-6 w-6 shrink-0 items-center justify-center border border-white/20 text-[11px] font-bold tabular-nums tracking-widest text-white/60"
+                    className="flex h-6 w-6 shrink-0 items-center justify-center border border-white/20 text-xs font-bold tabular-nums tracking-widest text-white/60"
                     aria-hidden="true"
                   >
                     {i + 1}
@@ -126,7 +118,7 @@ export function SeasonPassSection({
             <Link
               to="/checkout"
               search={{ event: seasonPass.id, division: "", category: "", qty: 1 }}
-              className="btn-sheen glow-accent mt-8 inline-flex w-full items-center justify-center px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+              className="btn-sheen glow-accent mt-8 inline-flex w-full items-center justify-center px-8 py-4 rl-label text-black transition-[transform,filter] duration-[160ms] hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
               style={{ background: ACCENT }}
             >
               Quiero el pase de temporada

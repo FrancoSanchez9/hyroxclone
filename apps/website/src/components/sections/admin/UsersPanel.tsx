@@ -49,7 +49,7 @@ export function UsersPanel() {
         <button
           type="button"
           onClick={() => void load()}
-          className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white"
+          className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 rl-label text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white"
         >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
           Reintentar
@@ -93,7 +93,7 @@ export function UsersPanel() {
         <button
           type="button"
           onClick={() => void load()}
-          className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white active:scale-[0.96]"
+          className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 rl-label text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white active:scale-[0.96]"
         >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
           Actualizar
@@ -113,11 +113,7 @@ export function UsersPanel() {
           <thead>
             <tr style={{ background: ACCENT }}>
               {["Nombre", "Correo", "Rol", "Alta", "Carreras"].map((h) => (
-                <th
-                  key={h}
-                  scope="col"
-                  className="px-4 py-3 text-[11px] font-bold uppercase tracking-widest text-black"
-                >
+                <th key={h} scope="col" className="px-4 py-3 rl-label text-black">
                   {h}
                 </th>
               ))}
@@ -132,7 +128,7 @@ export function UsersPanel() {
                 <td className="px-4 py-3.5">
                   <span
                     className={cn(
-                      "inline-block px-2 py-0.5 text-[11px] font-bold uppercase tracking-widest",
+                      "inline-block px-2 py-0.5 rl-label",
                       u.role === "admin"
                         ? "bg-rl-accent text-black"
                         : "border border-white/20 text-white/70",
@@ -141,7 +137,7 @@ export function UsersPanel() {
                     {u.role}
                   </span>
                 </td>
-                <td className="px-4 py-3.5 text-white/60">
+                <td className="px-4 py-3.5 tabular-nums text-white/60">
                   {dateFmt.format(new Date(u.createdAt))}
                 </td>
                 <td className="px-4 py-3.5 tabular-nums text-white/70">{u.races}</td>

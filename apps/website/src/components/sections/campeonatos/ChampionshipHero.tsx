@@ -47,7 +47,7 @@ export function ChampionshipHero({
 
       <div className="relative z-10 mx-auto max-w-7xl">
         <span
-          className="hero-rise mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.3em]"
+          className="hero-rise mb-4 inline-flex items-center gap-2 rl-label"
           style={{ animationDelay: "0s", color: ACCENT_INK }}
         >
           <span className="h-2 w-2 animate-pulse rounded-full" style={{ background: ACCENT_INK }} />
@@ -57,19 +57,16 @@ export function ChampionshipHero({
         <h1
           aria-label="La temporada runluv®"
           className="uppercase leading-none tracking-wide text-white"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
           <span aria-hidden="true" className="block overflow-hidden pb-[0.04em]">
-            <span
-              className="hero-line text-[clamp(2.8rem,9vw,6.5rem)]"
-              style={{ animationDelay: "0.1s" }}
-            >
+            <span className="hero-line rl-display-page" style={{ animationDelay: "0.1s" }}>
               LA TEMPORADA
             </span>
           </span>
           <span aria-hidden="true" className="block overflow-hidden pb-[0.04em]">
             <span
-              className="hero-line text-[clamp(2.8rem,9vw,6.5rem)]"
+              className="hero-line rl-display-page"
               style={{ animationDelay: "0.2s", color: ACCENT_INK }}
             >
               RUNLUV®
@@ -77,10 +74,7 @@ export function ChampionshipHero({
           </span>
         </h1>
 
-        <p
-          className="hero-rise mt-6 max-w-2xl text-base leading-relaxed text-white/60 sm:text-lg"
-          style={{ animationDelay: "0.4s" }}
-        >
+        <p className="hero-rise mt-6 rl-lead text-white/60" style={{ animationDelay: "0.4s" }}>
           Cuatro autódromos clasificatorios y una Gran Final en el circuito más icónico de México.
           Cada carrera suma al ranking. Cada vuelta te acerca a la Ciudad de México.
         </p>
@@ -88,7 +82,7 @@ export function ChampionshipHero({
         <div className="hero-rise mt-8 flex flex-wrap gap-4" style={{ animationDelay: "0.5s" }}>
           <PageLink
             to="/eventos"
-            className="glow-accent inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
+            className="glow-accent inline-flex items-center gap-2 px-8 py-4 rl-label text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
             style={{ background: ACCENT }}
           >
             Ver el calendario
@@ -96,7 +90,7 @@ export function ChampionshipHero({
           </PageLink>
           <PageLink
             to="/ranking"
-            className="inline-flex items-center px-8 py-4 text-sm font-bold uppercase tracking-widest text-white border border-white/40 transition-[border-color,background-color] duration-[160ms] hover:border-white hover:bg-white/8 active:scale-[0.96]"
+            className="inline-flex items-center px-8 py-4 rl-label text-white border border-white/40 transition-[border-color,background-color] duration-[160ms] hover:border-white hover:bg-white/8 active:scale-[0.96]"
           >
             Ver ranking
           </PageLink>
@@ -111,7 +105,7 @@ export function ChampionshipHero({
             <div key={s.label} className="flex items-baseline gap-2">
               <span
                 className="text-4xl leading-none tabular-nums"
-                style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT_INK }}
+                style={{ fontFamily: "var(--font-display)", color: ACCENT_INK }}
               >
                 {s.value}
               </span>

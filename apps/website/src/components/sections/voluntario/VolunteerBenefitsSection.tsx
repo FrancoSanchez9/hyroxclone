@@ -56,12 +56,8 @@ export function VolunteerBenefitsSection() {
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
             <div>
-              <p className="mb-4 text-xs font-bold uppercase tracking-[0.26em] text-rl-accent-ink">
-                Lo que puede incluir
-              </p>
-              <h2 className="max-w-xl text-[clamp(2.8rem,6vw,5.5rem)] leading-[0.9] text-white">
-                Tu energía mueve la carrera
-              </h2>
+              <p className="mb-4 rl-label text-rl-accent-ink">Lo que puede incluir</p>
+              <h2 className="max-w-xl rl-display-page text-white">Tu energía mueve la carrera</h2>
             </div>
             <p className="max-w-2xl text-base leading-relaxed text-rl-text-secondary lg:justify-self-end lg:text-lg">
               No vienes a mirar desde afuera. Eres parte de la salida, la ruta, la meta y cada
@@ -100,16 +96,12 @@ export function VolunteerBenefitsSection() {
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col gap-5 border-b border-rl-border-strong pb-10 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="mb-4 text-xs font-bold uppercase tracking-[0.26em] text-rl-accent-ink">
-                Del registro a la pista
-              </p>
-              <h2 className="text-[clamp(2.8rem,6vw,5rem)] leading-[0.9] text-white">
-                Así funciona
-              </h2>
+              <p className="mb-4 rl-label text-rl-accent-ink">Del registro a la pista</p>
+              <h2 className="rl-display-page text-white">Así funciona</h2>
             </div>
             <a
               href="#solicitud"
-              className="inline-flex min-h-11 items-center gap-2 self-start text-sm font-bold uppercase tracking-widest text-white transition-[color,transform] duration-160 hover:text-rl-accent-ink active:scale-[0.96] sm:self-auto"
+              className="inline-flex min-h-11 items-center gap-2 self-start rl-label text-white transition-[color,transform] duration-160 hover:text-rl-accent-ink active:scale-[0.96] sm:self-auto"
             >
               Ir al registro
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -128,9 +120,7 @@ export function VolunteerBenefitsSection() {
                 >
                   {step.number}
                 </span>
-                <p className="mt-8 text-xs font-bold uppercase tracking-[0.24em] text-rl-accent-ink">
-                  {step.eyebrow}
-                </p>
+                <p className="mt-8 rl-label text-rl-accent-ink">{step.eyebrow}</p>
                 <h3 className="mt-2 text-3xl leading-none text-white">{step.title}</h3>
                 <p className="mt-4 max-w-sm text-sm leading-relaxed text-rl-text-secondary">
                   {step.description}

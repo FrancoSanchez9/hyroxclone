@@ -22,7 +22,7 @@ export const inputBareCls =
   "w-full border border-white/15 bg-white/[0.04] px-4 py-3.5 text-sm text-white placeholder:text-white/40 transition-[border-color] duration-150 focus:border-rl-accent-ink focus:outline-none";
 // El borde de error tiene que ganarle al borde base y al de foco, por eso repite ambos.
 export const inputErrorCls = "border-rl-danger focus:border-rl-danger";
-export const labelCls = "text-[10px] font-bold uppercase tracking-widest text-white/60";
+export const labelCls = "text-xs font-bold uppercase tracking-widest text-white/60";
 export const fieldErrorCls = "text-xs font-medium text-rl-danger";
 
 // ── Validación de tarjeta ────────────────────────────────────────────────────

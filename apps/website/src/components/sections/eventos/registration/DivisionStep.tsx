@@ -22,9 +22,7 @@ export function DivisionStep({
 }) {
   return (
     <div>
-      <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-white/60">
-        Paso 1 — Elige tu división
-      </p>
+      <p className="mb-3 rl-label text-white/60">Paso 1 — Elige tu división</p>
       <m.div
         variants={gridStagger}
         initial="hidden"
@@ -60,7 +58,7 @@ export function DivisionStep({
                 )}
                 aria-hidden="true"
               />
-              <span className="text-sm font-bold uppercase tracking-wide">{cat}</span>
+              <span className="rl-label">{cat}</span>
               <span className="text-xs text-white/60">{DIVISION_HINTS[cat]}</span>
               <ArrowRight
                 size={14}

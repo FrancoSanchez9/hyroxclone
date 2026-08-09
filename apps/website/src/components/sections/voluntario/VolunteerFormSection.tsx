@@ -20,7 +20,7 @@ const eventMonth = new Intl.DateTimeFormat("es-MX", {
   timeZone: "UTC",
 });
 
-const labelClass = "mb-2 block text-xs font-bold uppercase tracking-[0.18em] text-white/70";
+const labelClass = "mb-2 block rl-label text-white/70";
 const inputClass =
   "min-h-12 w-full border bg-white/[0.04] px-4 text-sm text-white outline-none transition-[background-color,border-color] duration-160 placeholder:text-rl-text-muted hover:border-white/40 focus:border-rl-accent-ink focus:bg-white/[0.07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink";
 const okBorder = "border-rl-border-strong";
@@ -98,21 +98,15 @@ export function VolunteerFormSection({ events }: { events: RunluvEvent[] }) {
     >
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <aside className="lg:sticky lg:top-28 lg:self-start">
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.26em] text-rl-accent-ink">
-            Tu siguiente vuelta
-          </p>
-          <h2 className="max-w-xl text-[clamp(3rem,6vw,5.5rem)] leading-[0.88] text-white">
-            Queremos conocerte
-          </h2>
+          <p className="mb-4 rl-label text-rl-accent-ink">Tu siguiente vuelta</p>
+          <h2 className="max-w-xl rl-display-page text-white">Queremos conocerte</h2>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-rl-text-secondary">
             Déjanos tus datos y el evento que te interesa. Te contactaremos para confirmar
             disponibilidad, horario y rol.
           </p>
 
           <div className="mt-10 border-y border-rl-border-strong py-6">
-            <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-white">
-              Sólo necesitas
-            </p>
+            <p className="mb-5 rl-label text-white">Sólo necesitas</p>
             <ul className="space-y-4">
               {[
                 "Actitud de equipo",
@@ -143,9 +137,7 @@ export function VolunteerFormSection({ events }: { events: RunluvEvent[] }) {
 
         <div className="border border-rl-border-strong bg-rl-surface-raised p-5 shadow-[0_24px_80px_rgba(0,0,0,0.28)] sm:p-8 lg:p-10">
           <div className="mb-8 border-b border-rl-border-subtle pb-6">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-rl-accent-ink">
-              Solicitud de voluntariado
-            </p>
+            <p className="rl-label text-rl-accent-ink">Solicitud de voluntariado</p>
             <p className="mt-2 text-sm leading-relaxed text-rl-text-secondary">
               Los campos marcados con * son obligatorios.
             </p>
@@ -174,7 +166,7 @@ export function VolunteerFormSection({ events }: { events: RunluvEvent[] }) {
                   setSubmitted(null);
                   form.reset();
                 }}
-                className="mt-2 inline-flex min-h-11 items-center text-xs font-bold uppercase tracking-widest text-white/70 underline underline-offset-4 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+                className="mt-2 inline-flex min-h-11 items-center rl-label text-white/70 underline underline-offset-4 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
               >
                 Enviar otra solicitud
               </button>

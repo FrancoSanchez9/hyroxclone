@@ -41,7 +41,7 @@ export function QuizResultScreen({
         </p>
         <h2
           className="text-balance text-4xl leading-none tracking-wider text-white uppercase sm:text-5xl"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
           {lead?.name}, <span style={{ color: ACCENT_INK }}>cruzaste la meta</span>
         </h2>
@@ -60,7 +60,7 @@ export function QuizResultScreen({
           </p>
           <h3
             className="mb-3 text-4xl leading-none tracking-wider text-white uppercase sm:text-5xl"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            style={{ fontFamily: "var(--font-display)" }}
           >
             {result.archetype.name}
           </h3>
@@ -81,7 +81,7 @@ export function QuizResultScreen({
           </p>
           <h3
             className="text-balance text-6xl leading-none tracking-wider uppercase sm:text-7xl"
-            style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT_INK }}
+            style={{ fontFamily: "var(--font-display)", color: ACCENT_INK }}
           >
             {DIRECTION_LABELS[result.topDirection]}
           </h3>
@@ -91,7 +91,7 @@ export function QuizResultScreen({
             </p>
             <h4
               className="text-2xl leading-none tracking-wider text-white uppercase sm:text-3xl"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--font-display)" }}
             >
               {result.nivelInfo.label}
             </h4>
@@ -156,17 +156,17 @@ export function QuizResultScreen({
           >
             <span
               className="pointer-events-none absolute -right-2 -top-4 select-none tabular-nums leading-none text-black/10"
-              style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "9rem" }}
+              style={{ fontFamily: "var(--font-display)", fontSize: "9rem" }}
               aria-hidden="true"
             >
               {result.primary.affinity}%
             </span>
-            <p className="mb-1 text-xs font-bold uppercase tracking-widest text-black/60">
+            <p className="mb-1 rl-label text-black/60">
               Tu desafío — {result.primary.affinity}% de afinidad
             </p>
             <h3
               className="mb-3 text-5xl leading-none tracking-wider text-black uppercase sm:text-6xl"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--font-display)" }}
             >
               {result.primary.name}
             </h3>
@@ -198,7 +198,7 @@ export function QuizResultScreen({
       <m.div variants={sectionVariants} className="border-t border-white/10 pt-8">
         <p
           className="mb-6 text-balance text-center text-2xl leading-snug tracking-wider text-white uppercase sm:text-3xl"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
           {result.archetype.closes}
         </p>
@@ -206,7 +206,7 @@ export function QuizResultScreen({
           <button
             type="button"
             onClick={onShare}
-            className="glow-accent flex min-h-12 items-center justify-center gap-2 px-7 py-4 text-sm font-bold uppercase tracking-wider text-black transition-[transform,filter] duration-150 active:scale-[0.96] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+            className="glow-accent flex min-h-12 items-center justify-center gap-2 px-7 py-4 rl-label text-black transition-[transform,filter] duration-150 active:scale-[0.96] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
             style={{ background: ACCENT }}
           >
             <Share2 className="h-4 w-4" aria-hidden="true" />
@@ -214,7 +214,7 @@ export function QuizResultScreen({
           </button>
           <PageLink
             to="/eventos"
-            className="flex min-h-12 items-center justify-center gap-2 bg-rl-text-primary px-7 py-4 text-sm font-bold uppercase tracking-wider text-rl-surface-canvas transition-[transform,background-color] duration-150 active:scale-[0.96] hover:bg-rl-text-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+            className="flex min-h-12 items-center justify-center gap-2 bg-rl-text-primary px-7 py-4 rl-label text-rl-surface-canvas transition-[transform,background-color] duration-150 active:scale-[0.96] hover:bg-rl-text-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
           >
             Inscribirme
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

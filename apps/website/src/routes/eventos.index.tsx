@@ -63,7 +63,7 @@ function EventRow({ event, index }: { event: RunluvEvent; index: number }) {
         <span
           className="pointer-events-none absolute -bottom-6 right-4 select-none tabular-nums leading-none md:right-10"
           style={{
-            fontFamily: "'Bebas Neue', sans-serif",
+            fontFamily: "var(--font-display)",
             fontSize: "13rem",
             color: "transparent",
             WebkitTextStroke: "2px rgb(var(--color-rl-accent-rgb) / 0.18)",
@@ -78,7 +78,7 @@ function EventRow({ event, index }: { event: RunluvEvent; index: number }) {
           <div className="shrink-0 text-center">
             <span
               className="block tabular-nums text-6xl leading-[0.8] text-white md:text-8xl"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--font-display)" }}
             >
               {day}
             </span>
@@ -98,22 +98,19 @@ function EventRow({ event, index }: { event: RunluvEvent; index: number }) {
           <div className="min-w-0 flex-1">
             <div className="mb-2 flex flex-wrap items-center gap-2">
               {event.featured && (
-                <span
-                  className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-black"
-                  style={{ background: ACCENT }}
-                >
+                <span className="px-2 py-0.5 rl-label text-black" style={{ background: ACCENT }}>
                   Próxima
                 </span>
               )}
               {event.soldOut && (
-                <span className="border border-white/25 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-white/70">
+                <span className="border border-white/25 px-2 py-0.5 rl-label text-white/70">
                   Agotado
                 </span>
               )}
             </div>
             <h3
               className="text-4xl leading-[0.9] tracking-wide text-white uppercase transition-colors duration-200 group-hover:text-rl-accent-ink md:text-6xl"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--font-display)" }}
             >
               {event.name}
             </h3>
@@ -124,7 +121,7 @@ function EventRow({ event, index }: { event: RunluvEvent; index: number }) {
               {event.categories.slice(0, 6).map((cat) => (
                 <span
                   key={cat}
-                  className="border border-white/20 bg-black/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-white/70 backdrop-blur-sm"
+                  className="border border-white/20 bg-black/30 px-2 py-0.5 rl-label text-white/70 backdrop-blur-sm"
                 >
                   {cat}
                 </span>
@@ -135,7 +132,7 @@ function EventRow({ event, index }: { event: RunluvEvent; index: number }) {
           {/* CTA — desktop only, arrow chip */}
           <span
             className={cn(
-              "hidden shrink-0 items-center gap-2 self-center border px-6 py-3 text-xs font-bold uppercase tracking-widest transition-[background-color,border-color,color] duration-200 lg:inline-flex",
+              "hidden shrink-0 items-center gap-2 self-center border px-6 py-3 rl-label transition-[background-color,border-color,color] duration-200 lg:inline-flex",
               event.soldOut
                 ? "border-white/15 text-white/70"
                 : "border-white/40 text-white group-hover:border-rl-accent-ink group-hover:bg-rl-accent group-hover:text-black",
@@ -203,7 +200,7 @@ function EventosPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.4 }}
-              className="mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.3em]"
+              className="mb-4 inline-flex items-center gap-2 rl-label"
               style={{ color: ACCENT_INK }}
             >
               <span
@@ -216,7 +213,7 @@ function EventosPage() {
               as="h1"
               text="EVENTOS OFICIALES MÉXICO"
               accent={["MÉXICO"]}
-              className="text-[clamp(2.6rem,8vw,6rem)] text-white"
+              className="rl-display-page text-white"
             />
             <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
               {/* Las cifras salen de `@/data/season-facts`, no escritas a mano: aquí
@@ -230,7 +227,7 @@ function EventosPage() {
                 <div key={s.label} className="flex items-baseline gap-2">
                   <span
                     className="text-3xl leading-none"
-                    style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT_INK }}
+                    style={{ fontFamily: "var(--font-display)", color: ACCENT_INK }}
                   >
                     {s.value}
                   </span>
@@ -299,7 +296,7 @@ function EventosPage() {
                   <button
                     type="button"
                     onClick={() => setActiveFilter("Todos")}
-                    className="inline-flex min-h-11 items-center gap-2 border border-white/25 px-5 text-xs font-bold uppercase tracking-widest text-white/80 transition-colors duration-150 hover:border-white/60 hover:text-white active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+                    className="inline-flex min-h-11 items-center gap-2 border border-white/25 px-5 rl-label text-white/80 transition-colors duration-150 hover:border-white/60 hover:text-white active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     Ver todos los eventos
@@ -357,9 +354,7 @@ function EventosPage() {
                   </h3>
                   <p className="flex-1 text-sm leading-relaxed text-white/70">{div.description}</p>
                   <div className="border-t border-white/10 pt-3">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">
-                      Formato
-                    </p>
+                    <p className="rl-label text-white/70">Formato</p>
                     <p className="mt-1 text-xs font-semibold" style={{ color: ACCENT_INK }}>
                       {div.weights.women}
                     </p>

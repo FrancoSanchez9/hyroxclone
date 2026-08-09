@@ -43,10 +43,7 @@ export function QuizLeadForm({ onSubmit }: { onSubmit: (lead: QuizLead) => void 
 
   return (
     <div className="mx-auto max-w-md">
-      <p
-        className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.3em]"
-        style={{ color: ACCENT_INK }}
-      >
+      <p className="mb-3 inline-flex items-center gap-2 rl-label" style={{ color: ACCENT_INK }}>
         <span
           className="h-2 w-2 animate-pulse rounded-full"
           style={{ background: ACCENT_INK }}
@@ -56,7 +53,7 @@ export function QuizLeadForm({ onSubmit }: { onSubmit: (lead: QuizLead) => void 
       </p>
       <h2
         className="text-balance text-4xl leading-[0.95] tracking-wide text-white uppercase sm:text-5xl"
-        style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+        style={{ fontFamily: "var(--font-display)" }}
       >
         Desbloquea tu <span style={{ color: ACCENT_INK }}>ADN runluv®</span>
       </h2>
@@ -65,10 +62,7 @@ export function QuizLeadForm({ onSubmit }: { onSubmit: (lead: QuizLead) => void 
       </p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-8 flex flex-col gap-2">
-        <label
-          htmlFor="ql-name"
-          className="text-xs font-bold uppercase tracking-widest text-white/60"
-        >
+        <label htmlFor="ql-name" className="rl-label text-white/60">
           ¿Cómo te gustaría que te llamen? <span style={{ color: ACCENT_INK }}>*</span>
         </label>
         <input
@@ -105,7 +99,7 @@ export function QuizLeadForm({ onSubmit }: { onSubmit: (lead: QuizLead) => void 
 
         <button
           type="submit"
-          className="glow-accent-md mt-6 inline-flex items-center justify-center gap-2 px-9 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="glow-accent-md mt-6 inline-flex items-center justify-center gap-2 px-9 py-4 rl-label text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           style={{ background: ACCENT }}
         >
           Ver mi resultado

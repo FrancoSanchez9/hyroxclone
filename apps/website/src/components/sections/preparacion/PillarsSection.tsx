@@ -58,10 +58,7 @@ export function PillarsSection() {
       <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-rl-dark via-transparent to-rl-dark" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-14 max-w-2xl">
-          <p
-            className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT_INK }}
-          >
+          <p className="mb-4 rl-label" style={{ color: ACCENT_INK }}>
             Metodología
           </p>
           <AnimatedTitle
@@ -90,7 +87,7 @@ export function PillarsSection() {
               >
                 <span
                   className="pointer-events-none absolute -right-2 -top-4 select-none tabular-nums leading-none text-white/[0.05]"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "8rem" }}
+                  style={{ fontFamily: "var(--font-display)", fontSize: "8rem" }}
                   aria-hidden="true"
                 >
                   {pillar.number}
@@ -98,7 +95,7 @@ export function PillarsSection() {
                 <Icon size={26} style={{ color: ACCENT_INK }} aria-hidden="true" />
                 <h3
                   className="text-2xl uppercase leading-none tracking-wide text-white"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   {pillar.title}
                 </h3>

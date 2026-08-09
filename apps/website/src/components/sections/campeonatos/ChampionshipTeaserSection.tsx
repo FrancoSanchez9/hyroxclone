@@ -34,21 +34,18 @@ export function ChampionshipTeaserSection() {
           />
 
           <div className="relative z-10 flex flex-col items-center gap-5 px-6 py-16 text-center sm:px-16 sm:py-24">
-            <span
-              className="px-3 py-1 text-[10px] font-bold uppercase tracking-[0.25em] text-black"
-              style={{ background: ACCENT }}
-            >
+            <span className="px-3 py-1 rl-label text-black" style={{ background: ACCENT }}>
               Gran Final
             </span>
             <h2
-              className="max-w-3xl text-[clamp(2.8rem,9vw,6rem)] leading-[0.9] tracking-wide text-white uppercase"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              className="max-w-3xl rl-display-page tracking-wide text-white uppercase"
+              style={{ fontFamily: "var(--font-display)" }}
             >
               Ciudad de <span style={{ color: ACCENT_INK }}>México</span>
             </h2>
             <p
               className="text-lg font-semibold uppercase tracking-[0.2em] text-white/60"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--font-display)" }}
             >
               Autódromo Hermanos Rodríguez
             </p>

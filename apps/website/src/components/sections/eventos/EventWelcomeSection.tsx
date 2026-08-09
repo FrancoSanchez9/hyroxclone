@@ -81,7 +81,7 @@ export function EventWelcomeSection({
             aria-hidden="true"
             className="pointer-events-none absolute -bottom-10 right-2 select-none leading-none tabular-nums"
             style={{
-              fontFamily: "'Bebas Neue', sans-serif",
+              fontFamily: "var(--font-display)",
               fontSize: "11rem",
               color: "transparent",
               WebkitTextStroke: `2px rgba(212,255,0,0.12)`,
@@ -91,10 +91,7 @@ export function EventWelcomeSection({
           </span>
 
           <div className="relative">
-            <span
-              className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.3em]"
-              style={{ color: ACCENT_INK }}
-            >
+            <span className="inline-flex items-center gap-2 rl-label" style={{ color: ACCENT_INK }}>
               <span
                 className="h-2 w-2 animate-pulse rounded-full"
                 style={{ background: ACCENT_INK }}
@@ -103,8 +100,8 @@ export function EventWelcomeSection({
             </span>
             <h2
               id="welcome-heading"
-              className="mt-4 text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[0.9] tracking-wide uppercase text-balance"
-              style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT_INK }}
+              className="mt-4 rl-display-page tracking-wide uppercase text-balance"
+              style={{ fontFamily: "var(--font-display)", color: ACCENT_INK }}
             >
               {event.tagline}
             </h2>
@@ -131,16 +128,13 @@ export function EventWelcomeSection({
 
       {/* ── ATHLETE INFO ── */}
       <section aria-labelledby="info-heading">
-        <p
-          className="mb-2 text-[10px] font-bold uppercase tracking-[0.25em]"
-          style={{ color: ACCENT_INK }}
-        >
+        <p className="mb-2 rl-label" style={{ color: ACCENT_INK }}>
           Anuncio
         </p>
         <h2
           id="info-heading"
           className="mb-4 text-4xl leading-none tracking-wider text-white uppercase"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
           Información del evento
         </h2>
@@ -180,7 +174,7 @@ export function EventWelcomeSection({
               <span className="flex-1 text-sm font-semibold uppercase tracking-wide text-white/80">
                 {label}
               </span>
-              <span className="border border-white/15 px-2.5 py-1 text-[9px] font-bold uppercase tracking-widest text-white/50">
+              <span className="border border-white/15 px-2.5 py-1 rl-label text-white/50">
                 Próximamente
               </span>
             </m.div>
@@ -200,7 +194,7 @@ export function EventWelcomeSection({
               <CalendarClock size={22} style={{ color: ACCENT_INK }} aria-hidden="true" />
               <h3
                 className="text-2xl leading-none tracking-wide text-white uppercase"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 Registro anticipado
               </h3>
@@ -239,7 +233,7 @@ export function EventWelcomeSection({
               <Sunrise size={22} style={{ color: ACCENT_INK }} aria-hidden="true" />
               <h3
                 className="text-2xl leading-none tracking-wide text-white uppercase"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 Registro el día del evento
               </h3>
@@ -269,7 +263,7 @@ export function EventWelcomeSection({
               </div>
             </div>
             <p
-              className="mt-auto flex items-center gap-2 border-t border-white/10 pt-4 text-xs font-bold uppercase tracking-widest"
+              className="mt-auto flex items-center gap-2 border-t border-white/10 pt-4 rl-label"
               style={{ color: ACCENT_INK }}
             >
               <span

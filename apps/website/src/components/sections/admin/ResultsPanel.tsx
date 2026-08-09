@@ -35,7 +35,7 @@ import { ConfirmDelete } from "./ConfirmDelete";
 
 const select =
   "min-h-11 w-full border border-white/15 bg-white/[0.04] px-3 text-sm text-white outline-none transition-colors duration-150 hover:border-white/30 focus:border-rl-accent-ink";
-const label = "mb-1.5 block text-[11px] font-bold uppercase tracking-[0.18em] text-white/60";
+const label = "mb-1.5 block rl-label text-white/60";
 
 export function ResultsPanel({ events }: { events: RunluvEvent[] }) {
   // Solo carreras: al pase de temporada no se le suben resultados.
@@ -198,7 +198,7 @@ export function ResultsPanel({ events }: { events: RunluvEvent[] }) {
             type="button"
             disabled={!division}
             onClick={() => fileRef.current?.click()}
-            className="inline-flex min-h-11 items-center gap-2 border border-rl-accent-ink bg-rl-accent px-4 text-xs font-bold uppercase tracking-widest text-black disabled:opacity-40"
+            className="inline-flex min-h-11 items-center gap-2 border border-rl-accent-ink bg-rl-accent px-4 rl-label text-black disabled:opacity-40"
           >
             <FileUp className="h-3.5 w-3.5" aria-hidden="true" />
             Elegir CSV
@@ -207,7 +207,7 @@ export function ResultsPanel({ events }: { events: RunluvEvent[] }) {
             type="button"
             disabled={!division}
             onClick={downloadTemplate}
-            className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white disabled:opacity-40"
+            className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 rl-label text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white disabled:opacity-40"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             Plantilla
@@ -265,7 +265,7 @@ export function ResultsPanel({ events }: { events: RunluvEvent[] }) {
               type="button"
               disabled={!canImport || importing}
               onClick={() => void confirmImport()}
-              className="inline-flex min-h-12 items-center gap-2 border border-rl-accent-ink bg-rl-accent px-5 text-xs font-bold uppercase tracking-widest text-black disabled:opacity-40"
+              className="inline-flex min-h-12 items-center gap-2 border border-rl-accent-ink bg-rl-accent px-5 rl-label text-black disabled:opacity-40"
             >
               {importing ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -295,11 +295,7 @@ export function ResultsPanel({ events }: { events: RunluvEvent[] }) {
                 <tr style={{ background: ACCENT }}>
                   {["Pos", "Dorsal", "Participante", "Cat.", spec?.column ?? "Marca", "Estado"].map(
                     (h) => (
-                      <th
-                        key={h}
-                        scope="col"
-                        className="px-4 py-3 text-[11px] font-bold uppercase tracking-widest text-black"
-                      >
+                      <th key={h} scope="col" className="px-4 py-3 rl-label text-black">
                         {h}
                       </th>
                     ),
@@ -343,13 +339,11 @@ export function ResultsPanel({ events }: { events: RunluvEvent[] }) {
       {/* ── Ya publicado ──────────────────────────────────────────────── */}
       <div className="mt-10">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="text-xs font-bold uppercase tracking-widest text-white/60">
-            Resultados publicados
-          </h3>
+          <h3 className="rl-label text-white/60">Resultados publicados</h3>
           <button
             type="button"
             onClick={() => void loadPublished()}
-            className="inline-flex min-h-11 items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/60 transition-colors duration-150 hover:text-white"
+            className="inline-flex min-h-11 items-center gap-2 rl-label text-white/60 transition-colors duration-150 hover:text-white"
           >
             <RefreshCw className="h-3 w-3" />
             Actualizar

@@ -8,10 +8,7 @@ export function DivisionsSection() {
     <section className="rl-deferred-section w-full bg-rl-dark py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 max-w-2xl">
-          <p
-            className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT_INK }}
-          >
+          <p className="mb-4 rl-label" style={{ color: ACCENT_INK }}>
             Categorías
           </p>
           <AnimatedTitle
@@ -38,22 +35,20 @@ export function DivisionsSection() {
               <div className="flex items-baseline justify-between gap-3">
                 <h3
                   className="text-3xl uppercase leading-none tracking-wide text-white transition-colors duration-200 group-hover:text-rl-accent-ink"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   {division.name}
                 </h3>
                 <span
                   className="tabular-nums text-2xl leading-none text-white/30"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   {String(idx + 1).padStart(2, "0")}
                 </span>
               </div>
               <p className="text-sm leading-relaxed text-white/60">{division.description}</p>
               <div className="mt-1 border-t border-white/10 pt-3">
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/65">
-                  Formato
-                </p>
+                <p className="rl-label text-white/65">Formato</p>
                 <p className="mt-1 text-xs font-semibold" style={{ color: ACCENT_INK }}>
                   {division.weights.women}
                 </p>

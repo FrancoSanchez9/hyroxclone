@@ -78,7 +78,7 @@ const MODALITIES: ModalityRules[] = [
 function RuleList({ title, items }: { title: string; items: string[] }) {
   return (
     <div>
-      <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/65">{title}</p>
+      <p className="rl-label text-white/65">{title}</p>
       <ul className="mt-2 flex flex-col gap-2">
         {items.map((item) => (
           <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-white/70">
@@ -100,10 +100,7 @@ export function RulesByModalitySection() {
     <section className="rl-deferred-section w-full bg-rl-dark py-20 md:py-28">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 max-w-2xl">
-          <p
-            className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT_INK }}
-          >
+          <p className="mb-4 rl-label" style={{ color: ACCENT_INK }}>
             Reglamento
           </p>
           <AnimatedTitle
@@ -126,13 +123,13 @@ export function RulesByModalitySection() {
               <summary className="flex cursor-pointer list-none items-center gap-4 p-5 marker:content-none [&::-webkit-details-marker]:hidden">
                 <span
                   className="text-3xl leading-none tracking-wide"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT_INK }}
+                  style={{ fontFamily: "var(--font-display)", color: ACCENT_INK }}
                 >
                   {m.short}
                 </span>
                 <h3
                   className="flex-1 text-2xl uppercase leading-none tracking-wide text-white"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   {m.name}
                 </h3>
@@ -146,9 +143,7 @@ export function RulesByModalitySection() {
                 <RuleList title="Cómo funciona" items={m.rules} />
 
                 <div className="border-l-2 pl-4" style={{ borderColor: ACCENT_INK }}>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/65">
-                    Criterio de victoria
-                  </p>
+                  <p className="rl-label text-white/65">Criterio de victoria</p>
                   <p className="mt-1.5 text-sm leading-relaxed text-white">{m.criterio}</p>
                 </div>
 

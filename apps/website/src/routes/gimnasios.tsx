@@ -89,7 +89,7 @@ function GimnasiasPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.4 }}
-              className="mb-4 inline-block text-xs font-bold uppercase tracking-[0.3em]"
+              className="mb-4 inline-block rl-label"
               style={{ color: ACCENT_INK }}
             >
               Comunidad runluv®
@@ -98,13 +98,13 @@ function GimnasiasPage() {
               as="h1"
               text="ENCUENTRA TU CLUB"
               accent={["CLUB"]}
-              className="text-[clamp(2.6rem,8vw,6rem)] text-white"
+              className="rl-display-page text-white"
             />
             <m.p
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: EASE, delay: 0.4 }}
-              className="mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg"
+              className="mt-6 rl-lead text-white/70"
             >
               Clubes de running y coaches certificados con la metodología runluv® en toda la
               República. Entrena en comunidad y llega listo a tu próxima carrera.
@@ -118,10 +118,7 @@ function GimnasiasPage() {
         <section className="border-t border-white/10 px-6 py-20">
           <div className="mx-auto max-w-6xl">
             <div className="mb-12 max-w-2xl">
-              <p
-                className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-                style={{ color: ACCENT_INK }}
-              >
+              <p className="mb-4 rl-label" style={{ color: ACCENT_INK }}>
                 Certificación
               </p>
               <AnimatedTitle
@@ -146,7 +143,7 @@ function GimnasiasPage() {
                     <div className="flex items-start justify-between gap-3">
                       <Icon size={28} style={{ color: ACCENT_INK }} aria-hidden="true" />
                       <span
-                        className="border px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest"
+                        className="border px-2 py-0.5 rl-label"
                         style={{
                           borderColor: "rgb(var(--color-rl-accent-rgb) / 0.4)",
                           color: ACCENT_INK,
@@ -157,7 +154,7 @@ function GimnasiasPage() {
                     </div>
                     <h3
                       className="text-2xl uppercase leading-none tracking-wide text-white"
-                      style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                      style={{ fontFamily: "var(--font-display)" }}
                     >
                       {tier.name}
                     </h3>
@@ -175,10 +172,7 @@ function GimnasiasPage() {
         <section className="border-t border-white/10 px-6 py-20">
           <div className="mx-auto max-w-6xl">
             <div className="mb-10 max-w-2xl">
-              <p
-                className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-                style={{ color: ACCENT_INK }}
-              >
+              <p className="mb-4 rl-label" style={{ color: ACCENT_INK }}>
                 Directorio
               </p>
               <AnimatedTitle
@@ -238,7 +232,7 @@ function GimnasiasPage() {
                       setSearchValue("");
                       setFilter("Todos");
                     }}
-                    className="inline-flex min-h-11 items-center gap-2 border border-white/25 px-5 text-xs font-bold uppercase tracking-widest text-white/80 transition-colors duration-150 hover:border-white/60 hover:text-white active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+                    className="inline-flex min-h-11 items-center gap-2 border border-white/25 px-5 rl-label text-white/80 transition-colors duration-150 hover:border-white/60 hover:text-white active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     Limpiar búsqueda
@@ -261,13 +255,13 @@ function GimnasiasPage() {
                     <div className="flex items-start justify-between gap-3">
                       <h3
                         className="text-2xl uppercase leading-none tracking-wide text-white transition-colors duration-200 group-hover:text-rl-accent-ink"
-                        style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                        style={{ fontFamily: "var(--font-display)" }}
                       >
                         {club.name}
                       </h3>
                       <span
                         className={cn(
-                          "shrink-0 border px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest",
+                          "shrink-0 border px-2 py-0.5 rl-label",
                           club.level !== "running_club"
                             ? "border-transparent bg-rl-accent text-black"
                             : "border-white/20 text-white/70",
@@ -295,7 +289,7 @@ function GimnasiasPage() {
               </p>
               <PageLink
                 to="/afiliaciones"
-                className="inline-flex min-h-11 shrink-0 items-center gap-2 px-6 py-3 text-xs font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+                className="inline-flex min-h-11 shrink-0 items-center gap-2 px-6 py-3 rl-label text-black transition-[transform,filter] duration-[160ms] hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
                 style={{ background: ACCENT }}
               >
                 Afiliar mi club

@@ -73,7 +73,7 @@ function AthleteCard({ athlete, index }: { athlete: (typeof athletes)[number]; i
         />
         <div className="absolute inset-0 bg-linear-to-t from-black via-black/20 to-transparent" />
         <div
-          className="absolute top-3 right-3 px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-black"
+          className="absolute top-3 right-3 px-2 py-1 rl-label text-black"
           style={{ background: ACCENT }}
         >
           {athlete.division}
@@ -83,7 +83,7 @@ function AthleteCard({ athlete, index }: { athlete: (typeof athletes)[number]; i
       <div className="p-5">
         <h3
           className="text-2xl font-normal leading-none tracking-wider text-white uppercase"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
           {athlete.name}
         </h3>
@@ -95,7 +95,7 @@ function AthleteCard({ athlete, index }: { athlete: (typeof athletes)[number]; i
           <span className="text-xs uppercase tracking-widest text-white/60">Best Time</span>
           <span
             className="tabular-nums text-xl font-normal text-rl-accent-ink"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            style={{ fontFamily: "var(--font-display)" }}
           >
             {athlete.bestTime}
           </span>
@@ -123,9 +123,7 @@ export function AthletesSection() {
           className="mb-14 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6"
         >
           <div>
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-rl-accent-ink">
-              Elite Athletes
-            </p>
+            <p className="mb-3 rl-label text-rl-accent-ink">Elite Athletes</p>
             <AnimatedTitle
               text="MEET THE PROS"
               accent={["PROS"]}

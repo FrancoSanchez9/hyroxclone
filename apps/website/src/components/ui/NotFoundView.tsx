@@ -19,13 +19,13 @@ export function NotFoundView() {
       <meta name="robots" content="noindex, nofollow" />
       <p
         className="text-[clamp(8rem,30vw,18rem)] leading-none text-white"
-        style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+        style={{ fontFamily: "var(--font-display)" }}
       >
         404
       </p>
       <h1
-        className="mt-2 text-[clamp(1.5rem,6vw,3rem)] leading-none tracking-tight text-white"
-        style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+        className="mt-2 rl-display-sub tracking-tight text-white"
+        style={{ fontFamily: "var(--font-display)" }}
       >
         PÁGINA NO ENCONTRADA
       </h1>

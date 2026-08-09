@@ -28,10 +28,10 @@ export function BeyondMexicoSection({
             style={{ color: ACCENT_INK }}
             aria-hidden="true"
           />
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/65">La visión</p>
+          <p className="rl-label text-white/65">La visión</p>
           <h2
-            className="mt-4 text-[clamp(3rem,9vw,7rem)] font-normal uppercase leading-[0.9] tracking-wide text-white text-balance"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            className="mt-4 rl-display-hero font-normal uppercase tracking-wide text-white text-balance"
+            style={{ fontFamily: "var(--font-display)" }}
           >
             Más allá de <span style={{ color: ACCENT_INK }}>México</span>
           </h2>
@@ -62,8 +62,8 @@ export function BeyondMexicoSection({
           initial={{ opacity: 0, scale: 0.96 }}
           animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.96 }}
           transition={{ duration: 0.6, ease: EASE, delay: 0.3 }}
-          className="mt-12 text-center text-[clamp(1.8rem,5vw,3rem)] uppercase leading-none tracking-wide"
-          style={{ fontFamily: "'Bebas Neue', sans-serif", color: ACCENT_INK }}
+          className="mt-12 text-center rl-display-sub uppercase tracking-wide"
+          style={{ fontFamily: "var(--font-display)", color: ACCENT_INK }}
         >
           La primera ruta será México · {yearRange}.
         </m.p>

@@ -33,7 +33,7 @@ export function AnimatedTitle({ text, className, accent = [], as = "h2" }: Anima
       ref={ref}
       aria-label={text}
       className={cn("uppercase leading-none tracking-wide", className)}
-      style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+      style={{ fontFamily: "var(--font-display)" }}
     >
       {words.map((w, i) => (
         <span

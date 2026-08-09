@@ -30,7 +30,7 @@ export function IdentifyStep({
 
       <div className="flex items-center gap-3">
         <span className="h-px flex-1 bg-white/10" />
-        <span className="text-[10px] font-bold uppercase tracking-widest text-white/40">o</span>
+        <span className="rl-label text-white/40">o</span>
         <span className="h-px flex-1 bg-white/10" />
       </div>
 

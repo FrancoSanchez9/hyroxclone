@@ -45,10 +45,8 @@ export function BenefitsSection() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-rl-accent-ink">
-              Lo que suma a tu sede
-            </p>
-            <h2 className="max-w-xl text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.9] tracking-[0.01em] text-white">
+            <p className="mb-4 rl-label text-rl-accent-ink">Lo que suma a tu sede</p>
+            <h2 className="max-w-xl rl-display-page text-white">
               Una alianza que se nota en tu comunidad
             </h2>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-rl-text-secondary">

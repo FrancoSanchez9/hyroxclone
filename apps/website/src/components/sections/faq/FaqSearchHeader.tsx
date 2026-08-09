@@ -19,10 +19,8 @@ export function FaqSearchHeader({
 }) {
   return (
     <header className="mb-9 sm:mb-12">
-      <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-rl-accent-ink sm:text-sm">
-        runluv® México
-      </p>
-      <h1 className="max-w-4xl text-balance text-[clamp(3.25rem,9vw,7rem)] leading-[0.9] tracking-tight text-white uppercase">
+      <p className="mb-3 rl-label text-rl-accent-ink sm:text-sm">runluv® México</p>
+      <h1 className="max-w-4xl text-balance rl-display-hero tracking-tight text-white uppercase">
         Resuelve tus <span className="text-rl-accent-ink">dudas</span>
       </h1>
       <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-rl-text-secondary">

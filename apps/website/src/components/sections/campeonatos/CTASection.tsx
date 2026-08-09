@@ -30,7 +30,7 @@ export function CTASection({ seasonName }: { seasonName: string }) {
       >
         <h2
           className="text-balance text-5xl uppercase leading-none tracking-wide text-white sm:text-6xl md:text-7xl"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
           Tu primera vuelta <span style={{ color: ACCENT_INK }}>comienza aquí</span>
         </h2>
@@ -41,7 +41,7 @@ export function CTASection({ seasonName }: { seasonName: string }) {
         <div className="flex flex-wrap items-center justify-center gap-4">
           <PageLink
             to="/eventos"
-            className="glow-accent inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-160 ease-out-strong hover:brightness-95 active:scale-[0.96]"
+            className="glow-accent inline-flex items-center gap-2 px-8 py-4 rl-label text-black transition-[transform,filter] duration-160 ease-out-strong hover:brightness-95 active:scale-[0.96]"
             style={{ background: ACCENT }}
           >
             Ver eventos
@@ -49,7 +49,7 @@ export function CTASection({ seasonName }: { seasonName: string }) {
           </PageLink>
           <PageLink
             to="/tu-nivel"
-            className="inline-flex items-center px-8 py-4 text-sm font-bold uppercase tracking-widest text-white border border-white/40 transition-[border-color,background-color] duration-160 hover:border-white hover:bg-white/8 active:scale-[0.96]"
+            className="inline-flex items-center px-8 py-4 rl-label text-white border border-white/40 transition-[border-color,background-color] duration-160 hover:border-white hover:bg-white/8 active:scale-[0.96]"
           >
             Encuentra tu desafío
           </PageLink>

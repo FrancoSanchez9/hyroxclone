@@ -233,10 +233,11 @@ export const Route = createRootRoute({
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "canonical", href: "https://www.runluv.run/" },
-      // Fonts — self-hosted, preloaded so they're ready before first paint (no FOUT).
+      // Fonts — self-hosted. El preload adelanta la petición; la ausencia de salto
+      // la garantizan las métricas de fallback declaradas en globals.css.
       {
         rel: "preload",
-        href: "/fonts/bebas-neue-latin.woff2",
+        href: "/fonts/big-shoulders-display-latin.woff2",
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",

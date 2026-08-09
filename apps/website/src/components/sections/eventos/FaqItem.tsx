@@ -32,7 +32,7 @@ export function FaqItem({ q, a, index }: { q: string; a: string; index: number }
         <span
           className="w-10 shrink-0 tabular-nums text-3xl leading-none transition-colors duration-200"
           style={{
-            fontFamily: "'Bebas Neue', sans-serif",
+            fontFamily: "var(--font-display)",
             color: open ? ACCENT_INK : "color-mix(in srgb, var(--color-white) 25%, transparent)",
           }}
           aria-hidden="true"
@@ -41,7 +41,7 @@ export function FaqItem({ q, a, index }: { q: string; a: string; index: number }
         </span>
         <span
           className="flex-1 text-xl leading-tight uppercase tracking-wide text-white md:text-2xl"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
           {q}
         </span>

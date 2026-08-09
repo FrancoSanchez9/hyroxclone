@@ -40,7 +40,7 @@ function PrepHero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4 }}
-          className="mb-4 inline-block text-xs font-bold uppercase tracking-[0.3em]"
+          className="mb-4 inline-block rl-label"
           style={{ color: ACCENT_INK }}
         >
           Preparación runluv®
@@ -49,13 +49,13 @@ function PrepHero() {
           as="h1"
           text="LLEGA LISTO A LA LÍNEA DE SALIDA"
           accent={["SALIDA"]}
-          className="text-[clamp(2.4rem,7vw,5.5rem)] text-white"
+          className="rl-display-page text-white"
         />
         <m.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: EASE, delay: 0.4 }}
-          className="mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg"
+          className="mt-6 rl-lead text-white/70"
         >
           Correr un autódromo exige base, ritmo y cabeza. Prepara tu desafío con método y llega al
           día del evento en tu mejor forma.
@@ -68,7 +68,7 @@ function PrepHero() {
         >
           <PageLink
             to="/tu-nivel"
-            className="glow-accent inline-flex min-h-12 items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+            className="glow-accent inline-flex min-h-12 items-center gap-2 px-8 py-4 rl-label text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
             style={{ background: ACCENT }}
           >
             Encuentra tu desafío

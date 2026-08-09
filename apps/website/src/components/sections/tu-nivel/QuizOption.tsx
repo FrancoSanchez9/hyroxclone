@@ -37,7 +37,7 @@ export function QuizOption<T extends string>({
             ? "border-rl-accent-ink bg-rl-accent text-black"
             : "border-rl-border-subtle bg-rl-surface-raised/50 text-rl-text-muted group-hover:text-rl-text-secondary",
         )}
-        style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+        style={{ fontFamily: "var(--font-display)" }}
         aria-hidden="true"
       >
         {letter}

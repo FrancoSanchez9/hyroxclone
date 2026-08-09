@@ -55,7 +55,7 @@ export function QuizQuestionScreen({
       <div className="mb-12">
         <div className="mb-4 flex items-center justify-between">
           <span
-            className="border px-3 py-1.5 text-xs font-bold uppercase tracking-[0.2em]"
+            className="border px-3 py-1.5 rl-label"
             style={{
               borderColor: "rgb(var(--color-rl-accent-rgb) / 0.4)",
               color: ACCENT_INK,
@@ -65,7 +65,7 @@ export function QuizQuestionScreen({
           </span>
           <span
             className="tabular-nums text-2xl leading-none uppercase text-white/70"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            style={{ fontFamily: "var(--font-display)" }}
           >
             KM {step + 1} <span className="text-white/60">/ {totalQuestions}</span>
           </span>
@@ -94,7 +94,7 @@ export function QuizQuestionScreen({
         <span
           className="shrink-0 tabular-nums text-[5.5rem] leading-[0.8] sm:text-[7rem]"
           style={{
-            fontFamily: "'Bebas Neue', sans-serif",
+            fontFamily: "var(--font-display)",
             color: "transparent",
             WebkitTextStroke: "2px rgb(var(--color-rl-accent-rgb) / 0.5)",
           }}
@@ -105,7 +105,7 @@ export function QuizQuestionScreen({
         <h2
           id={headingId}
           className="text-balance pt-1 text-4xl leading-[0.95] tracking-wide text-white uppercase sm:text-5xl md:text-6xl"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
         >
           {questionText}
         </h2>
@@ -156,7 +156,7 @@ export function QuizQuestionScreen({
           <button
             type="button"
             onClick={onCancelAdvance}
-            className="flex min-h-11 items-center gap-1.5 border border-white/25 px-4 text-xs font-bold uppercase tracking-widest text-white/80 transition-colors duration-150 hover:border-white/60 hover:text-white active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
+            className="flex min-h-11 items-center gap-1.5 border border-white/25 px-4 rl-label text-white/80 transition-colors duration-150 hover:border-white/60 hover:text-white active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink"
           >
             <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
             Esperar, quiero cambiarla

@@ -81,7 +81,7 @@ export function EventsPanel({
         <button
           type="button"
           onClick={onRefresh}
-          className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white"
+          className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 rl-label text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white"
         >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
           Reintentar
@@ -109,7 +109,7 @@ export function EventsPanel({
           <button
             type="button"
             onClick={onRefresh}
-            className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white active:scale-[0.96]"
+            className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 rl-label text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white active:scale-[0.96]"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             Actualizar
@@ -117,7 +117,7 @@ export function EventsPanel({
           <button
             type="button"
             onClick={() => setEditing({ event: null })}
-            className="inline-flex min-h-11 items-center gap-2 border border-rl-accent-ink bg-rl-accent px-4 text-xs font-bold uppercase tracking-widest text-black active:scale-[0.96]"
+            className="inline-flex min-h-11 items-center gap-2 border border-rl-accent-ink bg-rl-accent px-4 rl-label text-black active:scale-[0.96]"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             Nuevo evento
@@ -141,10 +141,7 @@ export function EventsPanel({
                 <th
                   key={h}
                   scope="col"
-                  className={cn(
-                    "px-4 py-3 text-[11px] font-bold uppercase tracking-widest text-black",
-                    h === "Acciones" && "text-right",
-                  )}
+                  className={cn("px-4 py-3 rl-label text-black", h === "Acciones" && "text-right")}
                 >
                   {h}
                 </th>
@@ -161,7 +158,7 @@ export function EventsPanel({
                   <td className="px-4 py-3.5">
                     <span className="font-semibold text-white">{e.name}</span>
                     {isPass && (
-                      <span className="ml-2 border border-white/20 px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-widest text-white/70">
+                      <span className="ml-2 border border-white/20 px-1.5 py-0.5 rl-label text-white/70">
                         Pase
                       </span>
                     )}
@@ -173,12 +170,12 @@ export function EventsPanel({
                   <td className="px-4 py-3.5 tabular-nums text-white/70">{e.spotsLeft ?? "—"}</td>
                   <td className="px-4 py-3.5">
                     {e.soldOut ? (
-                      <span className="inline-block border border-rl-danger px-2 py-0.5 text-[11px] font-bold uppercase tracking-widest text-rl-danger">
+                      <span className="inline-block border border-rl-danger px-2 py-0.5 rl-label text-rl-danger">
                         Agotado
                       </span>
                     ) : e.featured ? (
                       <span
-                        className="inline-block px-2 py-0.5 text-[11px] font-bold uppercase tracking-widest text-black"
+                        className="inline-block px-2 py-0.5 rl-label text-black"
                         style={{ background: ACCENT }}
                       >
                         Destacado
@@ -195,10 +192,7 @@ export function EventsPanel({
                         type="button"
                         onClick={() => setOrders(e)}
                         aria-label={`Ver inscritos de ${e.name}`}
-                        className={cn(
-                          iconButton,
-                          "gap-2 px-3 text-xs font-bold uppercase tracking-widest",
-                        )}
+                        className={cn(iconButton, "gap-2 px-3 rl-label")}
                       >
                         <ClipboardList className="h-3.5 w-3.5" aria-hidden="true" />
                         Inscritos
@@ -242,10 +236,7 @@ export function EventsPanel({
                           )
                         }
                         aria-label={e.soldOut ? `Reabrir ${e.name}` : `Agotar ${e.name}`}
-                        className={cn(
-                          iconButton,
-                          "px-3 text-xs font-bold uppercase tracking-widest",
-                        )}
+                        className={cn(iconButton, "px-3 rl-label")}
                       >
                         {e.soldOut ? "Reabrir" : "Agotar"}
                       </button>

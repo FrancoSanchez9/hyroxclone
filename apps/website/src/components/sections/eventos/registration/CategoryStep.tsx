@@ -16,9 +16,7 @@ export function CategoryStep({
 }) {
   return (
     <div>
-      <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-white/60">
-        Paso 2 — Elige tu categoría
-      </p>
+      <p className="mb-3 rl-label text-white/60">Paso 2 — Elige tu categoría</p>
       <div className="flex flex-wrap gap-2">
         {categories.map((cat, i) => {
           const selected = selectedCategory === cat;

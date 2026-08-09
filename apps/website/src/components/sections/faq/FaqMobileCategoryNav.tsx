@@ -28,7 +28,7 @@ export function FaqMobileCategoryNav({
               key={category.title}
               href={link.href}
               className={cn(
-                "inline-flex min-h-11 shrink-0 items-center gap-2 border px-4 text-xs font-bold uppercase tracking-wider transition-[color,border-color,background-color,transform] duration-160 active:scale-[0.96]",
+                "inline-flex min-h-11 shrink-0 items-center gap-2 border px-4 rl-label transition-[color,border-color,background-color,transform] duration-160 active:scale-[0.96]",
                 link.isActive
                   ? "border-rl-accent-ink bg-rl-accent text-black"
                   : "border-rl-border-strong bg-rl-surface-raised/70 text-rl-text-secondary hover:border-white/60 hover:text-white",

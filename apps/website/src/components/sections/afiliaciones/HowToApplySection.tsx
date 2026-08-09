@@ -27,18 +27,14 @@ export function HowToApplySection() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
           <div>
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-rl-accent-ink">
-              Así empieza
-            </p>
-            <h2 className="text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.9] tracking-[0.01em] text-white">
-              De solicitud a comunidad activa
-            </h2>
+            <p className="mb-4 rl-label text-rl-accent-ink">Así empieza</p>
+            <h2 className="rl-display-page text-white">De solicitud a comunidad activa</h2>
             <p className="mt-6 max-w-md text-sm leading-relaxed text-rl-text-secondary">
               Un proceso directo para entender si la colaboración hace sentido para ambos equipos.
             </p>
             <a
               href="#afiliacion"
-              className="mt-8 inline-flex min-h-12 items-center gap-2 bg-rl-accent px-6 text-sm font-bold uppercase tracking-widest text-black transition-[filter,transform] duration-160 hover:brightness-95 active:scale-[0.96]"
+              className="mt-8 inline-flex min-h-12 items-center gap-2 bg-rl-accent px-6 rl-label text-black transition-[filter,transform] duration-160 hover:brightness-95 active:scale-[0.96]"
             >
               Iniciar solicitud
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

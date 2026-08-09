@@ -100,7 +100,7 @@ function TrainingCard({ card, index }: { card: (typeof trainingCards)[number]; i
           {!imageUrl && <Icon size={32} className="text-white" aria-hidden="true" />}
           <h3
             className="mt-4 text-2xl leading-none tracking-wider text-white uppercase"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            style={{ fontFamily: "var(--font-display)" }}
           >
             {title}
           </h3>
@@ -152,9 +152,7 @@ export function TrainingSection() {
           transition={{ duration: 0.38, ease: EASE }}
           className="mb-14 text-center"
         >
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-rl-accent-ink">
-            PREPARACIÓN RUNLUV®
-          </p>
+          <p className="mb-4 rl-label text-rl-accent-ink">PREPARACIÓN RUNLUV®</p>
           <AnimatedTitle
             text="PREPÁRATE PARA RUNLUV®"
             accent={["RUNLUV®"]}
@@ -183,7 +181,7 @@ export function TrainingSection() {
         >
           <p
             className="text-balance text-xl tracking-widest text-white/70 uppercase"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            style={{ fontFamily: "var(--font-display)" }}
           >
             Corre. Descansa. Comparte. Vuelve a correr.
           </p>

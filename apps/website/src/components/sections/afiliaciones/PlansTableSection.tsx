@@ -70,10 +70,8 @@ export function PlansTableSection() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-rl-accent-ink">
-              Modelo de colaboración
-            </p>
-            <h2 className="max-w-3xl text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.9] tracking-[0.01em] text-white">
+            <p className="mb-4 rl-label text-rl-accent-ink">Modelo de colaboración</p>
+            <h2 className="max-w-3xl rl-display-page text-white">
               El nivel correcto para tu siguiente paso
             </h2>
           </div>
@@ -86,9 +84,7 @@ export function PlansTableSection() {
         <div className="grid gap-px bg-rl-border-subtle md:hidden">
           {plans.map((plan) => (
             <article key={plan.key} className="relative bg-rl-surface-raised p-6">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-rl-accent-ink">
-                {plan.eyebrow}
-              </p>
+              <p className="rl-label text-rl-accent-ink">{plan.eyebrow}</p>
               <h3 className="mt-4 text-4xl leading-none text-white">{plan.name}</h3>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-rl-text-secondary">
                 {plan.description}
@@ -116,7 +112,7 @@ export function PlansTableSection() {
               <tr>
                 <th
                   scope="col"
-                  className="w-[25%] border border-rl-border-subtle bg-rl-surface-raised p-5 text-left text-xs font-bold uppercase tracking-[0.18em] text-rl-text-muted"
+                  className="w-[25%] border border-rl-border-subtle bg-rl-surface-raised p-5 text-left rl-label text-rl-text-muted"
                 >
                   Incluye
                 </th>
@@ -126,9 +122,7 @@ export function PlansTableSection() {
                     scope="col"
                     className="relative w-[25%] border border-rl-border-subtle bg-rl-surface-raised p-5 text-left align-top"
                   >
-                    <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-rl-accent-ink">
-                      {plan.eyebrow}
-                    </span>
+                    <span className="block rl-label text-rl-accent-ink">{plan.eyebrow}</span>
                     <span className="mt-3 block text-3xl leading-none text-white">{plan.name}</span>
                     <span className="mt-3 block max-w-xs text-xs font-normal leading-relaxed text-rl-text-secondary">
                       {plan.description}
@@ -167,7 +161,7 @@ export function PlansTableSection() {
           </p>
           <a
             href="#afiliacion"
-            className="inline-flex min-h-12 shrink-0 items-center gap-2 bg-rl-accent px-6 text-sm font-bold uppercase tracking-widest text-black transition-[filter,transform] duration-160 hover:brightness-95 active:scale-[0.96]"
+            className="inline-flex min-h-12 shrink-0 items-center gap-2 bg-rl-accent px-6 rl-label text-black transition-[filter,transform] duration-160 hover:brightness-95 active:scale-[0.96]"
           >
             Solicitar una propuesta
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

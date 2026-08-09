@@ -232,7 +232,7 @@ function RankingPage() {
     label: `Página ${i + 1} de ${totalPages}`,
   }));
   const pagerButton =
-    "inline-flex min-h-11 items-center border border-white/20 px-4 text-xs font-bold uppercase tracking-widest text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink";
+    "inline-flex min-h-11 items-center border border-white/20 px-4 rl-label text-white/70 transition-colors duration-150 hover:border-white/50 hover:text-white disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rl-accent-ink";
 
   return (
     <div className="min-h-dvh bg-rl-dark text-white">
@@ -243,7 +243,7 @@ function RankingPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4 }}
-            className="mb-4 inline-block text-xs font-bold uppercase tracking-[0.3em]"
+            className="mb-4 inline-block rl-label"
             style={{ color: ACCENT_INK }}
           >
             {seasonName(events)}
@@ -252,13 +252,13 @@ function RankingPage() {
             as="h1"
             text="RESULTADOS OFICIALES"
             accent={["OFICIALES"]}
-            className="text-[clamp(2.6rem,8vw,6rem)] text-white"
+            className="rl-display-page text-white"
           />
           <m.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1], delay: 0.4 }}
-            className="mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg"
+            className="mt-6 rl-lead text-white/70"
           >
             Consulta los rankings y resultados oficiales de runluv® por evento, modalidad y
             categoría, o el acumulado de toda la temporada.

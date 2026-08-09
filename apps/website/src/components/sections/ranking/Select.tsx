@@ -15,7 +15,7 @@ export function Select({
 }) {
   return (
     <label className="flex flex-col gap-1">
-      <span className="text-xs font-bold uppercase tracking-widest text-white/70">{label}</span>
+      <span className="rl-label text-white/70">{label}</span>
       <div className="relative">
         <select
           value={value}

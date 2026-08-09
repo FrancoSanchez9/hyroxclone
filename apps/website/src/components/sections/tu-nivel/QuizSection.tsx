@@ -229,7 +229,7 @@ function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number
 
 async function generateShareImage(data: ShareCardData): Promise<Blob> {
   await Promise.all([
-    document.fonts.load("100px 'Bebas Neue'"),
+    document.fonts.load("600 100px 'Big Shoulders Display'"),
     document.fonts.load("bold 32px Inter"),
   ]);
 
@@ -271,7 +271,7 @@ async function generateShareImage(data: ShareCardData): Promise<Blob> {
   ctx.letterSpacing = "0px";
 
   // Direction — the giant lime payoff
-  ctx.font = "190px 'Bebas Neue', sans-serif";
+  ctx.font = "600 190px 'Big Shoulders Display', sans-serif";
   ctx.fillStyle = ACCENT_HEX;
   ctx.fillText(data.direction, M, 400);
 
@@ -306,7 +306,7 @@ async function generateShareImage(data: ShareCardData): Promise<Blob> {
   ctx.fillText("MI ARQUETIPO", M, y);
   ctx.letterSpacing = "0px";
   y += 100;
-  ctx.font = "110px 'Bebas Neue', sans-serif";
+  ctx.font = "600 110px 'Big Shoulders Display', sans-serif";
   ctx.fillStyle = "#ffffff";
   ctx.fillText(data.archetypeName, M, y);
   y += 56;
@@ -327,7 +327,7 @@ async function generateShareImage(data: ShareCardData): Promise<Blob> {
   ctx.fillStyle = "rgba(0,0,0,0.6)";
   ctx.fillText(`MI DESAFÍO — ${data.affinity}% DE AFINIDAD`, M + 48, cardY + 76);
   ctx.letterSpacing = "0px";
-  ctx.font = "140px 'Bebas Neue', sans-serif";
+  ctx.font = "600 140px 'Big Shoulders Display', sans-serif";
   ctx.fillStyle = "#000000";
   ctx.fillText(data.challengeName, M + 48, cardY + 210);
   ctx.letterSpacing = "4px";

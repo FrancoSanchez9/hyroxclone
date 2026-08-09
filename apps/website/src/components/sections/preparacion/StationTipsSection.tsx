@@ -31,10 +31,7 @@ export function StationTipsSection() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 max-w-2xl">
-          <p
-            className="mb-4 text-xs font-bold uppercase tracking-[0.3em]"
-            style={{ color: ACCENT_INK }}
-          >
+          <p className="mb-4 rl-label" style={{ color: ACCENT_INK }}>
             Estrategia
           </p>
           <AnimatedTitle
@@ -61,13 +58,13 @@ export function StationTipsSection() {
               <div className="flex items-center justify-between gap-2">
                 <h3
                   className="text-2xl uppercase leading-none tracking-wide text-white"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   {t.name}
                 </h3>
               </div>
               <span
-                className="w-fit border px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest"
+                className="w-fit border px-2 py-0.5 rl-label"
                 style={{ borderColor: "rgb(var(--color-rl-accent-rgb) / 0.4)", color: ACCENT_INK }}
               >
                 {t.badge}
