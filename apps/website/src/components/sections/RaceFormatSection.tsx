@@ -1,8 +1,8 @@
-import { Link } from "@tanstack/react-router";
 import { Badge } from "@/components/ui/Badge";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { ACCENT, ACCENT_INK } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 const modalities = [
   {
@@ -144,13 +144,13 @@ function ModalityCard({ modality }: { modality: (typeof modalities)[number] }) {
             ))}
           </div>
 
-          <Link
+          <PageLink
             to="/eventos"
             className="btn-sheen mt-2 inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
             style={{ background: ACCENT }}
           >
             Inscríbete <span aria-hidden="true">→</span>
-          </Link>
+          </PageLink>
         </div>
       </div>
     </div>

@@ -1,9 +1,9 @@
-import { Link } from "@tanstack/react-router";
 import { m, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
 
 import { ACCENT, ACCENT_INK } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 export function ChampionshipHero({
   seasonName,
@@ -86,20 +86,20 @@ export function ChampionshipHero({
         </p>
 
         <div className="hero-rise mt-8 flex flex-wrap gap-4" style={{ animationDelay: "0.5s" }}>
-          <Link
+          <PageLink
             to="/eventos"
             className="inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
             style={{ background: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.25)" }}
           >
             Ver el calendario
             <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link
+          </PageLink>
+          <PageLink
             to="/ranking"
             className="inline-flex items-center px-8 py-4 text-sm font-bold uppercase tracking-widest text-white border border-white/40 transition-[border-color,background-color] duration-[160ms] hover:border-white hover:bg-white/8 active:scale-[0.96]"
           >
             Ver ranking
-          </Link>
+          </PageLink>
         </div>
 
         {/* Stats strip */}

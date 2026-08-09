@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
-import { Link } from "@tanstack/react-router";
 import { ACCENT, ACCENT_INK } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 const bullets = [
   "Sin clasificación previa — todos pueden participar",
@@ -91,18 +91,18 @@ export function WhatIsRunluvSection() {
             </ul>
 
             <div className="flex flex-wrap gap-3 pt-2">
-              <Link
+              <PageLink
                 to="/la-carrera"
                 className="inline-flex items-center justify-center h-12 px-7 text-sm font-bold uppercase tracking-widest text-rl-surface-canvas bg-rl-text-primary hover:bg-rl-text-primary/90 transition-[transform,background-color] duration-[160ms] ease-out-strong active:scale-[0.96]"
               >
                 Descubre la carrera
-              </Link>
-              <Link
+              </PageLink>
+              <PageLink
                 to="/tu-nivel"
                 className="inline-flex items-center justify-center h-12 px-7 text-sm font-bold uppercase tracking-widest text-rl-accent-ink border border-rl-accent-ink/50 hover:border-rl-accent-ink hover:bg-rl-accent-ink/10 transition-[border-color,background-color] duration-[160ms] active:scale-[0.96]"
               >
                 Encuentra tu desafío
-              </Link>
+              </PageLink>
             </div>
           </div>
         </div>

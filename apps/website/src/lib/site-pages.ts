@@ -165,3 +165,18 @@ export async function setPageVisible(id: string, visible: boolean): Promise<void
   // El admin acaba de cambiar esto; que lo vea sin esperar al TTL.
   invalidateCache(CACHE_KEY);
 }
+
+/**
+ * El id de página al que apunta una ruta interna. Los ids coinciden con el primer
+ * segmento del path ("/eventos/puebla-2026" → "eventos"), así que el detalle de un
+ * evento hereda la visibilidad de su listado — que es la misma regla que ya aplica
+ * el guard de esas rutas.
+ *
+ * Devuelve null para "/" y para lo que no sea una ruta interna: la portada no se
+ * puede apagar y un enlace externo no tiene página que consultar.
+ */
+export function pageIdFromPath(to: string): string | null {
+  if (!to.startsWith("/") || to === "/") return null;
+  const segment = to.slice(1).split(/[/?#]/)[0];
+  return segment || null;
+}

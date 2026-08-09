@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { type RunluvEvent } from "@/data/events";
 import { ACCENT, ACCENT_INK } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 function useCountdown(targetMs: number) {
   const [now, setNow] = useState(() => Date.now());
@@ -102,10 +102,14 @@ export function CountdownStrip({ event, registerHref }: CountdownStripProps) {
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
           </a>
         ) : (
-          <Link to={event.registrationUrl} className={registerClass} style={{ color: ACCENT_INK }}>
+          <PageLink
+            to={event.registrationUrl}
+            className={registerClass}
+            style={{ color: ACCENT_INK }}
+          >
             Inscríbete
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-          </Link>
+          </PageLink>
         )}
       </div>
     </div>

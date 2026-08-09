@@ -4,9 +4,9 @@ import { getSectionVisibility, isVisible } from "@/lib/site-sections";
 import { getAthletes, getRecords } from "@/lib/content";
 import { m } from "framer-motion";
 import { PageHero } from "@/components/ui/PageHero";
-import { Link } from "@tanstack/react-router";
 import { Flag } from "@/components/sections/ranking/Flag";
 import { EASE } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 function AthletesPage() {
   const { athletes, records, sections } = Route.useLoaderData();
@@ -211,12 +211,12 @@ function AthletesPage() {
                 The top 15 athletes in the world compete for the RunLuv World Championship title.
                 Are you ready to join the elite?
               </p>
-              <Link
+              <PageLink
                 to="/elite-15"
                 className="inline-flex items-center justify-center h-12 px-8 text-sm font-bold uppercase tracking-widest text-rl-surface-canvas bg-rl-text-primary hover:bg-rl-text-primary/90 transition-[transform,background-color] duration-[160ms] ease-out-strong active:scale-[0.96]"
               >
                 Learn About Elite 15
-              </Link>
+              </PageLink>
             </m.div>
           </div>
         </section>

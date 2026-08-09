@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { guardPage } from "@/lib/site-pages";
 import { getSectionVisibility, isVisible } from "@/lib/site-sections";
 import { getGyms, GYM_LEVEL_LABEL } from "@/lib/content";
@@ -8,6 +8,7 @@ import { Search, MapPin, Star, Trophy, Zap, ArrowRight } from "lucide-react";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
 import { cn } from "@/lib/utils";
 import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 const tiers = [
   {
@@ -269,14 +270,14 @@ function GimnasiasPage() {
               <p className="text-sm text-white/60">
                 ¿No encuentras tu ciudad? Ayúdanos a expandir la red runluv®.
               </p>
-              <Link
+              <PageLink
                 to="/afiliaciones"
                 className="inline-flex shrink-0 items-center gap-2 px-6 py-3 text-xs font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] hover:brightness-95 active:scale-[0.96]"
                 style={{ background: ACCENT }}
               >
                 Afiliar mi club
                 <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+              </PageLink>
             </div>
           </div>
         </section>

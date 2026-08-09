@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { guardPage } from "@/lib/site-pages";
 import { getSectionVisibility, isVisible } from "@/lib/site-sections";
 import { m } from "framer-motion";
-import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
 import { PillarsSection } from "@/components/sections/preparacion/PillarsSection";
@@ -10,6 +9,7 @@ import { TimelineSection } from "@/components/sections/preparacion/TimelineSecti
 import { StationTipsSection } from "@/components/sections/preparacion/StationTipsSection";
 import { TrainingClubCTA } from "@/components/sections/preparacion/TrainingClubCTA";
 import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 function PrepHero() {
   return (
@@ -62,14 +62,14 @@ function PrepHero() {
           transition={{ duration: 0.5, ease: EASE, delay: 0.5 }}
           className="mt-8"
         >
-          <Link
+          <PageLink
             to="/tu-nivel"
             className="inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
             style={{ background: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.25)" }}
           >
             Encuentra tu desafío
             <ArrowRight className="h-4 w-4" />
-          </Link>
+          </PageLink>
         </m.div>
       </div>
     </section>

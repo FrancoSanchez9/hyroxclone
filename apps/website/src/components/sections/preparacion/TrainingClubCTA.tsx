@@ -1,7 +1,7 @@
 import { m } from "framer-motion";
-import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 export function TrainingClubCTA() {
   return (
@@ -37,14 +37,14 @@ export function TrainingClubCTA() {
           Encuentra un club de running o un coach cerca de ti y prepárate en comunidad para tu
           próximo desafío runluv®.
         </p>
-        <Link
+        <PageLink
           to="/gimnasios"
           className="inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96]"
           style={{ background: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.25)" }}
         >
           Encuentra tu club
           <ArrowRight className="h-4 w-4" />
-        </Link>
+        </PageLink>
       </m.div>
     </section>
   );

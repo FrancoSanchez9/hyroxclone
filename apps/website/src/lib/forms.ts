@@ -25,22 +25,28 @@ export const STATUS_LABEL: Record<ApplicationStatus, string> = {
 };
 
 /**
- * Registra el correo como lead sin bloquear nada.
+ * Registra el contacto como lead sin bloquear nada.
  *
  * Insert simple y no `upsert`: PostgREST traduce el upsert a
  * `ON CONFLICT DO UPDATE`, y eso exige una policy de UPDATE que `leads` no
- * tiene a propósito — nadie debería poder reescribir el origen de un lead
- * ajeno. Así que el duplicado se maneja aquí: `leads.email` es la llave
- * primaria, y alguien que escribe dos veces devuelve 23505, que no es un error
- * que valga la pena reportar.
+ * tiene a propósito — nadie debería poder reescribir el origen de un lead ajeno.
+ * El duplicado se maneja aquí: correo y teléfono son únicos por separado, y
+ * quien escribe dos veces devuelve 23505, que no es un error que reportar.
  */
-async function captureLead(email: string, source: string, city?: string) {
+async function captureLead(
+  contacto: { email?: string; phone?: string },
+  source: string,
+  city?: string,
+) {
+  const email = contacto.email?.trim().toLowerCase() || null;
+  const phone = contacto.phone?.trim() || null;
+  // Sin forma de contactarlo no es un lead, y la base lo rechazaría igual.
+  if (!email && !phone) return;
+
   try {
     const supabase = await getSupabase();
     if (!supabase) return;
-    const { error } = await supabase
-      .from("leads")
-      .insert({ email: email.trim().toLowerCase(), source, city });
+    const { error } = await supabase.from("leads").insert({ email, phone, source, city });
     if (error && error.code !== "23505") {
       console.warn("[forms] no se pudo registrar el lead", error);
     }
@@ -69,7 +75,7 @@ export async function submitContactMessage(input: ContactInput): Promise<void> {
     message: input.message.trim(),
   });
   if (error) throw translateDbError(error);
-  await captureLead(input.email, "contacto");
+  await captureLead({ email: input.email }, "contacto");
 }
 
 export interface VolunteerInput {
@@ -90,7 +96,7 @@ export async function submitVolunteerApplication(input: VolunteerInput): Promise
     experience: input.experience?.trim() || null,
   });
   if (error) throw translateDbError(error);
-  await captureLead(input.email, "voluntario");
+  await captureLead({ email: input.email, phone: input.phone }, "voluntario");
 }
 
 export interface GymInput {
@@ -117,7 +123,7 @@ export async function submitGymApplication(input: GymInput): Promise<void> {
     message: input.message?.trim() || null,
   });
   if (error) throw translateDbError(error);
-  await captureLead(input.email, "gimnasio", input.city.trim());
+  await captureLead({ email: input.email, phone: input.phone }, "gimnasio", input.city.trim());
 }
 
 /** Mensaje para el usuario final: nunca un código de Postgres. */

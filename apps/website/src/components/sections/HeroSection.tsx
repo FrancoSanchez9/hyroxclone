@@ -1,9 +1,9 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { type RunluvEvent } from "@/data/events";
 import { CountdownStrip } from "@/components/sections/CountdownStrip";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { ACCENT, ACCENT_INK } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 const TITLE_LINES: { text: string; accent?: boolean; outline?: boolean }[] = [
   { text: "DESCUBRE" },
@@ -68,7 +68,7 @@ export function HeroSection({ event }: { event: RunluvEvent }) {
 
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-5 pb-44 pt-28 text-center sm:px-6 sm:pt-32">
         {/* El titular ES el CTA hacia el test — sin apariencia de botón. */}
-        <Link
+        <PageLink
           to="/tu-nivel"
           aria-label="Descubre de qué estás hecho — haz el test y encuentra tu reto"
           className="group flex flex-col items-center focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-8"
@@ -123,19 +123,19 @@ export function HeroSection({ event }: { event: RunluvEvent }) {
               style={{ color: ACCENT_INK }}
             />
           </span>
-        </Link>
+        </PageLink>
 
         <div
           className="hero-rise mt-8 flex w-full flex-col items-stretch justify-center gap-4 sm:mt-9 sm:w-auto sm:flex-row sm:items-center"
           style={{ animationDelay: "0.45s" }}
         >
-          <Link
+          <PageLink
             to={event.registrationUrl}
             className="btn-sheen inline-flex items-center justify-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-[160ms] ease-out-strong hover:brightness-95 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
             style={{ background: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.3)" }}
           >
             Inscríbete a La Última Vuelta
-          </Link>
+          </PageLink>
         </div>
       </div>
 

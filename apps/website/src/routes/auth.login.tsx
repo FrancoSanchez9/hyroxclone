@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate, Link, redirect } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, redirect } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { m } from "framer-motion";
 import {
@@ -26,6 +26,7 @@ import {
 } from "@/lib/auth";
 import { formatMx, isValidMx } from "@/lib/phone";
 import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 type Mode = "signin" | "signup";
 /** Método de acceso elegido. Google no es pestaña: vive debajo, como atajo. */
@@ -629,9 +630,9 @@ function LoginPage() {
                   </button>
                 </span>
               )}
-              <Link to="/eventos" className="underline transition-colors hover:text-white">
+              <PageLink to="/eventos" className="underline transition-colors hover:text-white">
                 Ver eventos
-              </Link>
+              </PageLink>
             </div>
           </>
         )}

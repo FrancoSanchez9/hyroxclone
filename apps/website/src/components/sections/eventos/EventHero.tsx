@@ -1,8 +1,8 @@
-import { Link } from "@tanstack/react-router";
 import { MapPin, Calendar, ChevronLeft } from "lucide-react";
 import { type RunluvEvent } from "@/data/events";
 import { formatDateLong } from "@/lib/formatDate";
 import { ACCENT } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 export function EventHero({ event }: { event: RunluvEvent }) {
   return (
@@ -22,13 +22,13 @@ export function EventHero({ event }: { event: RunluvEvent }) {
 
       {/* Back link */}
       <div className="absolute top-0 left-0 right-0 pt-28 px-6">
-        <Link
+        <PageLink
           to="/eventos"
           className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors duration-150"
         >
           <ChevronLeft size={14} aria-hidden="true" />
           Todos los eventos
-        </Link>
+        </PageLink>
       </div>
 
       {/* Event info */}

@@ -26,6 +26,19 @@ const sections: LegalSection[] = [
           </li>
           <li>Datos de inscripción a eventos: categoría, talla y preferencias de competencia.</li>
           <li>Datos de afiliación de gimnasios o voluntariado, cuando aplique.</li>
+          <li>
+            Datos de acceso a su cuenta: correo electrónico o número telefónico, según el método que
+            elija para identificarse. El número se utiliza para enviarle un código de acceso de un
+            solo uso.
+          </li>
+          <li>
+            Resultados deportivos: dorsal, tiempo, vueltas o distancia, categoría, grupo de edad y
+            club, cuando participe en un evento.
+          </li>
+          <li>
+            Resultados del cuestionario "Brújula runluv®", si decide realizarlo, junto con su correo
+            electrónico cuando opte por recibirlos.
+          </li>
         </ul>
         <p>
           No recabamos datos personales sensibles salvo que sean estrictamente necesarios y previo
@@ -52,12 +65,43 @@ const sections: LegalSection[] = [
     ),
   },
   {
+    heading: "Publicación de resultados deportivos",
+    content: (
+      <>
+        <p>
+          Los resultados oficiales de cada competencia se publican en este sitio y son{" "}
+          <strong>accesibles al público</strong>. Incluyen nombre del participante o del equipo,
+          dorsal, categoría, grupo de edad, club y marca obtenida, así como la nacionalidad cuando
+          usted la proporciona.
+        </p>
+        <p>
+          Esta publicación es inherente a la naturaleza de una competencia deportiva y forma parte
+          de las finalidades primarias del tratamiento. Si desea que su nombre no aparezca en los
+          listados públicos, escríbanos a <a href="mailto:info@runluv.mx">info@runluv.mx</a> antes
+          de la publicación de resultados del evento correspondiente.
+        </p>
+      </>
+    ),
+  },
+  {
     heading: "Transferencia de datos",
     content: (
       <p>
         Sus datos pueden compartirse con proveedores que nos ayudan a operar los eventos (por
         ejemplo, plataformas de registro y pago) únicamente para cumplir las finalidades aquí
         descritas. No vendemos ni comercializamos sus datos personales.
+      </p>
+    ),
+  },
+  {
+    heading: "Almacenamiento fuera de México",
+    content: (
+      <p>
+        Nuestra infraestructura de bases de datos y autenticación se opera con proveedores de
+        servicios en la nube cuyos servidores pueden encontrarse fuera del territorio nacional. Al
+        proporcionarnos sus datos, usted reconoce que estos pueden ser almacenados y procesados en
+        dichos servidores, siempre bajo medidas de seguridad y únicamente para las finalidades
+        descritas en este aviso.
       </p>
     ),
   },

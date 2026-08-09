@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { guardPage } from "@/lib/site-pages";
 import { useEffect, useState } from "react";
 import { useSession } from "@/lib/auth";
@@ -14,6 +14,7 @@ import { EventRulesSection } from "@/components/sections/eventos/EventRulesSecti
 import { EventContentSections } from "@/components/sections/eventos/EventContentSections";
 import { EventFaqSection } from "@/components/sections/eventos/EventFaqSection";
 import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 const TABS = [
   { id: "info", label: "Información" },
@@ -59,12 +60,12 @@ function EventDetailPage() {
         >
           Evento no encontrado
         </p>
-        <Link
+        <PageLink
           to="/eventos"
           className="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors"
         >
           ← Volver a eventos
-        </Link>
+        </PageLink>
       </div>
     );
   }

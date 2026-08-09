@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { m, AnimatePresence } from "framer-motion";
 import { Check, Loader2 } from "lucide-react";
@@ -15,6 +15,7 @@ import { PaymentStep } from "@/components/sections/checkout/PaymentStep";
 import { DoneStep } from "@/components/sections/checkout/DoneStep";
 import { STEP_LABELS, STEP_ORDER, money, type Step } from "@/components/sections/checkout/shared";
 import { ACCENT, ACCENT_INK } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 interface CheckoutSearch {
   event: string;
@@ -78,12 +79,12 @@ function CheckoutPage() {
         >
           Compra no válida
         </p>
-        <Link
+        <PageLink
           to="/eventos"
           className="text-sm font-bold uppercase tracking-widest text-white/60 transition-colors hover:text-white"
         >
           ← Volver a eventos
-        </Link>
+        </PageLink>
       </div>
     );
   }

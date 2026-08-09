@@ -13,6 +13,7 @@ import {
 import { getSession, logout, useSession } from "@/lib/auth";
 import { getEvents, nextEvent as findNextEvent, seasonCircuits } from "@/lib/events";
 import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 const MONTHS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
 function longDate(dateStr: string) {
@@ -239,13 +240,13 @@ function DashboardPage() {
         >
           <p className="text-sm text-white/50">
             Aún no tienes inscripciones activas.{" "}
-            <Link
+            <PageLink
               to="/eventos"
               className="underline hover:text-white"
               style={{ color: ACCENT_INK }}
             >
               Encuentra tu próxima carrera
-            </Link>{" "}
+            </PageLink>{" "}
             y aparecerá aquí.
           </p>
         </m.div>

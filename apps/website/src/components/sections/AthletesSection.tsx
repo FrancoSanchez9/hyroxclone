@@ -1,10 +1,10 @@
 import { useRef } from "react";
 import { m, useInView } from "framer-motion";
-import { Link } from "@tanstack/react-router";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
 import { Flag } from "@/components/sections/ranking/Flag";
 import { EASE, fadeUp } from "@/lib/animation";
 import { ACCENT } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 const athletes = [
   {
@@ -127,12 +127,12 @@ export function AthletesSection() {
               className="text-6xl text-white sm:text-7xl md:text-8xl"
             />
           </div>
-          <Link
+          <PageLink
             to="/athletes"
             className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-white/50 hover:text-rl-accent-ink transition-colors duration-200 border-b border-transparent hover:border-rl-accent-ink pb-0.5 shrink-0"
           >
             Meet All Athletes →
-          </Link>
+          </PageLink>
         </m.div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

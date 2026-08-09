@@ -1,8 +1,8 @@
 import { useRef } from "react";
-import { Link } from "@tanstack/react-router";
 import { m, useInView } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { fadeUp } from "@/lib/animation";
+import { PageLink } from "@/components/ui/PageLink";
 
 export function CTASection() {
   const ref = useRef<HTMLDivElement>(null);
@@ -27,11 +27,11 @@ export function CTASection() {
         <p className="max-w-md text-base leading-relaxed text-white/55">
           Elige tu evento, confirma tu división y reserva tu lugar antes de que se agoten.
         </p>
-        <Link to="/eventos">
+        <PageLink to="/eventos">
           <Button variant="primary" size="lg">
             Ver eventos disponibles
           </Button>
-        </Link>
+        </PageLink>
       </m.div>
     </section>
   );

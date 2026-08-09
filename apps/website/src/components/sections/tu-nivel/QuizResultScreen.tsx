@@ -1,5 +1,4 @@
 import { m, type Variants } from "framer-motion";
-import { Link } from "@tanstack/react-router";
 import { ArrowRight, RotateCcw, Share2 } from "lucide-react";
 import { EASE } from "@/lib/animation";
 
@@ -7,6 +6,7 @@ import { DIRECTION_LABELS, MODAL_DESCRIPTIONS, type Direction } from "@/lib/quiz
 import type { QuizLead } from "./QuizLeadForm";
 import type { QuizResult } from "./QuizSection";
 import { ACCENT, ACCENT_INK } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 export function QuizResultScreen({
   lead,
@@ -212,19 +212,19 @@ export function QuizResultScreen({
             <Share2 className="h-4 w-4" />
             Compartir mi resultado
           </button>
-          <Link
+          <PageLink
             to="/eventos"
             className="flex items-center justify-center gap-2 bg-rl-text-primary px-7 py-4 text-sm font-bold uppercase tracking-wider text-rl-surface-canvas transition-[transform,background-color] duration-150 active:scale-[0.96] hover:bg-rl-text-primary/90"
           >
             Inscribirme
             <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link
+          </PageLink>
+          <PageLink
             to="/la-carrera"
             className="flex items-center justify-center gap-2 border border-white/40 px-7 py-4 text-sm font-semibold uppercase tracking-wider text-white transition-[border-color,background-color] duration-150 active:scale-[0.96] hover:border-white hover:bg-white/5"
           >
             Otros desafíos
-          </Link>
+          </PageLink>
         </div>
         <div className="mt-4 flex justify-center">
           <button

@@ -3,12 +3,12 @@ import { guardPage } from "@/lib/site-pages";
 import { m } from "framer-motion";
 import { Star } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
-import { Link } from "@tanstack/react-router";
 import { Flag } from "@/components/sections/ranking/Flag";
 
 import { getEvents } from "@/lib/events";
 import { seasonName } from "@/lib/season";
 import { EASE } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 const qualificationCriteria = [
   {
@@ -365,12 +365,12 @@ function Elite15Page() {
               Cada carrera RunLuv es una oportunidad de sumar puntos para clasificar al Elite 15.
               Comienza tu camino hoy.
             </p>
-            <Link
+            <PageLink
               to="/eventos"
               className="inline-flex items-center justify-center h-12 px-8 text-sm font-bold uppercase tracking-widest text-rl-surface-canvas bg-rl-text-primary hover:bg-rl-text-primary/90 transition-[transform,background-color] duration-[160ms] ease-out-strong active:scale-[0.96]"
             >
               Encuentra un evento
-            </Link>
+            </PageLink>
           </m.div>
         </div>
       </section>

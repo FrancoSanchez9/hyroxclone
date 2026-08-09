@@ -9,6 +9,11 @@ import { Button } from "@/components/ui/Button";
 export function NotFoundView() {
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center bg-rl-dark px-4 text-center">
+      {/* React 19 sube esta etiqueta al <head>. Va aquí y no en el `head` de cada
+          ruta porque una página apagada sigue emitiendo el title y la descripción
+          que tiene declarados: el 404 es lo que Google respeta, pero mientras la
+          URL siga en el sitemap conviene decirlo también de forma explícita. */}
+      <meta name="robots" content="noindex, nofollow" />
       <p
         className="text-[clamp(8rem,30vw,18rem)] leading-none text-white"
         style={{ fontFamily: "'Bebas Neue', sans-serif" }}

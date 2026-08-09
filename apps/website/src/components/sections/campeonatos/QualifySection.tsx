@@ -1,9 +1,9 @@
 import { m } from "framer-motion";
-import { Link } from "@tanstack/react-router";
 import { Trophy, ArrowRight } from "lucide-react";
 import { type RunluvEvent } from "@/data/events";
 import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
 import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 const MONTHS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
 function shortDate(dateStr: string) {
@@ -79,7 +79,7 @@ export function QualifySection({ events }: { events: RunluvEvent[] }) {
                 {String(i + 1).padStart(2, "0")}
               </span>
 
-              <Link
+              <PageLink
                 to={event.registrationUrl}
                 className="group flex flex-col gap-1 border border-white/10 border-l-2 border-l-transparent bg-white/[0.03] p-5 transition-colors duration-200 hover:border-l-rl-accent-ink"
               >
@@ -98,7 +98,7 @@ export function QualifySection({ events }: { events: RunluvEvent[] }) {
                 <p className="text-sm text-white/50">
                   {event.venue} — {event.city}
                 </p>
-              </Link>
+              </PageLink>
             </m.div>
           ))}
 
@@ -118,7 +118,7 @@ export function QualifySection({ events }: { events: RunluvEvent[] }) {
               <Trophy className="h-4 w-4 text-black sm:h-5 sm:w-5" />
             </span>
 
-            <Link
+            <PageLink
               to={final.registrationUrl}
               className="group block overflow-hidden p-6"
               style={{ background: ACCENT }}
@@ -135,7 +135,7 @@ export function QualifySection({ events }: { events: RunluvEvent[] }) {
               <p className="mt-1 text-sm font-medium text-black/70">
                 {final.venue} — {final.city}
               </p>
-            </Link>
+            </PageLink>
           </m.div>
         </div>
       </div>

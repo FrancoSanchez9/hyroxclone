@@ -1,8 +1,8 @@
 import { m } from "framer-motion";
-import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 import { ACCENT, ACCENT_INK, EASE } from "@/lib/theme";
+import { PageLink } from "@/components/ui/PageLink";
 
 export function CTASection({ seasonName }: { seasonName: string }) {
   return (
@@ -36,20 +36,20 @@ export function CTASection({ seasonName }: { seasonName: string }) {
           forma parte de la comunidad runluv®.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
-          <Link
+          <PageLink
             to="/eventos"
             className="inline-flex items-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-[transform,filter] duration-160 ease-out-strong hover:brightness-95 active:scale-[0.96]"
             style={{ background: ACCENT, boxShadow: "0 0 40px rgba(212,255,0,0.25)" }}
           >
             Ver eventos
             <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link
+          </PageLink>
+          <PageLink
             to="/tu-nivel"
             className="inline-flex items-center px-8 py-4 text-sm font-bold uppercase tracking-widest text-white border border-white/40 transition-[border-color,background-color] duration-160 hover:border-white hover:bg-white/8 active:scale-[0.96]"
           >
             Encuentra tu desafío
-          </Link>
+          </PageLink>
         </div>
       </m.div>
     </section>
