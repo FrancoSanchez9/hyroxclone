@@ -1,4 +1,5 @@
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { Analytics } from "@vercel/analytics/react";
 import { RootLayout } from "@/components/layout/RootLayout";
 import { getPageVisibility } from "@/lib/site-pages";
 // Único lugar que se queda con la constante en vez de derivar la temporada de la base:
@@ -179,6 +180,7 @@ function RootDocument() {
       <body>
         <RootLayout />
         <Scripts />
+        <Analytics />
       </body>
     </html>
   );
